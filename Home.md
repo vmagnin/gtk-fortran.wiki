@@ -10,8 +10,9 @@ The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f9
 
 # Useful links:
 * [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
+* [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C langage.
 * [Cairo documentation](http://cairographics.org/documentation/)
-* [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/)
-* 
+* [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C langage.
+* [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
 
 
