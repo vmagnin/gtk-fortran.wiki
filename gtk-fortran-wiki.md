@@ -13,6 +13,10 @@ gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0
 
 The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
 
+# How can I help ?
+We need people compiling and running under various OS, architectures and with various Fortran compilers, to find bugs.
+You can also write new examples.
+
 # Useful links:
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
@@ -23,6 +27,9 @@ The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f9
 * Andrew Krause, [Foundations of GTK+ Development](http://www.gtkbook.com/), _Apress_, 2007.
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/)
 * [Last builds of gfortran (i686)](http://gfortran.org/download/i686/)
+* John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
+
+
 
 
 
