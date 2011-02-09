@@ -18,7 +18,7 @@ We need people compiling and running under various OS, architectures and with va
 You can also write new examples.
 
 # History
-This project is based on [Tobias Burnus' post on comp.lang.fr](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
+This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating an empty GTK window using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project.
 
 # Useful links:
