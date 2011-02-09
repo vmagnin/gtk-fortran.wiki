@@ -7,7 +7,7 @@ gtk-fortran offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPix
 A new branch will be created when GTK+ 3.0 will be available.
 
 # Compilation
-If you put gtk.f90 and gtk-auto.f90 in the same directory as your program, you can compile with:
+If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
 
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 
