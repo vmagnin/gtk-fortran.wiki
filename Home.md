@@ -8,6 +8,7 @@ A new branch will be created when GTK+ 3.0 will be available.
 
 # Compilation
 If you put gtk.f90 and gtk-auto.f90 in the same directory as your program, you can compile with:
+
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 
 The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
