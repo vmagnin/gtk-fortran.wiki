@@ -1,4 +1,4 @@
-gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module which eases the interoperability between C and Fortran. It is a part of the Fortran 2003 standard, which means that you can now create graphics applications entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
+gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can now create graphics applications entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
 
 # Version
 A recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22.
