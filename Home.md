@@ -9,9 +9,18 @@ A new branch will be created when GTK+ 3.0 will be available.
 # Compilation
 If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
 
+```bash
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
+```
 
 The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
+
+# Known issues (devel branch)
+* Parameters defined by "typedef enum" are not yet automatically interfaced.
+* Some C types or GTK+ types are not yet implemented.
+* GObject, GIO, ATK are not yet implemented.
+* gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
+* g_signal_connect_data: change the interface (6 arguments) ?
 
 # How can I help ?
 We need people compiling and running under various OS, architectures and with various Fortran compilers, to find bugs.
