@@ -1,4 +1,4 @@
-gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can now create graphics applications entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
+gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create Graphical User Interfaces entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
 
 # Version
 A recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22.
@@ -13,7 +13,8 @@ If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhel
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 ```
 
-The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
+The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
+Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
@@ -21,6 +22,7 @@ The cfwrapper.py script is only necesssary if you want to regenerate gtk-auto.f9
 * GObject, GIO, ATK are not yet implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * g_signal_connect_data: change the interface (6 arguments) ?
+* Functions with optional arguments are not implemented.
 
 # How can I help ?
 We need people compiling and running under various OS, architectures and with various Fortran compilers, to find bugs.
