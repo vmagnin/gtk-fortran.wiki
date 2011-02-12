@@ -38,6 +38,8 @@ You can also write new examples.
 ```bash
 g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
+Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
+
 But it seems Cairo is currently not supported.
 
 # History
