@@ -4,6 +4,8 @@ gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (G
 
 [[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran]]
 
+More [[Screenshots]].
+
 # Versions
 A recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22.
 
