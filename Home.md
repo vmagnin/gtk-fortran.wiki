@@ -33,6 +33,7 @@ You can also write new examples.
 ```bash
 g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
+But it seems Cairo is currently not supported.
 
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
