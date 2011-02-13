@@ -6,6 +6,7 @@ Gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (G
 
 More [[Screenshots]].
 
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
 # Versions
 ## Linux
