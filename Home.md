@@ -90,6 +90,7 @@ Gtk-fortran is licensed under GNU General Public License version 3.
 * To test regular expressions:
     * [Kodos](http://kodos.sourceforge.net/features.html).
     * [regexxer](http://regexxer.sourceforge.net/).
+* [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
 * [git](http://git-scm.com/), the fast version control system.
 * [Linux Ubuntu](http://www.ubuntulinux.org/).
 
