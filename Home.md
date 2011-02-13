@@ -1,19 +1,44 @@
-gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create Graphical User Interfaces entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
+Gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create crossplatform Graphical User Interfaces entirely written in Fortran, because GTK+ is a free software crossplatform library available for Linux, Unix, Windows and MacOs X. Note that we chose GTK+ rather than Qt or wxwidgets because it is written in C rather than C++, so the binding is easier.
+ 
+Gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango) but some are still missing (some hundreds ?). These interfaces were automatically created by a python script which parses the C header files of the libraries.
 
-gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango) but some are still missing (some hundreds ?). These interfaces were automatically created by a python script which parses the C header files of the libraries.
+[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran]]
+
+More [[Screenshots]].
+
 
 # Versions
-A recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22.
+## Linux
+If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
+```bash
+sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
+```
+
+You also need the GTK+ development files:
+```bash
+sudo apt-get install libgtk2.0-dev
+```
+Note: depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+
+## Windows
+All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux: a bug in this gfortran version ?
 
 # Compilation
+
+The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
+Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
+
+## Linux
 If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
 
 ```bash
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 ```
-
-The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
-Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
+## Windows
+In this example, we have copied the dll of GIMP-2.0 from its bin directory:
+```bash
+gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0 -llibcairo-2
+```
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
@@ -24,8 +49,10 @@ Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy o
 * Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all.
 
 # How can I help ?
-We need people compiling and running under various OS, architectures and with various Fortran compilers, to find bugs.
-You can also write new examples.
+* We need people compiling and running under various OS (MacOS X in particular), architectures and with various Fortran compilers, to find bugs.
+* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
+* If you have knowledge about GObject Introspection, your help can be precious for future versions.
+* If you have knowledge about GTK+, you can write new examples or improve existing examples.
 
 # Roadmap
 * A new branch could be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo functions instead).
@@ -34,6 +61,8 @@ You can also write new examples.
 ```bash
 g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
+Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
+
 But it seems Cairo is currently not supported.
 
 # History
@@ -41,12 +70,13 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 ) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating an empty GTK window using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project.
 
 # License
-gtk-fortran is licensed under GNU General Public License version 3. 
+Gtk-fortran is licensed under GNU General Public License version 3. 
 
 # Useful links:
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
+* [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * [Cairo documentation](http://cairographics.org/documentation/)
 * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
 * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
