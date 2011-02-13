@@ -1,4 +1,4 @@
-gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create Graphical User Interfaces entirely written in Fortran. Moreover GTK+ is a crossplatform library available for Linux, Unix, Windows and MacOs X.
+gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create Graphical User Interfaces entirely written in Fortran. We chose GTK+ rather than Qt or wxwidgets because it is written in C rather than C++, so the binding is easier. GTK+ is a free software crossplatform library available for Linux, Unix, Windows and MacOs X.
 
 gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango) but some are still missing (some hundreds ?). These interfaces were automatically created by a python script which parses the C header files of the libraries.
 
@@ -35,7 +35,7 @@ gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0
 ## Windows
 In this example, we have copied the dll of GIMP-2.0 from its bin directory:
 ```bash
-gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0
+gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0 -llibcairo-2
 ```
 Note that compilation time with gfortran is far far longer under Windows than Linux: a bug ?
 
@@ -53,7 +53,7 @@ You can also write new examples.
 
 If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
 
-If you have knowledge about GObject Introspection, your help can be precious.
+If you have knowledge about GObject Introspection, your help can be precious for future versions.
 
 # Roadmap
 * A new branch could be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo functions instead).
