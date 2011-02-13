@@ -92,6 +92,7 @@ Gtk-fortran is licensed under GNU General Public License version 3.
     * [regexxer](http://regexxer.sourceforge.net/).
 * [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
 * [git](http://git-scm.com/), the fast version control system.
+    * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 * [Linux Ubuntu](http://www.ubuntulinux.org/).
 
 
