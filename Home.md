@@ -6,18 +6,38 @@ gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (G
 
 More [[Screenshots]].
 
+
 # Versions
-A recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22.
+## Linux
+If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
+```bash
+sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
+```
+
+You also need the GTK+ development files:
+```bash
+sudo apt-get install libgtk2.0-dev
+```
+Note: depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+
 
 # Compilation
+
+The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
+Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
+
+## Linux
 If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
 
 ```bash
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 ```
-
-The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
-Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
+## Windows
+In this example, we have copied the dll of GIMP-2.0 from its bin directory:
+```bash
+gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0
+```
+Note that compilation time with gfortran is far far longer under Windows than Linux: a bug ?
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
@@ -30,6 +50,10 @@ Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy o
 # How can I help ?
 We need people compiling and running under various OS, architectures and with various Fortran compilers, to find bugs.
 You can also write new examples.
+
+If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
+
+If you have knowledge about GObject Introspection, your help can be precious.
 
 # Roadmap
 * A new branch could be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo functions instead).
