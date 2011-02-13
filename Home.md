@@ -1,12 +1,12 @@
-Gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create crossplatform Graphical User Interfaces (GUI) entirely written in Fortran, because GTK+ is a free software crossplatform library available for Linux, Unix, Windows and MacOs X. Note that we chose GTK+ rather than Qt or wxwidgets because it is written in C rather than C++, so the binding is easier.
+The objective of the gtk-fortran project is to offer Fortran programmers a crossplatform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software crossplatform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-Gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango) but some are still missing (some hundreds ?). These interfaces were automatically created by a python script which parses the C header files of the libraries.
-
-[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran]]
-
-More [[Screenshots]].
+In its devel branch, gtk-fortran offers currently an interface to more than 7900 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
+
+[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran under Windows 7]]
+
+More [[Screenshots]].
 
 # Versions
 ## Linux
@@ -72,6 +72,9 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 
 # License
 Gtk-fortran is licensed under GNU General Public License version 3. 
+
+# FAQ
+* Why GTK+ rather than Qt or Wxwidgets ? We chose GTK+ because it is written in C rather than C++, so the binding is easier.
 
 # Useful links:
 * [The GTK+ Project](http://www.gtk.org/)
