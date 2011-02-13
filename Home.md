@@ -85,6 +85,13 @@ Gtk-fortran is licensed under GNU General Public License version 3.
 * [Last builds of gfortran (i686)](http://gfortran.org/download/i686/)
 * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
 
+# Useful tools
+* [Python programming language](http://www.python.org/).
+* To test regular expressions:
+    * [Kodos](http://kodos.sourceforge.net/features.html).
+    * [regexxer](http://regexxer.sourceforge.net/).
+* [git](http://git-scm.com/), the fast version control system.
+* [Linux Ubuntu](http://www.ubuntulinux.org/).
 
 
 
