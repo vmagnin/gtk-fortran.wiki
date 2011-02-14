@@ -8,27 +8,30 @@ To download all the project files, click on _Source_ (top left), then just below
 
 More [[Screenshots]].
 
-# Versions
+# Installation
+You need the two files gtk.f90 and gtk-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+.
+Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
+You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
+
 ## Linux
 If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
 ```bash
 sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
 ```
 
+The path to the compiler is then ```/usr/local/bin/gfortran```
+
 You also need the GTK+ development files:
 ```bash
 sudo apt-get install libgtk2.0-dev
 ```
+
 Note: depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 
 ## Windows
 All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux: a bug in this gfortran version ?
 
 # Compilation
-
-The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
-Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
-
 ## Linux
 If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
 
