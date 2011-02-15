@@ -26,7 +26,10 @@ You also need the GTK+ development files:
 sudo apt-get install libgtk2.0-dev
 ```
 
-Note: depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+Notes: 
+
+* depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+* gtk-fortran also works with Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
 
 ## Windows
 All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux: a bug in this gfortran version ?
