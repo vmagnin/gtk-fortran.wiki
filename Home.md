@@ -101,6 +101,7 @@ Gtk-fortran is licensed under GNU General Public License version 3.
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/)
 * [Last builds of gfortran (i686)](http://gfortran.org/download/i686/)
 * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
+* John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 
 # Useful tools
 * [Python programming language](http://www.python.org/).
