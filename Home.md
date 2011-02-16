@@ -99,6 +99,7 @@ Gtk-fortran is licensed under GNU General Public License version 3.
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
+* [GTK+ Programming Forum](http://www.gtkforums.com/forum-3.html).
 * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * [Cairo documentation](http://cairographics.org/documentation/)
 * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
