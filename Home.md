@@ -75,6 +75,7 @@ You may add or remove libraries in the command line depending on your needs.
 * If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
 * If you have knowledge about GTK+, you can write new examples or improve existing examples.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
+* You can talk to your colleagues, put a link on your site to https://github.com/jerryd/gtk-fortran/wiki
 
 # Roadmap
 * A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead).
