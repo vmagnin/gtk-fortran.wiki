@@ -68,10 +68,11 @@ gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs g
 * gfortran 4.6.0 under Linux: 1'30''
 * gfortran 4.6.0 under Windows 7: 9'46''  (!)
 * g95 under Linux: 5'21''
+* Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
 
 If you have some comments on these surprising results, I am interested !
 
-
+We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs. If you have other ideas...
 
 
 # Known issues (devel branch)
