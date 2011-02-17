@@ -34,7 +34,7 @@ Notes:
     * G95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
 
 ## Windows
-All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux.
+All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11.
 
 # Compilation
 ## Linux
@@ -58,6 +58,21 @@ gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -ll
 ```
 
 You may add or remove libraries in the command line depending on your needs.
+
+## Compilation time
+In the devel branch, the gtk-auto.f90 has become quite big, so the compiling time can be important and depends on the compiler. For example, if we compile the mandelbrot_pixbuf.f90 example with an Intel Atom 1.83GHz:
+```bash
+gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs gtk+-2.0`
+```
+
+* gfortran 4.6.0 under Linux: 1'30''
+* gfortran 4.6.0 under Windows 7: 9'46''  (!)
+* g95 under Linux: 5'21''
+
+If you have some comments on these surprising results, I am interested !
+
+
+
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
