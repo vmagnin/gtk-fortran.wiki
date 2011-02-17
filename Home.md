@@ -29,11 +29,12 @@ sudo apt-get install libgtk2.0-dev
 Notes: 
 
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
-* gtk-fortran also works with:
+* gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
+    * G95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
 
 ## Windows
-All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux: a bug in this gfortran version ?
+All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux.
 
 # Compilation
 ## Linux
@@ -66,9 +67,11 @@ You may add or remove libraries in the command line depending on your needs.
 * g_signal_connect_data: change the interface (6 arguments) ?
 * Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all.
 * Functions with array arguments are not implemented. 
+* Missing deallocate in gtk_init() ? (g95 message).
+* Multilines C #define. 
 
 # How can I help ?
-* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers.
+* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
 * If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
 * If you have knowledge about GTK+, you can write new examples or improve existing examples.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
