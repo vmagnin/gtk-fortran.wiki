@@ -1,4 +1,4 @@
-The objective of the gtk-fortran project is to offer Fortran programmers a crossplatform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software crossplatform graphical library available for Linux, Unix, Windows and MacOs X. 
+The objective of the gtk-fortran project is to offer Fortran programmers a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
 In its devel branch, gtk-fortran offers currently an interface to more than 8100 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
 
@@ -88,10 +88,11 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 
 # How can I help ?
 * We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
-* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
+* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
 * If you have knowledge about GTK+, you can write new examples or improve existing examples and share them with the community.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
-* You can simply talk to your colleagues, put a link on your site to https://github.com/jerryd/gtk-fortran/wiki
+* You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
+* Put a link on your site to https://github.com/jerryd/gtk-fortran/wiki
 
 # Roadmap
 * A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
@@ -105,7 +106,7 @@ But it seems Cairo is currently not supported.
 
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
-) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating an empty GTK window using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project.
+) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window !) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project.
 
 # License
 Gtk-fortran is licensed under GNU General Public License version 3. 
