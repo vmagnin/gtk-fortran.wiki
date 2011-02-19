@@ -1,44 +1,79 @@
-Gtk-fortran is a GTK+ / Fortran binding based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It means that you can create crossplatform Graphical User Interfaces entirely written in Fortran, because GTK+ is a free software crossplatform library available for Linux, Unix, Windows and MacOs X. Note that we chose GTK+ rather than Qt or wxwidgets because it is written in C rather than C++, so the binding is easier.
+The objective of the gtk-fortran project is to offer Fortran programmers a crossplatform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software crossplatform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-Gtk-fortran (devel branch) offers interfaces to more than 7800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango) but some are still missing (some hundreds ?). These interfaces were automatically created by a python script which parses the C header files of the libraries.
+In its devel branch, gtk-fortran offers currently an interface to more than 7900 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
 
-[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran]]
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
+
+[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran under Windows 7]]
 
 More [[Screenshots]].
 
+# Installation
+You need the two files gtk.f90 and gtk-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+.
+Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
+You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
 
-# Versions
 ## Linux
 If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
 ```bash
 sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
 ```
 
+The path to the compiler is then ```/usr/local/bin/gfortran```
+
 You also need the GTK+ development files:
 ```bash
 sudo apt-get install libgtk2.0-dev
 ```
-Note: depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+
+Notes: 
+
+* depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
+* gtk-fortran has also been tested with the compilers:
+    * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
+    * G95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
 
 ## Windows
-All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11. Note that the compilation time with gfortran is far far longer under Windows than Linux: a bug in this gfortran version ?
+All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11.
 
 # Compilation
-
-The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type python cfwrapper.py), for example if you use another version of GTK+.
-Note that you can also delete the `include "gtk-auto.f90"` in gtk.f90 and copy only the interfaces you need.
-
 ## Linux
-If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile with:
-
+If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile and execute with:
 ```bash
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
+./gtkhello2.out
 ```
+
+You can also compile gtk.f90 once for all and link with gtk.o your programs:
+```bash
+gfortran -c gtk.f90 `pkg-config --cflags --libs gtk+-2.0`
+gfortran gtk.o gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
+./gtkhello2.out
+```
+
 ## Windows
 In this example, we have copied the dll of GIMP-2.0 from its bin directory:
 ```bash
-gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0 -llibcairo-2
+gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0 -llibcairo-2 -llibgdk_pixbuf-2.0-0
 ```
+
+You may add or remove libraries in the command line depending on your needs.
+
+## Compilation time
+In the devel branch, the gtk-auto.f90 has become quite big, so the compiling time can be important and depends on the compiler. For example, if we compile the mandelbrot_pixbuf.f90 example with an Intel Atom 1.83GHz:
+```bash
+gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs gtk+-2.0`
+```
+
+* gfortran 4.6.0 under Linux: 1'30''
+* gfortran 4.6.0 under Windows 7: 9'46''  (!)
+* g95 under Linux: 5'21''
+* Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
+
+If you have some comments on these surprising results, I am interested !
+
+We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs. If you have other ideas...
+
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
@@ -47,22 +82,25 @@ gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -ll
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * g_signal_connect_data: change the interface (6 arguments) ?
 * Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all.
+* Functions with array arguments are not implemented. 
+* Missing deallocate in gtk_init() ? (g95 message).
+* Multilines C #define. 
 
 # How can I help ?
-* We need people compiling and running under various OS (MacOS X in particular), architectures and with various Fortran compilers, to find bugs.
+* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
 * If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondances all correct ?
-* If you have knowledge about GObject Introspection, your help can be precious for future versions.
 * If you have knowledge about GTK+, you can write new examples or improve existing examples.
+* If you have knowledge about GObject Introspection, your help can be precious for future versions.
+* You can talk to your colleagues, put a link on your site to https://github.com/jerryd/gtk-fortran/wiki
 
 # Roadmap
-* A new branch could be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo functions instead).
+* A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead).
 
 * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The following command generates an XML file describing all the objects, parameters, enumerations, functions of the GTK library. Such a file could be parsed by a python script to generate a complete binding.
 ```bash
 g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
 Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
-
 But it seems Cairo is currently not supported.
 
 # History
@@ -72,10 +110,14 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 # License
 Gtk-fortran is licensed under GNU General Public License version 3. 
 
-# Useful links:
+# FAQ
+* Why GTK+ rather than Qt or wxWidgets ? We chose GTK+ because it is written in C, so the binding is easier than with C++.
+
+# Useful links
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
+* [GTK+ Programming Forum](http://www.gtkforums.com/forum-3.html).
 * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * [Cairo documentation](http://cairographics.org/documentation/)
 * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
@@ -84,7 +126,17 @@ Gtk-fortran is licensed under GNU General Public License version 3.
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/)
 * [Last builds of gfortran (i686)](http://gfortran.org/download/i686/)
 * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
+* John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 
+# Useful tools
+* [Python programming language](http://www.python.org/).
+* To test regular expressions:
+    * [Kodos](http://kodos.sourceforge.net/features.html).
+    * [regexxer](http://regexxer.sourceforge.net/).
+* [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
+* [git](http://git-scm.com/), the fast version control system.
+    * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
+* [Linux Ubuntu](http://www.ubuntulinux.org/).
 
 
 
