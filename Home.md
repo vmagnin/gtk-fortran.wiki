@@ -1,6 +1,6 @@
 The objective of the gtk-fortran project is to offer Fortran programmers a crossplatform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software crossplatform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-In its devel branch, gtk-fortran offers currently an interface to more than 7900 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
+In its devel branch, gtk-fortran offers currently an interface to more than 8100 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
@@ -8,7 +8,7 @@ To download all the project files, click on _Source_ (top left), then just below
 
 More [[Screenshots]].
 
-# Installation
+# Installation (devel branch)
 You need the two files gtk.f90 and gtk-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+.
 Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
 You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
@@ -31,7 +31,8 @@ Notes:
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 * gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
-    * G95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
+    * g95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
+    * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
 
 ## Windows
 All the examples of the devel branch were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11.
@@ -81,7 +82,7 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 * GObject, GIO, ATK are not yet implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * g_signal_connect_data: change the interface (6 arguments) ?
-* Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all.
+* Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Functions with array arguments are not implemented. 
 * Missing deallocate in gtk_init() ? (g95 message).
 * Multilines C #define. 
