@@ -102,16 +102,6 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 
 ***
 
-# How can I help ?
-* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
-* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
-* If you have knowledge about GTK+, you can write new examples or improve existing examples and share them with the community.
-* If you have knowledge about GObject Introspection, your help can be precious for future versions.
-* You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
-* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>
-
-***
-
 # Roadmap
 * A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
 
@@ -121,6 +111,16 @@ g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
 Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
 But it seems Cairo is currently not supported.
+***
+
+# How can I help ?
+* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
+* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
+* If you have knowledge about GTK+, you can write new examples or improve existing examples and share them with the community.
+* If you have knowledge about GObject Introspection, your help can be precious for future versions.
+* You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
+* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>
+
 
 ***
 
@@ -131,7 +131,7 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 ***
 
 # License
-Gtk-fortran is licensed under GNU General Public License version 3. 
+Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). 
 
 ***
 
