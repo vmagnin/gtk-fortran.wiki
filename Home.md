@@ -86,6 +86,9 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 * Functions with array arguments are not implemented. 
 * Missing deallocate in gtk_init() ? (g95 message).
 
+# Widgets
+These widgets and functions have already been tested: [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html), 
+
 # How can I help ?
 * We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
 * If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
