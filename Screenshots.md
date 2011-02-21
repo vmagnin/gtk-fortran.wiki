@@ -6,7 +6,7 @@ GtkButton example (Windows 7) - [gtkhello2.f90](https://github.com/jerryd/gtk-fo
 
 [[gtkhello2.png]] 
 ***
-Cairo drawing example (Ubuntu 10.10) - [cairo-basics.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/cairo-basics.f90):
+Cairo vecotrial drawing example (Ubuntu 10.10) - [cairo-basics.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/cairo-basics.f90):
 
 [[cairo-basics-gtk-fortran.png]]
 ***
