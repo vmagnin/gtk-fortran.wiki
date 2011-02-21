@@ -11,6 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
+* 02-21-2011: add links toward examples in the Screenshots page.
 * 02-20-2011: add a list of tested widgets.
 * 02-19-2011: add a bazaar.f90 example with many widgets.
 ***
@@ -97,8 +98,8 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * g_signal_connect_data: change the interface (6 arguments) ?
 * Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
-* Functions with array arguments are not implemented. 
-* Missing deallocate in gtk_init() ? (g95 message).
+* Functions with array arguments are not yet implemented. 
+* Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 ***
 
@@ -126,7 +127,7 @@ But it seems Cairo is currently not supported.
 
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
-) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window !) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project.
+) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window !) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011.
 
 ***
 
