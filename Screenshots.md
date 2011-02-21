@@ -2,9 +2,20 @@ Back to [[Home]]
 
 # Some Graphical User Interfaces (GUI) built with GTK+ & Fortran
 
-[[gtkhello2.png|frame|alt=GtkButton example (Windows 7) - gtkhello2.f90]] 
-[[cairo-basics-gtk-fortran.png|frame|width=350px|alt=Cairo drawing example (Ubuntu 10.10) - cairo-basics.f90]]
-[[bazaar.png|frame|width=350px|alt=A great bazaar to test widgets (Ubuntu 10.10) - bazaar.f90]]
-[[mandelbrot-gtk-fortran.png|frame|width=350px|alt=GdkImage Mandelbrot example (Ubuntu 10.10) - mandelbrot.f90]]
+GtkButton example (Windows 7) - [gtkhello2.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/gtkhello2.f90):
 
+[[gtkhello2.png]] 
+***
+Cairo drawing example (Ubuntu 10.10) - [cairo-basics.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/cairo-basics.f90):
+
+[[cairo-basics-gtk-fortran.png]]
+***
+A great bazaar to test widgets (Ubuntu 10.10) - [bazaar.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/bazaar.f90):
+
+[[bazaar.png]]
+***
+Mandelbrot example (Ubuntu 10.10) using GdkImage ([mandelbrot.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot.f90)) or GdkPixBuf ([mandelbrot_pixbuf.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot_pixbuf.f90)):
+
+[[mandelbrot-gtk-fortran.png]]
+***
 Back to [[Home]]
