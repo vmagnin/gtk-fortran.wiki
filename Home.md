@@ -1,6 +1,6 @@
-The objective of the gtk-fortran project is to offer Fortran programmers a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran. It is based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
+The gtk-fortran project aims to offer Fortran programmers a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran, based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-In its devel branch, gtk-fortran offers currently an interface to more than 8100 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango). It is not complete but covers probably more than 85% of GTK, GDK, GdkPixbuf, Cairo and Pango. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
+In its devel branch, gtk-fortran offers currently an interface to more than 8500 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). We believe it covers probably more than 95% of GTK+. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
@@ -11,6 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
+* 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
 * 02-21-2011: add links toward examples in the Screenshots page.
 * 02-20-2011: add a list of tested widgets.
 * 02-19-2011: add a bazaar.f90 example with many widgets.
@@ -93,12 +94,10 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 
 # Known issues (devel branch)
 * Parameters defined by "typedef enum" are not yet automatically interfaced.
-* Some C types or GTK+ types are not yet implemented.
-* GObject, GIO, ATK are not yet implemented.
+* Very few GTK+ types are not yet implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * g_signal_connect_data: change the interface (6 arguments) ?
-* Functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
-* Functions with array arguments are not yet implemented. 
+* 83 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 ***
