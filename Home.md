@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran, based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-In its devel branch, gtk-fortran offers currently an interface to more than 8500 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). We believe it covers probably more than 95% of GTK+. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries.
+In its devel branch, gtk-fortran offers currently an interface to more than 8500 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). We believe it covers probably more than 95% of GTK+. These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below).
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
