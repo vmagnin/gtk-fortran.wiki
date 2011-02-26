@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a GTK+ / Fortran binding entirely written in Fortran, based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-In its devel branch, gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below). We need testers.
+In its devel branch, gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below). The second phase of the project will concentrate on testing and writing examples.
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "devel", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
@@ -11,6 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
+* 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated, except for Cairo by now.
 * 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
 * 02-21-2011: add links toward examples in the Screenshots page.
 * 02-20-2011: add a list of tested widgets.
@@ -18,11 +19,11 @@ More [[Screenshots]].
 ***
 
 # Widgets
-All these widgets and functions have already been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
+All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
 ***
 
 # Installation (devel branch)
-You need the two files gtk.f90 and gtk-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+.
+You need the three files gtk.f90, gtk-auto.f90 and gtkenums-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 and gtkenums-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+ incompatible with the one used here.
 Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
 You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
 
@@ -54,7 +55,7 @@ All the examples of the devel branch were tested on the 13th Feb. 2011 under Win
 
 # Compilation
 ## Linux
-If you put gtk.f90 and gtk-auto.f90 in the same directory as your program gtkhello2, you can compile and execute with:
+If you put gtk.f90, gtk-auto.f90 and gtkenums-auto.f90 in the same directory as your program gtkhello2, you can compile and execute with:
 ```bash
 gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
 ./gtkhello2.out
@@ -93,7 +94,6 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 ***
 
 # Known issues (devel branch)
-* Parameters defined by "typedef enum" are not yet automatically interfaced.
 * Very few GTK+ types are not yet implemented.
 * Macro functions (#define) are not implemented. 
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
@@ -104,11 +104,14 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 ***
 
 # Roadmap
-* Automated tests must be implemented to verify that each kind of data is well passed in an out between Fortran and GTK+.
+* The first phase (proof concept) is soon over.
+* Second phase:
+    * Automated tests must be implemented to verify that each kind of data is well passed in and out between Fortran and GTK+.
+    * Writing more examples to test a maximum of widgets.
+* Later:
+    * A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
 
-* A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
-
-* Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The following command generates an XML file describing all the objects, parameters, enumerations, functions of the GTK library. Such a file could be parsed by a python script to generate a complete binding.
+    * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The following command generates an XML file describing all the objects, parameters, enumerations, functions of the GTK library. Such a file could be parsed by a python script to generate a complete binding.
 ```bash
 g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
@@ -119,7 +122,7 @@ But it seems Cairo is currently not supported.
 # How can I help ?
 * We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
 * If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
-* If you have knowledge about GTK+, you can write new examples or improve existing examples and share them with the community.
+* You can write new examples or improve existing examples and share them with the community.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
 * You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
 * Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>
