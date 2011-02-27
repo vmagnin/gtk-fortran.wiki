@@ -11,7 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
-* 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated, except for Cairo by now.
+* 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated.
 * 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
 * 02-21-2011: add links toward examples in the Screenshots page.
 * 02-20-2011: add a list of tested widgets.
@@ -143,7 +143,7 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 
 # FAQ
 * Why GTK+ rather than Qt or wxWidgets ? We chose GTK+ because it is written in C, so the binding is easier than with C++.
-* Is gtk-fortran only useful for GUI ? No because GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, input/output...)
+* Is gtk-fortran only useful for GUI ? No because GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...)
 
 ***
 
@@ -162,7 +162,7 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 
 ***
 
-# Useful tools
+# Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
 * [Python programming language](http://www.python.org/).
 * To test regular expressions:
