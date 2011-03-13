@@ -11,6 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
+* 03-13-2011: updated menu.f90, bazaar.f90 and gtkhello2.f90. Only the events callback functions must have an "event" argument. In gtkhello2.f90, there is an example of passing data to a callback function (jtappin contribution).
 * 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated.
 * 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
 * 02-21-2011: add links toward examples in the Screenshots page.
