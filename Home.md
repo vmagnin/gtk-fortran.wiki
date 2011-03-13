@@ -11,6 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
+* 03-13-2011: bug correction in cfwrapper.py and gtk-auto.f90 => functions returning a gpointer now return a c_ptr instead of a c_funptr. 
 * 03-13-2011: updated menu.f90, bazaar.f90 and gtkhello2.f90. Only the events callback functions must have an "event" argument. In gtkhello2.f90, there is an example of passing data to a callback function (jtappin contribution).
 * 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated.
 * 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
@@ -88,8 +89,6 @@ gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs g
 * g95 under Linux: 5'21''
 * Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
 
-If you have some comments on these surprising results, I am interested !
-
 We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs. If you have other ideas...
 
 ***
@@ -99,6 +98,7 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 * Macro functions (#define) are not implemented. 
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * 83 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* Some enums are still missing, like GdkPixdataType.
 * g_signal_connect: should be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
