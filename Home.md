@@ -93,7 +93,7 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 
 ***
 
-# Known issues (devel branch)
+# Known issues or limitations (devel branch)
 * Very few GTK+ types are not yet implemented.
 * Macro functions (#define) are not implemented. 
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
