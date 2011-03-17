@@ -2,7 +2,7 @@ The gtk-fortran project aims to offer scientists programming in Fortran a cross-
  
 Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below). The second phase of the project is concentrating on testing and writing examples.
 
-To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master", then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
 [[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran under Windows 7]]
 
@@ -11,7 +11,7 @@ More [[Screenshots]].
 ***
 
 # News
-* 03-17-2011: all branches merged. Please use "master". "test" and "devel" will be deleted.
+* 03-17-2011: all branches merged with the "master" branch.
 * 03-15-2011: a temporary test branch has been created, where logical(c_bool) have been replaced by integer(c_int) in all the project, GTK+ using an int for the gboolean type. This branch will be merged with the devel branch when enough tested.
 * 03-13-2011: bug correction in cfwrapper.py and gtk-auto.f90 => functions returning a gpointer now return a c_ptr instead of a c_funptr. 
 * 03-13-2011: updated menu.f90, bazaar.f90 and gtkhello2.f90. Only the events callback functions must have an "event" argument. In gtkhello2.f90, there is an example of passing data to a callback function (jtappin contribution).
