@@ -6,9 +6,13 @@ GtkButton example (Windows 7) - [gtkhello2.f90](https://github.com/jerryd/gtk-fo
 
 [[gtkhello2.png]] 
 ***
-Cairo vecotrial drawing example (Ubuntu 10.10) - [cairo-basics.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/cairo-basics.f90):
+Cairo vectorial drawing example (Ubuntu 10.10) - [cairo-basics.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/cairo-basics.f90):
 
 [[cairo-basics-gtk-fortran.png]]
+***
+Notebooks example (Ubuntu 10.10) - [notebooks.f90](https://github.com/jerryd/gtk-fortran/blob/master/examples/notebooks.f90):
+
+[[notebooks.png]]
 ***
 A great bazaar to test widgets (Ubuntu 10.10) - [bazaar.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/bazaar.f90):
 
