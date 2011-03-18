@@ -99,6 +99,7 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 # Known issues or limitations
 * Very few GTK+ types are not yet implemented.
 * Macro functions (#define) are not implemented. 
+* Structures (struct) are not implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * 83 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
