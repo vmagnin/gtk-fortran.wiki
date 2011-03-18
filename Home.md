@@ -4,7 +4,7 @@ Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GD
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
-[[gtkhello2.png|frame|alt=Hello world ! with gtk-fortran under Windows 7]]
+[[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
 More [[Screenshots]].
 
