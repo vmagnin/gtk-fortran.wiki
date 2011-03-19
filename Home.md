@@ -2,13 +2,9 @@ The gtk-fortran project aims to offer scientists programming in Fortran a cross-
  
 Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below). The second phase of the project is concentrating on testing and writing examples.
 
-To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
-
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
 More [[Screenshots]].
-
-***
 
 # News
 * 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
@@ -21,13 +17,10 @@ More [[Screenshots]].
 * 02-21-2011: add links toward examples in the Screenshots page.
 * 02-20-2011: add a list of tested widgets.
 * 02-19-2011: add a bazaar.f90 example with many widgets.
-***
-
-# Widgets
-All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
-***
 
 # Installation
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
+
 You need the three files gtk.f90, gtk-auto.f90 and gtkenums-auto.f90. You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 and gtkenums-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+ incompatible with the one used here.
 Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
 You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
@@ -56,7 +49,6 @@ Notes:
 ## Windows
 All the examples were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11.
 
-***
 
 # Compilation
 ## Linux
@@ -94,7 +86,8 @@ gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs g
 
 We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs. If you have other ideas...
 
-***
+# Widgets
+All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
 
 # Known issues or limitations
 * Very few GTK+ types are not yet implemented.
@@ -107,7 +100,6 @@ We have to think about the possibility of dividing the gtk-auto.f90 into several
 * g_signal_connect: should be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
-***
 
 # Roadmap
 * The first phase (proof concept) is over.
@@ -122,7 +114,6 @@ g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
 ```
 Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
 But it seems Cairo is currently not supported.
-***
 
 # How can I help ?
 * We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures (32/64 bits...) and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
@@ -133,24 +124,19 @@ But it seems Cairo is currently not supported.
 * Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>
 
 
-***
-
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window !) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined.
 
-***
 
 # License
 Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). 
 
-***
 
 # FAQ
 * Why GTK+ rather than Qt or wxWidgets ? We chose GTK+ because it is written in C, so the binding is easier than with C++.
 * Is gtk-fortran only useful for GUI ? No because GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...)
 
-***
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
@@ -164,8 +150,6 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 * Andrew Krause, [Foundations of GTK+ Development](http://www.gtkbook.com/), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/resource/bookfile/3438). And you can have a look at [the book on Google Books](http://books.google.com/books?id=L1BZZYRrqSgC&printsec=frontcover&dq=gtk%2B+development&hl=fr&ei=qOhfTdfKLsev8gO7zbBa&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q&f=false).
 * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
 * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
-
-***
 
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
