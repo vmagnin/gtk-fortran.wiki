@@ -1,6 +1,6 @@
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding entirely written in Fortran, based on the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Please note that the project is in alpha stage and only some tens of functions have been tested (see the list below). The second phase of the project is concentrating on testing and writing examples.
+Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. The second phase of the project is concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
@@ -75,16 +75,12 @@ You may add or remove libraries in the command line depending on your needs.
 
 ## Compilation time
 gtk-auto.f90 has become quite big, so the compiling time can be important and depends on the compiler. For example, if we compile the mandelbrot_pixbuf.f90 example with an Intel Atom 1.83GHz:
-```bash
-gfortran gtk.f90 ../examples/mandelbrot_pixbuf.f90 `pkg-config --cflags --libs gtk+-2.0`
-```
-
 * gfortran 4.6.0 under Linux: 1'30''
-* gfortran 4.6.0 under Windows 7: 9'46''  (!)
+* gfortran 4.6.0 under Windows 7: 9'46''
 * g95 under Linux: 5'21''
 * Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
 
-We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs. If you have other ideas...
+We have to think about the possibility of dividing the gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs.
 
 # Widgets
 All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
