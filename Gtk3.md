@@ -20,3 +20,9 @@ then adding the following lines in your .bashrc file (here crt1.o was found in /
 LIBRARY_PATH=/usr/lib/i386-linux-gnu:$LIBRARY_PATH
 export LIBRARY_PATH
 ```
+
+I then compile the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files generated with GTK+ 2.22:
+```
+/usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-2.0`
+```
+They run without problem with GTK+ 2.24.3. This is not surprising since deprecated functions
