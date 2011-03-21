@@ -48,6 +48,8 @@ notebooks.f90: ok, but there is still a problem with the group name.
 tests.f90: no problem.
 
 #Python script test
+It runs without problem with the default python interpreter (2.7.1).
+
 ## GTK+ 2.24.3
 cfwrapper.py generated 8809 interfaces.
 
