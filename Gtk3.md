@@ -1,6 +1,6 @@
 I installed Ubuntu 11.04 alpha 3 on a 32 bits Pentium III 866 MHz. It comes with GTK+ 2.24.3 by default. You need to install the development files of GTK+ 2 and libmpfr1ldbl. You can also install GTK+ 3.0.3:
 ```
-sudo apt-get install libgtk-3-dev libgtk2.0-dev libmpfr1ldbl
+sudo apt-get install libgtk2.0-dev libmpfr1ldbl libgtk-3-dev libcanberra-gtk3-module
 ```
 A new directory gtk-3.0 appears in /usr/include.
 
@@ -33,11 +33,17 @@ I compiled the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files gene
 ```
 /usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-3.0`
 ```
-They run without problem with GTK+ 3.0.3, 
-mandelbrot.f90. This is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2. The mandelbrot_pixbuf.f90 example runs without problem.
+I ran them with GTK+ 3.0.3: 
+mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
+cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem.
+menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages.
+gtkhello2.f90: no problem.
+notebooks.f90: ok, but there is still a problem with the group name.
+tests.f90: no problem.
 
-OK:
-menu.f90
-gtkhello2.f90
-notebooks.f90
-tests.f90
+#Python script test
+## GTK+ 2.24.3
+cfwrapper.py generated 8809 interfaces.
+
+## GTK+ 3.0.3
+In PATH_DICT, we just need to replace "gtk-2.0" by "gtk-3.0". cfwrapper.py then generates 8472 interfaces.
