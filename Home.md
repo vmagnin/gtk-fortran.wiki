@@ -7,6 +7,7 @@ Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GD
 More [[Screenshots]].
 
 # News
+* 03-21-2011: first tests with GTK+ 2.24 and GTK+ 3. See the [[Gtk3]] page.
 * 03-20-2011: GtkAboutDialog widget added in bazaar.f90.
 * 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
 * 03-17-2011: all branches merged with the "master" branch.
