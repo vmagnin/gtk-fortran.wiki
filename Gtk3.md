@@ -33,5 +33,11 @@ I compiled the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files gene
 ```
 /usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-3.0`
 ```
-They run without problem with GTK+ 3.0.3, except for mandelbrot.f90. This is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2. The mandelbrot_pixbuf.f90 example runs without problem.
+They run without problem with GTK+ 3.0.3, 
+mandelbrot.f90. This is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2. The mandelbrot_pixbuf.f90 example runs without problem.
 
+OK:
+menu.f90
+gtkhello2.f90
+notebooks.f90
+tests.f90
