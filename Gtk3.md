@@ -34,11 +34,17 @@ I compiled the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files gene
 /usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-3.0`
 ```
 I ran them with GTK+ 3.0.3: 
+
 mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
+
 cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem.
+
 menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages.
+
 gtkhello2.f90: no problem.
+
 notebooks.f90: ok, but there is still a problem with the group name.
+
 tests.f90: no problem.
 
 #Python script test
