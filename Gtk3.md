@@ -22,7 +22,7 @@ LIBRARY_PATH=/usr/lib/i386-linux-gnu:$LIBRARY_PATH
 export LIBRARY_PATH
 ```
 
-#GTK+ 2.24 test
+#GTK+ 2.24.3 test
 I then compile the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files generated with GTK+ 2.22:
 ```
 /usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-2.0`
@@ -31,22 +31,22 @@ They run without problem with GTK+ 2.24.3. This is not surprising since minor ve
 
 #GTK+ 3.0.3 test
 I compiled the examples, using the gtk-auto.f90 and gtkenums-auto.f90 files generated with GTK+ 2.22:
-```/usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-3.0`
+```
+/usr/local/bin/gfortran gtk.f90 ../examples/bazaar.f90 `pkg-config --cflags --libs gtk+-3.0`
 ```
 I ran them with GTK+ 3.0.3: 
 
 mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
 
-cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' 
+cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.'
 
 ```
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
 ```
 
 menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages.
-
 ```
-`menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
+'menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
 ```
 
@@ -57,10 +57,10 @@ notebooks.f90: ok, but there is still a problem with the group name (also in GTK
 tests.f90: no problem.
 
 #Python script test
-It runs without problem with the default python interpreter (2.7.1).
+It runs without problem with the new default python interpreter (2.7.1 instead of 2.6.6).
 
 ## GTK+ 2.24.3
-cfwrapper.py generated 8809 interfaces. When compiling and running the examples with the new gtk-auto.f90 the problems are the same than above, except that we shall remove from notebooks.f90 the interfaces of gtk_notebook_set_group_name and gtk_notebook_get_group_name which are now automatically generated.
+cfwrapper.py generates 8809 interfaces. When compiling and running the examples with the new gtk-auto.f90 the problems are the same than above, except that we shall remove from notebooks.f90 the interfaces of gtk_notebook_set_group_name and gtk_notebook_get_group_name which are now automatically generated.
 
 ## GTK+ 3.0.3
 In the PATH_DICT dictionary, we just need to replace "gtk-2.0" by "gtk-3.0". cfwrapper.py then generates 8472 interfaces. When compiling and running the examples with the new gtk-auto.f90 the problems are the same than above, except that we shall remove from notebooks.f90 the interfaces of gtk_notebook_set_group_name and gtk_notebook_get_group_name which are now automatically generated.
