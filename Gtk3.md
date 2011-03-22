@@ -38,11 +38,13 @@ I ran them with GTK+ 3.0.3:
 mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
 
 cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' 
+
 ```
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
 ```
 
 menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages.
+
 ```
 `menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
@@ -58,7 +60,7 @@ tests.f90: no problem.
 It runs without problem with the default python interpreter (2.7.1).
 
 ## GTK+ 2.24.3
-cfwrapper.py generated 8809 interfaces.
+cfwrapper.py generated 8809 interfaces. When compiling and running the examples with the new gtk-auto.f90 the problems are the same than above, except that we shall remove from notebooks.f90 the interfaces of gtk_notebook_set_group_name and gtk_notebook_get_group_name which are now automatically generated.
 
 ## GTK+ 3.0.3
-In PATH_DICT, we just need to replace "gtk-2.0" by "gtk-3.0". cfwrapper.py then generates 8472 interfaces.
+In the PATH_DICT dictionary, we just need to replace "gtk-2.0" by "gtk-3.0". cfwrapper.py then generates 8472 interfaces. When compiling and running the examples with the new gtk-auto.f90 the problems are the same than above, except that we shall remove from notebooks.f90 the interfaces of gtk_notebook_set_group_name and gtk_notebook_get_group_name which are now automatically generated.
