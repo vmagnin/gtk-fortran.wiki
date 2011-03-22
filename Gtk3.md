@@ -44,7 +44,7 @@ cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
 ```
 
-menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages.
+menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages. A problem due to appmenu-gtk ?
 ```bash
 'menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
