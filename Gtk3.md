@@ -38,7 +38,7 @@ And we ran them with GTK+ 3.0.3:
 
 mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
 
-cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.'
+cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
 
 ```bash
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
