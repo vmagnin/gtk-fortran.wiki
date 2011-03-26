@@ -24,9 +24,9 @@ More [[Screenshots]].
 # Installation
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
 
-You need the three files gtk.f90, gtk-auto.f90 and gtkenums-auto.f90 (and also gtk-sup.f90 for list_demo.f90). You can copy them in the same directory as your program or in a specific directory. The cfwrapper.py script is only necessary if you want to regenerate gtk-auto.f90 and gtkenums-auto.f90 (just type ```python cfwrapper.py```), for example if you use another version of GTK+ incompatible with the one used here.
-Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program.
-You need a compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module is present.
+The only files you really need are gtk.f90, gtk-auto.f90 and gtkenums-auto.f90 (and also gtk-sup.f90 for list_demo.f90). You can copy them in the same directory as your program or in a specific directory. Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program (see the compilation time problem below).
+
+You need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present.
 
 ## Linux
 If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
