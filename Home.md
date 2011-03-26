@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. The second phase of the project is concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
+Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (GTK+ 2.22). The second phase of the project is concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
@@ -78,6 +78,7 @@ You may add or remove libraries in the command line depending on your needs.
 
 ## Compilation time
 gtk-auto.f90 has become quite big, so the compiling time can be important and depends on the compiler. For example, if we compile the mandelbrot_pixbuf.f90 example with an Intel Atom 1.83GHz:
+
 * gfortran 4.6.0 under Linux: 1'30''
 * gfortran 4.6.0 under Windows 7: 9'46''
 * g95 under Linux: 5'21''
