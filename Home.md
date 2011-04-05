@@ -7,6 +7,7 @@ Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GD
 More [[Screenshots]].
 
 # News
+* 04-05-2011: compilation time problem is being addressed in the test3 branch...
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
 * 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
 * 03-21-2011: first tests with GTK+ 2.24 and GTK+ 3. See the [[Gtk3]] page.
@@ -85,7 +86,7 @@ gtk-auto.f90 has become quite big, so the compiling time can be important and de
 * g95 under Linux: 5'21''
 * Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
 
-We are working on the possibility of dividing gtk-auto.f90 into several smaller files. Compiling would be faster but we would have to choose which modules we need in each program. Another solution is to delete the include "gtk-auto.f90" statement in gtk.f90 and copy from gtk-auto.f90 only the interfaces of the GTK+ functions we use in our programs.
+In the test3 branch gtk-auto.f90 has been divided into seven files and "ONLY" statements have been added to "USE" statements. Compiling is now far faster: a few seconds ! This branch will be merged when everything will be ok.
 Advice: you should avoid to put a "use gtk" statement in a program or procedure if it contains already a "use" with another module also using gtk.
 
 # Widgets
