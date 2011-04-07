@@ -7,6 +7,7 @@ Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GD
 More [[Screenshots]].
 
 # News
+* 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 * 04-05-2011: compilation time problem is being addressed in the test3 branch...
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
 * 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
