@@ -27,7 +27,7 @@ interface and the high-level interface in setting up an ``Apply'' button
 for a program:
 
 <dl>
-<dt>Standard:]</dt>
+<dt>Standard:</dt>
 
 <dd>
 <pre>
