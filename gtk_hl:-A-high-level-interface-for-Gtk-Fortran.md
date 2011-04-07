@@ -1,0 +1,210 @@
+## Introduction
+
+This document describes a higher-level interface to the Gtk-Fortran
+package. The aim of this module to to make the development of widget
+interfaces somewhat less intimidating to the typical scientific
+programmer. The two main drivers of this have been: the widget routines
+in IDL (Interactive Data Language http://www.ittvis.com/) which allow the development
+of complex GUIs with a much simpler interface than that in plain
+GTK; and the Pilib
+project (http://pilib.beta-centauri.de/index.php/Main_Page)
+which was an earlier attempt to build a widget toolkit for Fortran but
+which is now essentially defunct.
+
+The intent is not to replace the lower-level Gtk calls, but to
+supplement them by bundled routines that allow widget elements to be
+constructed in fewer lines of code. The majority of the routines
+provided are constructors, however when setting or getting values
+involves multiple calls, then such routines are also provided.
+
+**WARNING:** At the present time
+only a relatively small subset of Gtk widget types are
+implemented in this interface.
+
+
+The following simple example shows the comparison between the standard
+interface and the high-level interface in setting up an ``Apply'' button
+for a program:
+
+<dl>
+<dt>Standard:]</dt>
+
+<dd>
+<pre>
+abut = gtk_button_new_with_label("Apply"//cnull)
+call g_signal_connect(abut, "clicked", c_funloc(run_it), &
+     & NULL)
+call gtk_widget_set_tooltip_text(abut, "Run the analysis"//cnull)
+call gtk_widget_set_sensitive(abut, FALSE)
+</pre>
+
+</dd>
+<dt>High Level:</dt>
+<dd> 
+<pre>
+abut = hl_gtk_button_new("Apply"//cnull, sensitive=FALSE, &
+   & clicked=c_funloc(run_it), tooltip="Run the analysis"//cnull)
+</pre>
+</dd></dl>
+
+While this example only reduces four calls to one, in other cases many
+tens of lines may be saved.
+
+It will be seen that this interface makes heavy use of Fortran's
+optional argument system to allow the user to set those properties he
+needs while letting others take their default values without having to
+pass large numbers of unnecessary dummy values.
+
+## Usage
+
+### Requirements
+
+The `gtk_hl` interface depends on the low-level Gtk-Fortran
+interfaces and on Gtk+ (currently it's being developed against version
+2.22).
+
+### Including gtk_hl in your program
+
+N.B. Some of this may change as the low-level module definitions are
+finalized.
+
+
+To use the high level interface in your program, it is necessary to
+include the `gtk_hl` module in your code. Note that because this
+already includes `gtk`, `gtk_sup` and
+`iso_c_binding` you do not need to include them explicitly,
+doing so will only slow down compilation. The example below
+shows the essential elements to make
+`gtk_hl` available.
+<br><pre>
+module handlers
+  use gtk_hl
+  implicit none
+contains
+     .
+     .
+     .
+end module handlers
+
+program my_gui_app
+  use handlers
+  implicit none
+     .
+     .
+     .
+end program my_gui_app
+</pre>
+
+### Argument conventions
+
+Arguments are passed in the same forms as for the low-level
+interface. While it would in principle be possible to simplify the
+calls, there are two problems:
+
+1. This could not be done in the signal handlers as these must be
+  called directly from the underlying Gtk libraries.
+1. It would then make the mixing of high and low level calls look
+  different, and thus be likely to introduce more errors than leaving
+  the C-compatibility constructs exposed.
+
+The argument conventions described below also apply to the low-level
+interface.
+<dl>
+<dt>Widgets, lists and other Gtk objects</dt><dd> These are declared as being
+  `type(c_ptr)`. Normally you do not need to do anything with
+  these apart from passing them to and from Gtk.</dd>
+<dt>gpointer</dt><dd> When an argument is of type `gpointer` in raw
+  Gtk, then the value may be of any type but it must be declared with
+  the `target` attribute, and then passed to the routine as
+  `c_loc(variable)`.</dd>
+<dt>Integers</dt><dd> Integer variables are declared as
+  `integer(kind=c_int)`. Passing by value or reference is
+  handled by the low-level interface and Fortran's C interoperability
+  system. There are a small number of cases where a 16 or 64-bit integer is
+  needed, in these cases the `c_int16_t` or
+  `c_int64_t` types should be used.</dd>
+<dt>Reals</dt><dd> Real variables are declared as
+  `real(kind=c_double)`. Other issues are as for integers.</dd>
+<dt>Booleans</dt><dd> The boolean type used by Gtk (`gboolean`) is
+  **NOT** the same thing as a C `bool`
+  type, therefore any
+  boolean variable should be declared as `integer(kind=c_int)`
+  but only be given the pre-defined values `TRUE` or
+  `FALSE`. Fortran logical types should not be used.</dd>
+<dt>Strings</dt><dd> Character strings are handled in very different ways in
+  Fortran and C. In C, they are just an array of characters terminated
+  by a null character, in Fortran a length value is passed as well and
+  there is no terminator. If a character constant is passed to a
+  routine it should be written as `"I am a compatible
+    string"//CNULL`, and a character variable should be passed as
+  `trim(string)//CNULL`. String arguments to handler routines
+  should be declared as `character(kind=c_char),
+    dimension(*)`. A normal character variable passed to a dummy
+  argument with the C-compatible form is accepted by the
+  interface-matching rules, but it will confuse the selection of
+  overloaded names (at least in `gfortran`).</dd>
+<dt>Routines</dt><dd> If a function or subroutine is to be passed as an
+  argument (e.g. a signal callback routine) then it must be defined
+  with the `bind(c)` attribute, and it is passed as
+  `c_funloc(procedure)`.</dd>
+</dl>
+
+When a high-level routine provides an argument to set a signal handler,
+the argument name is just the signal name with hyphens (`-`)
+replaced with underscores (`_`). The user data argument is simply
+`data` if only a single signal is handled, and
+`data_`*&lt;signal name&gt;* when several are present.
+
+### Callbacks
+
+Callback routines (also known as signal handlers or event handlers) are
+called when an action is performed on a widget (e.g. clicking a button).
+They are usually (though not always) subroutines (details of all
+signals and their requirements can be found in the Gtk documentation
+page at http://www.gtk.org/documentation.html). Generally
+callbacks fall into 2 categories:
+<dl>
+<dt>Gtk Signals</dt><dd> Here there are just 2 arguments to the subroutine,
+  the widget emitting the signal and a user data value, so a suitable
+  declaration would be.
+<pre>
+  subroutine my_handler(widget, gdata) bind(c)
+    type(c_ptr), value :: widget, gdata
+</pre>
+  The `gdata` argument is the data that was passed when the
+  signal was attached, it may be of any type and can be used in any way
+  the user thinks fit, values may be passed both into and out of the
+  handler by this means, and the value does not even need to be
+  C-interoperable. To access its contents you must declare a fortran
+  pointer to the appropriate type and use the `c_f_pointer`
+  subroutine to convert the pointer. In the example below, the data is
+  just an integer.
+<pre>
+    integer, pointer :: fdata
+
+    if (c_associated(gdata)) then
+       call c_f_pointer(gdata, fdata)
+       .
+       .  ! Do stuff with the data
+       .
+    endif
+</pre>
+Note that you don't need to re-attach the Fortran values in any way
+after manipulating them.</dd>
+<dt>Gdk Events</dt><dd> Signals passed from the Gdk drawing system (including
+  GdkPixbuf and Cairo) have associated event structures which are
+  passed as a second argument to the callback, so the declaration
+  becomes:
+<pre>
+  subroutine my_event_handler(widget, event, gdata) bind(c)
+    type(c_ptr), value :: widget, event, gdata
+</pre>
+At present, the GtkFortran interface does not extract the event
+structures, and from the high level interface (to date) only the
+top-level window has a signal handler with an event structure.</dd>
+</dl>
+
+## Routines
+
+The interfaces to the individual routines are listed on the [[High
+Level API]] page.
