@@ -25,27 +25,30 @@ export LIBRARY_PATH
 ```
 
 #GTK+ 3.0.8 test (gtk3 branch)
-We compiled the examples using test.sh.
+We compiled the library and the examples using test.sh.
 
-mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
+* gtk-hl.f90: 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is still present in GTK+ 3 but was not detected by cfwrapper.py.
 
-cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
+
+* mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
+
+* cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
 
 ```bash
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
 ```
 
-menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages. A problem due to appmenu-gtk ?
+* menu.f90: it works, but "undefined symbol: menu_proxy_module_load" messages. A problem due to appmenu-gtk ?
 ```bash
 'menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
 ```
 
-gtkhello2.f90: no problem.
+* gtkhello2.f90: no problem.
 
-notebooks.f90: ok, but there is still a problem with the group name (also in GTK+ 2.22 and 2.24).
+* notebooks.f90: ok, but there is still a problem with the group name (also in GTK+ 2.22 and 2.24).
 
-tests.f90: no problem.
+* tests.f90: no problem.
 
 #Python script test
 It runs without problem with the new default python interpreter (2.7.1 instead of 2.6.6).
