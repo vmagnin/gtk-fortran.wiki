@@ -13,7 +13,7 @@ sudo ln -s /usr/local/gfortran/bin/gfortran /usr/local/bin/gfortran
 ```
 
 A bug (perhaps now solved) in binutils prevented ld to find crt1.o and crti.o: 
-[https://bugs.launchpad.net/ubuntu/+source/binutils/+bug/738098]
+[[https://bugs.launchpad.net/ubuntu/+source/binutils/+bug/738098]]
 You can solve the problem by founding the directory of these files:
 ```bash
 find / -name crt1.o
