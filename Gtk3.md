@@ -1,6 +1,6 @@
 Back to [[Home]]
 
-Ubuntu 11.04 comes with GTK+ 2.24.4 by default. You need to install the development files of GTK+ 2 and libmpfr1ldbl. But you can also install GTK+ 3.0.8 (needs canberra):
+Ubuntu 11.04 comes with GTK+ 2.24.4 by default. To use gtk-fortran you need to install the development files of GTK+ 2 and libmpfr1ldbl. But you can also install in parallel GTK+ 3.0.8 (needs the canberra library):
 ```bash
 sudo apt-get install libgtk2.0-dev libmpfr1ldbl libgtk-3-dev libcanberra-gtk3-module
 ```
@@ -29,11 +29,11 @@ We compiled the library and the examples using test.sh.
 
 * gtk-hl.f90: 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is still present in GTK+ 3 but was not detected by cfwrapper.py.
 
-* bazaar.f90 : 'gtk_about_dialog_set_name' deprecated since 2.12.
-
 * notebooks.f90: 'gtk_notebook_get_group' and 'gtk_notebook_set_group' deprecated since 2.24.
 
-* mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3. Should be removed from the gtk3 branch.
+* mandelbrot.f90: removed from the gtk3 branch because GdkDraw has been removed from GTK+ 3.0. Replaced by mandelbrot_pixbuf.f90.
+
+* bazaar.f90 : it now runs, but there is still a problem with the drawing (expose-event). 'gtk_about_dialog_set_name' has been replaced by 'gtk_about_dialog_set_program_name'.
 
 * cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
 
@@ -56,6 +56,6 @@ It runs without problem with the new default python interpreter (2.7.1 instead o
 cfwrapper.py generates 8811 interfaces.
 
 ## GTK+ 3.0.8 (gtk3 branch)
-cfwrapper.py generates 8393 interfaces.
+cfwrapper.py generates 8466 interfaces.
 
 Back to [[Home]]
