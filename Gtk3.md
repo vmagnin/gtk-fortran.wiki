@@ -24,10 +24,16 @@ LIBRARY_PATH=/usr/lib/i386-linux-gnu:$LIBRARY_PATH
 export LIBRARY_PATH
 ```
 
-#GTK+ 3.0.8 test (gtk3 branch)
+# gtk3 branch status (GTK+ 3.0.8)
+##Useful links for migrating
+* [Index of deprecated symbols](http://developer.gnome.org/gtk3/stable/api-index-deprecated.html)
+* [Index of new symbols](http://developer.gnome.org/gtk3/stable/api-index-3-0.html)
+* [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
+  
+##Test 
 We compiled the library and the examples using test.sh.
 
-* gtk-hl.f90: 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is still present in GTK+ 3 but was not detected by cfwrapper.py.
+* gtk-hl.f90: 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is deprecated (see [GtkProgressBar orientation](http://developer.gnome.org/gtk3/stable/ch25s02.html#id1543181) for solution).
 
 * notebooks.f90: 'gtk_notebook_get_group' and 'gtk_notebook_set_group' deprecated since 2.24.
 
