@@ -1,3 +1,5 @@
+Back to [[Home]]
+
 Ubuntu 11.04 comes with GTK+ 2.24.4 by default. You need to install the development files of GTK+ 2 and libmpfr1ldbl. But you can also install GTK+ 3.0.8 (needs canberra):
 ```bash
 sudo apt-get install libgtk2.0-dev libmpfr1ldbl libgtk-3-dev libcanberra-gtk3-module
@@ -53,3 +55,5 @@ cfwrapper.py generates 8811 interfaces.
 
 ## GTK+ 3.0.8 (gtk3 branch)
 cfwrapper.py generates 8393 interfaces.
+
+Back to [[Home]]
