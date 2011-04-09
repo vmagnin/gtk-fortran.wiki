@@ -9,6 +9,7 @@ The second phase of the project is concentrating on testing and writing examples
 More [[Screenshots]].
 
 # News
+* 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
 * 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. See the [[Gtk3]] page.
 * 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
