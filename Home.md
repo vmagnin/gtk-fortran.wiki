@@ -130,9 +130,8 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk/stable/index.html)
-* Migrating from GTK+ 2 to GTK+ 3: 
-    * [[http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html]]
-    * [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]]
+* GTK+ 3.0: 
+    * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
     * [GTK+ 3.0 Reference Manual](http://developer.gnome.org/gtk3/stable/)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
 * [GTK+ Programming Forum](http://www.gtkforums.com/forum-3.html).
