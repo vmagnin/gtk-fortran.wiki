@@ -206,5 +206,4 @@ top-level window has a signal handler with an event structure.</dd>
 
 ## Routines
 
-The interfaces to the individual routines are listed on the [[High
-Level API]] page.
+The interfaces to the individual routines are listed on the [[Highlevel-API]] page.
