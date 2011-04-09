@@ -7,22 +7,15 @@ Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GD
 More [[Screenshots]].
 
 # News
+* 04-08-2011: examples now compile ten time faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
-* 04-05-2011: compilation time problem is being addressed in the test3 branch...
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
 * 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
 * 03-21-2011: first tests with GTK+ 2.24 and GTK+ 3. See the [[Gtk3]] page.
 * 03-20-2011: GtkAboutDialog widget added in bazaar.f90.
 * 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
-* 03-17-2011: all branches merged with the "master" branch.
-* 03-15-2011: a temporary test branch has been created, where logical(c_bool) have been replaced by integer(c_int) in all the project, GTK+ using an int for the gboolean type. This branch will be merged with the devel branch when enough tested.
-* 03-13-2011: bug correction in cfwrapper.py and gtk-auto.f90 => functions returning a gpointer now return a c_ptr instead of a c_funptr. 
-* 03-13-2011: updated menu.f90, bazaar.f90 and gtkhello2.f90. Only the events callback functions must have an "event" argument. In gtkhello2.f90, there is an example of passing data to a callback function (jtappin contribution).
-* 02-26-2011: A new example menu.f90 has been added. Enumerations are now automatically generated.
-* 02-22-2011: array arguments are now implemented. Add a script to compile and run all examples.
-* 02-21-2011: add links toward examples in the Screenshots page.
-* 02-20-2011: add a list of tested widgets.
-* 02-19-2011: add a bazaar.f90 example with many widgets.
+[[Older news]]
+
 
 # Installation
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
