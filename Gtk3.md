@@ -29,8 +29,11 @@ We compiled the library and the examples using test.sh.
 
 * gtk-hl.f90: 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is still present in GTK+ 3 but was not detected by cfwrapper.py.
 
+* bazaar.f90 : 'gtk_about_dialog_set_name' deprecated since 2.12.
 
-* mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3.
+* notebooks.f90: 'gtk_notebook_get_group' and 'gtk_notebook_set_group' deprecated since 2.24.
+
+* mandelbrot.f90: linking error, but this is not surprising since mandelbrot.f90 uses GDK functions that were noted as deprecated functions in GTK+ 2 and were thus removed from GTK+3. Should be removed from the gtk3 branch.
 
 * cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
 
@@ -44,11 +47,7 @@ We compiled the library and the examples using test.sh.
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
 ```
 
-* gtkhello2.f90: no problem.
-
-* notebooks.f90: ok, but there is still a problem with the group name (also in GTK+ 2.22 and 2.24).
-
-* tests.f90: no problem.
+* gtkhello2.f90, tests.f90, gtkbuilder.f90, gtkbuilder2.f90, list_demo.f90: no problem.
 
 #Python script test
 It runs without problem with the new default python interpreter (2.7.1 instead of 2.6.6).
