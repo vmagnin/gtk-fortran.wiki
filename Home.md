@@ -10,7 +10,7 @@ More [[Screenshots]].
 
 # News
 * 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. See the [[Gtk3]] page.
-* 04-08-2011: examples now compile ten time faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
+* 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
 * 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
@@ -22,11 +22,11 @@ More [[Screenshots]].
 # Installation
 First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page).
 
-To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and *-auto.f90 files. You can copy them in the same directory as your program or in a specific directory.
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. You can copy them in the same directory as your program or in a specific directory.
 
 gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
-The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices concerning the compilation time).
+The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.1.
 
 ## Linux
 If you use the GNU Fortran compiler, you need gfortran 4.6.0 or higher. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing something like:
@@ -51,7 +51,9 @@ Notes:
 
 
 ## Windows
-Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11 (GTK+ 2.16.6). For high-level examples you need GTK+ 2.18 or higher.
+Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11 (GTK+ 2.16.6). Copy the dll in your src directory.
+
+For high-level examples you need GTK+ 2.18 or higher.
 
 
 # Compilation
@@ -59,9 +61,11 @@ Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 
 See the test.sh bash script to compile all the library and all examples.
 
 ## Windows
-See the test.bat script to compile all the library and all examples. Before using this script, copy the dll of GIMP 2.6.11 (GTK+ 2.16.6) in the src directory.
+See the test.bat script to compile all the library and all examples.
 
 ## Advices to lower compilation time
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo...
+
 gtk-fortran modules offering interfaces to more than 8000 functions, you should add to your USE statements the ONLY option, e.g.:
 ```
 use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_title, &
@@ -70,7 +74,7 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_tit
       & CNULL, TRUE
 ```
 
-The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.py script can analyze your programs and generate the usemodules.txt file with the USE statements you should use. Simply type for example:
+The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.py script can analyze your programs and generate the usemodules.txt file with the USE statements you need. Simply type for example:
 ``` bash
 python usemodules.py ../examples
 ```
@@ -99,15 +103,10 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
     * Writing more examples to test a maximum of widgets.
     * For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing). See also [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].
 * One day ?
-    * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The following command generates an XML file describing all the objects, parameters, enumerations, functions of the GTK library. Such a file could be parsed by a python script to generate a complete binding.
-```bash
-g-ir-generate /usr/lib/girepository-1.0/Gtk-2.0.typelib > gtk.xml
-```
-Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
-But it seems Cairo is currently not supported.
+    * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The XML ".gir" files in /usr/share/gir-1.0/ could be parsed by a python script to generate a more complete binding. But it seems Cairo is currently not supported.
 
 # How can I help ?
-* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures (32/64 bits...) and with various Fortran compilers.
+* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
 * You can write new examples or improve existing examples and share them with the community.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
 * You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
@@ -129,10 +128,11 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
-* [GTK+ Reference Manual (version 2.22.1)](http://library.gnome.org/devel/gtk/2.22/index.html)
+* [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk/stable/index.html)
 * Migrating from GTK+ 2 to GTK+ 3: 
     * [[http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html]]
     * [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]]
+    * [GTK+ 3.0 Reference Manual](http://developer.gnome.org/gtk3/stable/)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
 * [GTK+ Programming Forum](http://www.gtkforums.com/forum-3.html).
 * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
