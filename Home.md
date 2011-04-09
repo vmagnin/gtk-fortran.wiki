@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-Gtk-fortran offers currently an interface to nearly 8600 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (GTK+ 2.22). The second phase of the project is concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
+gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). The second phase of the project is concentrating on testing and writing examples, and also migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
@@ -18,14 +18,16 @@ More [[Screenshots]].
 
 
 # Installation
-To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. 
+First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler.
 
-The only files you really need are gtk.f90, gtk-auto.f90 and gtkenums-auto.f90 (and also gtk-sup.f90 for list_demo.f90). You can copy them in the same directory as your program or in a specific directory. Note that the gtk-auto.f90 is quite big. But you can also delete the `include "gtk-auto.f90"` statement in gtk.f90 and copy only the interfaces of the GTK+ functions you need in your program (see the compilation time problem below).
+To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and *-auto.f90 files. You can copy them in the same directory as your program or in a specific directory.
 
-You need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present.
+gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
+
+The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices concerning the compilation time).
 
 ## Linux
-If you use the GNU Fortran compiler, a recent version of gfortran 4.6.0 is needed. The 4.6.0 20110107 experimental version is known to compile all the fortran files of the project under Linux Ubuntu 10.10 with GTK+ 2.22. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing:
+If you use the GNU Fortran compiler, you need gfortran 4.6.0 or higher. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing something like:
 ```bash
 sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
 ```
@@ -38,7 +40,6 @@ sudo apt-get install libgtk2.0-dev
 ```
 
 Notes: 
-
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 * gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
@@ -46,40 +47,17 @@ Notes:
     * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
 
 ## Windows
-All the examples were tested on the 13th Feb. 2011 under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11.
+Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11 (GTK+ 2.16.6). For high-level examples you need GTK+ 2.18 or higher.
 
 
 # Compilation
 ## Linux
-If you put gtk.f90, gtk-auto.f90 and gtkenums-auto.f90 in the same directory as your program gtkhello2, you can compile and execute with:
-```bash
-gfortran gtk.f90 gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
-./gtkhello2.out
-```
-
-You can also compile gtk.f90 once for all and link with gtk.o your programs:
-```bash
-gfortran -c gtk.f90 `pkg-config --cflags --libs gtk+-2.0`
-gfortran gtk.o gtkhello2.f90 -o gtkhello2 `pkg-config --cflags --libs gtk+-2.0`
-./gtkhello2.out
-```
+See the test.sh bash script to compile all the library and all examples.
 
 ## Windows
-In this example, we have copied the dll of GIMP-2.0 from its bin directory:
-```bash
-gfortran gtk.f90 gtkhello2.f90 -L. -llibgtk-win32-2.0-0 -llibgdk-win32-2.0-0 -llibgobject-2.0-0 -llibcairo-2 -llibgdk_pixbuf-2.0-0
-```
+See the test.bat script to compile all the library and all examples. Before using this script, copy the dll of GIMP 2.6.11 (GTK+ 2.16.6) in the src directory.
 
-You may add or remove libraries in the command line depending on your needs.
-
-## Compilation time
-gtk-auto.f90 has become quite big, so the compiling time can be important and depends on the compiler. For example, if we compile the mandelbrot_pixbuf.f90 example with an Intel Atom 1.83GHz:
-
-* gfortran 4.6.0 under Linux: 1'30''
-* gfortran 4.6.0 under Windows 7: 9'46''
-* g95 under Linux: 5'21''
-* Intel Fortran 12: it has been reported to be very long also (about 10 minutes, but on another machine).
-
+## Advices to lower compilation time
 In the test3 branch gtk-auto.f90 has been divided into seven files and "ONLY" statements have been added to "USE" statements. Compiling is now far faster: a few seconds ! This branch will be merged when everything will be ok.
 Advice: you should avoid to put a "use gtk" statement in a program or procedure if it contains already a "use" with another module also using gtk.
 
