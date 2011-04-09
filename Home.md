@@ -7,6 +7,7 @@ gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GD
 More [[Screenshots]].
 
 # News
+* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
 * 04-08-2011: examples now compile ten time faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
@@ -14,11 +15,11 @@ More [[Screenshots]].
 * 03-21-2011: first tests with GTK+ 2.24 and GTK+ 3. See the [[Gtk3]] page.
 * 03-20-2011: GtkAboutDialog widget added in bazaar.f90.
 * 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
+
 [[Older news]]
 
-
 # Installation
-First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler.
+First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page).
 
 To download all the project files, click on _Source_ (top left), then just below _Switch branches_ to "master" (if there is more than one branch), then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and *-auto.f90 files. You can copy them in the same directory as your program or in a specific directory.
 
@@ -58,8 +59,19 @@ See the test.sh bash script to compile all the library and all examples.
 See the test.bat script to compile all the library and all examples. Before using this script, copy the dll of GIMP 2.6.11 (GTK+ 2.16.6) in the src directory.
 
 ## Advices to lower compilation time
-In the test3 branch gtk-auto.f90 has been divided into seven files and "ONLY" statements have been added to "USE" statements. Compiling is now far faster: a few seconds ! This branch will be merged when everything will be ok.
-Advice: you should avoid to put a "use gtk" statement in a program or procedure if it contains already a "use" with another module also using gtk.
+gtk-fortran modules offering interfaces to more than 8000 functions, you should add to your USE statements the ONLY option, e.g.:
+```
+use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_title, &
+      & gtk_container_set_border_width, g_signal_connect, gtk_hbox_new, gtk_container_add, &
+      & gtk_button_new_with_label, gtk_box_pack_start, gtk_widget_show, gtk_main, FALSE, &
+      & CNULL, TRUE
+```
+
+The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.py script can analyze your programs and generate the usemodules.txt file with the USE statements you should use. Simply type for example:
+```
+python usemodules.py ../examples
+```
+But the script does not find all used symbols and you will generally need to complete the USE statements by hand.
 
 # Widgets
 All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [GtkAboutDialog](http://library.gnome.org/devel/gtk/stable/GtkAboutDialog.html), [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
@@ -69,10 +81,10 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * Macro functions (#define) are not implemented. 
 * Structures (struct) are not implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* 83 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* 85 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
 * Enums could cause problem with 64 bits systems.
-* g_signal_connect: should be declared as a function returning a c_long (handler_id).
+* g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 
@@ -81,8 +93,7 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * Second phase:
     * Automated tests are being implemented to verify that each kind of data is well passed in and out between Fortran and GTK+.
     * Writing more examples to test a maximum of widgets.
-    * gtk-auto.f90 will be updated with GTK+ 2.24 when Ubuntu 11.04 is available.
-    * A new branch will be created when GTK+ 3.0 is available in Ubuntu 11.04. For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing). See also [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].
+    * For your applications to [be ready for migration to GTK+ 3](http://library.gnome.org/devel/gtk/unstable/gtk-migrating-2-to-3.html), avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing). See also [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].
 * One day ?
     * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The following command generates an XML file describing all the objects, parameters, enumerations, functions of the GTK library. Such a file could be parsed by a python script to generate a complete binding.
 ```bash
