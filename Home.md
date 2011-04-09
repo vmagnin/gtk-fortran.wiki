@@ -1,18 +1,19 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). The second phase of the project is concentrating on testing and writing examples, and also migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
+gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). gtk-fortran has been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
+
+The second phase of the project is concentrating on testing and writing examples, and also migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
 More [[Screenshots]].
 
 # News
-* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
+* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. See the [[Gtk3]] page.
 * 04-08-2011: examples now compile ten time faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
 * 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
-* 03-21-2011: first tests with GTK+ 2.24 and GTK+ 3. See the [[Gtk3]] page.
 * 03-20-2011: GtkAboutDialog widget added in bazaar.f90.
 * 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
 
@@ -40,12 +41,14 @@ You also need the GTK+ development files:
 sudo apt-get install libgtk2.0-dev
 ```
 
-Notes: 
+Notes:
+
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 * gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
     * g95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
     * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
+
 
 ## Windows
 Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11 (GTK+ 2.16.6). For high-level examples you need GTK+ 2.18 or higher.
@@ -68,10 +71,11 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_tit
 ```
 
 The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.py script can analyze your programs and generate the usemodules.txt file with the USE statements you should use. Simply type for example:
-```
+``` bash
 python usemodules.py ../examples
 ```
 But the script does not find all used symbols and you will generally need to complete the USE statements by hand.
+Note also that the compilation time with gfortran under Windows is ten times longer than under Linux. We do not know why.
 
 # Widgets
 All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [GtkAboutDialog](http://library.gnome.org/devel/gtk/stable/GtkAboutDialog.html), [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
@@ -103,13 +107,11 @@ Or more simply, we can use the XML ".gir" files in /usr/share/gir-1.0/
 But it seems Cairo is currently not supported.
 
 # How can I help ?
-* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures (32/64 bits...) and with various Fortran compilers. The compilation time is an interesting data because the gtk-auto.f90 is quite big.
+* We need people compiling and running the examples under various OS (MacOS X and UNIX in particular), architectures (32/64 bits...) and with various Fortran compilers.
 * You can write new examples or improve existing examples and share them with the community.
-* If you master ISO_C_BINDING, you can verify the bindings in gtk-auto.f90: are the C types / Fortran types correspondences all correct ?
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
 * You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
 * Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>.
-
 
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
