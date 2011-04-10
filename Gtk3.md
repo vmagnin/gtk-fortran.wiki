@@ -41,7 +41,7 @@ We compiled the library and the examples using test.sh.
 
 * bazaar.f90 : it now runs, but there is still a problem with the drawing (expose-event). 'gtk_about_dialog_set_name' has been replaced by 'gtk_about_dialog_set_program_name'.
 
-* cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://library.gnome.org/devel/gtk/unstable/ch25s02.html]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
+* cairo-basics.f90, mandelbrot_pixbuf.f90: expose-event signal problem. See [[http://developer.gnome.org/gtk3/stable/ch25s02.html#id1574386]].: 'The GtkWidget "expose-event" signal has been replaced by a new "draw" signal, which takes a cairo_t instead of an expose event.' See also [[http://mkestner.blogspot.com/search?updated-min=2011-01-01T00%3A00%3A00-06%3A00&updated-max=2012-01-01T00%3A00%3A00-06%3A00&max-results=3]].
 
 ```bash
 (cairo-basics.f90.out:1783): GLib-GObject-WARNING **: /build/buildd/glib2.0-2.28.4/./gobject/gsignal.c:2275: signal `expose-event' is invalid for instance `0x9056008'
