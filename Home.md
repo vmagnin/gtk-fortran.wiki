@@ -1,8 +1,8 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). gtk-fortran has been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
+gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). gtk-fortran has already been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
 
-The second phase of the project is concentrating on testing and writing examples, and also migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
+The second phase of the project is now concentrating on testing, writing examples and migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
@@ -111,7 +111,7 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * You can write new examples or improve existing examples and share them with the community.
 * If you have knowledge about GObject Introspection, your help can be precious for future versions.
 * You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
-* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>.
+* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords. It will improve the pagerank of the project in search engines.
 
 # History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
