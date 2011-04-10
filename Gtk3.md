@@ -40,7 +40,7 @@ We compiled the library and the examples using test.sh. Everything is now runnin
 'menu_proxy_module_load': ./menu.f90.out: undefined symbol: menu_proxy_module_load
 (menu.f90.out:1788): Gtk-WARNING **: Failed to load type module: (null)
 ```
-* notebooks.f90: it now runs. 'gtk_notebook_get_group' and 'gtk_notebook_set_group' deprecated since 2.24. Same message than with menu.f90.
+* notebooks.f90: it now runs. 'gtk_notebook_get_group' and 'gtk_notebook_set_group' deprecated since 2.24. Same message "menu_proxy_module_load" than with menu.f90 and hl_menu.f90.
 
 * gtk-hl.f90: it now runs. 'gtk_box_pack_start_defaults' deprecated since 2.14, 'gtk_object_destroy' deprecated since 2.24, 'gtk_progress_bar_set_orientation' is deprecated (see [GtkProgressBar orientation](http://developer.gnome.org/gtk3/stable/ch25s02.html#id1543181) for solution).
 
