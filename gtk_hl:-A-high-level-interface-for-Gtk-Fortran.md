@@ -4,10 +4,10 @@ This document describes a higher-level interface to the Gtk-Fortran
 package. The aim of this module to to make the development of widget
 interfaces somewhat less intimidating to the typical scientific
 programmer. The two main drivers of this have been: the widget routines
-in IDL (Interactive Data Language http://www.ittvis.com/) which allow the development
+in IDL (Interactive Data Language [[http://www.ittvis.com/]]) which allow the development
 of complex GUIs with a much simpler interface than that in plain
 GTK; and the Pilib
-project (http://pilib.beta-centauri.de/index.php/Main_Page)
+project ([[http://pilib.beta-centauri.de/index.php/Main_Page]])
 which was an earlier attempt to build a widget toolkit for Fortran but
 which is now essentially defunct.
 
@@ -81,17 +81,17 @@ module handlers
   use gtk_hl
   implicit none
 contains
-     .
-     .
-     .
+.
+.
+.
 end module handlers
 
 program my_gui_app
   use handlers
   implicit none
-     .
-     .
-     .
+.
+.
+.
 end program my_gui_app
 </pre>
 
@@ -161,7 +161,7 @@ Callback routines (also known as signal handlers or event handlers) are
 called when an action is performed on a widget (e.g. clicking a button).
 They are usually (though not always) subroutines (details of all
 signals and their requirements can be found in the Gtk documentation
-page at http://www.gtk.org/documentation.html). Generally
+page at [[http://www.gtk.org/documentation.html]]). Generally
 callbacks fall into 2 categories:
 <dl>
 <dt>Gtk Signals</dt><dd> Here there are just 2 arguments to the subroutine,
