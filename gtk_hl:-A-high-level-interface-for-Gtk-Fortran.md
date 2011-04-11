@@ -30,21 +30,23 @@ for a program:
 <dt>Standard:</dt>
 
 <dd>
-<pre>
+
+```fortran
 abut = gtk_button_new_with_label("Apply"//cnull)
 call g_signal_connect(abut, "clicked", c_funloc(run_it), &
      & NULL)
 call gtk_widget_set_tooltip_text(abut, "Run the analysis"//cnull)
 call gtk_widget_set_sensitive(abut, FALSE)
-</pre>
+```
 
 </dd>
 <dt>High Level:</dt>
 <dd> 
-<pre>
+
+```fortran
 abut = hl_gtk_button_new("Apply"//cnull, sensitive=FALSE, &
    & clicked=c_funloc(run_it), tooltip="Run the analysis"//cnull)
-</pre>
+```
 </dd></dl>
 
 While this example only reduces four calls to one, in other cases many
@@ -76,7 +78,8 @@ already includes `gtk`, `gtk_sup` and
 doing so will only slow down compilation. The example below
 shows the essential elements to make
 `gtk_hl` available.
-<br><pre>
+
+```fortran
 module handlers
   use gtk_hl
   implicit none
@@ -93,7 +96,7 @@ program my_gui_app
 .
 .
 end program my_gui_app
-</pre>
+```
 
 ### Argument conventions
 
@@ -167,10 +170,11 @@ callbacks fall into 2 categories:
 <dt>Gtk Signals</dt><dd> Here there are just 2 arguments to the subroutine,
   the widget emitting the signal and a user data value, so a suitable
   declaration would be.
-<pre>
+
+```fortran
   subroutine my_handler(widget, gdata) bind(c)
     type(c_ptr), value :: widget, gdata
-</pre>
+```
   The `gdata` argument is the data that was passed when the
   signal was attached, it may be of any type and can be used in any way
   the user thinks fit, values may be passed both into and out of the
@@ -179,7 +183,7 @@ callbacks fall into 2 categories:
   pointer to the appropriate type and use the `c_f_pointer`
   subroutine to convert the pointer. In the example below, the data is
   just an integer.
-<pre>
+```fortran
     integer, pointer :: fdata
 
     if (c_associated(gdata)) then
@@ -188,17 +192,17 @@ callbacks fall into 2 categories:
        .  ! Do stuff with the data
        .
     endif
-</pre>
+```
 Note that you don't need to re-attach the Fortran values in any way
 after manipulating them.</dd>
 <dt>Gdk Events</dt><dd> Signals passed from the Gdk drawing system (including
   GdkPixbuf and Cairo) have associated event structures which are
   passed as a second argument to the callback, so the declaration
   becomes:
-<pre>
+```fortran
   subroutine my_event_handler(widget, event, gdata) bind(c)
     type(c_ptr), value :: widget, event, gdata
-</pre>
+```
 At present, the GtkFortran interface does not extract the event
 structures, and from the high level interface (to date) only the
 top-level window has a signal handler with an event structure.</dd>
@@ -207,3 +211,13 @@ top-level window has a signal handler with an event structure.</dd>
 ## Routines
 
 The interfaces to the individual routines are listed on the [[Highlevel-API]] page.
+
+## To Do
+
+There are still quite a lot of widgets need a high-level interface. The major ones right now look to be:
+
+* Sliders and Spin boxes -- Written and tested on GTK2, needs GTK3 testing
+* Multiline text editor -- First cut written, not tested yet.
+* Combobox.
+* Multicolumn list.
+* Notebook containers (possibly).
