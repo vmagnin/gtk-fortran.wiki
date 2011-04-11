@@ -1,5 +1,4 @@
 Back to [[Home]]
-
 # gtk3 branch status (GTK+ 3.0.8)
 ##Useful links for migrating
 * [Index of deprecated symbols](http://developer.gnome.org/gtk3/stable/api-index-deprecated.html)
@@ -7,8 +6,9 @@ Back to [[Home]]
 * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
   
 ##Test 
-We compiled the library and the examples using test.sh, under Ubuntu 11.04 (see below for installation). All examples are now running !
-[[gtk3 fixed problems]]
+We compiled the library and the examples using test.sh, under Ubuntu 11.04 (see below for installation). All examples are now running ! The problems that were encountered and fixed are listed here: [[gtk3 fixed problems]]
+
+When running menu.f90, hl_menu.f90 and notebooks.f90, some "undefined symbol: menu_proxy_module_load" messages appear. It seems this error arises because GTK+ 3.0 is not fully integrated in the Ubuntu 11.04 desktop. It would be interesting to test these examples with the alpha of Fedora 15 which includes GNOME 3.
 
 #Python script test
 It runs without problem with the new default python interpreter (2.7.1 instead of 2.6.6). With GTK+ 2.24.4 (master branch) cfwrapper.py generates 8811 interfaces. With GTK+ 3.0.8 (gtk3 branch) cfwrapper.py generates 8466 interfaces.
