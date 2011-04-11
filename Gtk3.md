@@ -7,7 +7,9 @@ When running menu.f90, hl_menu.f90 and notebooks.f90, some "undefined symbol: me
 #Python script test
 It runs without problem with the new default python interpreter (2.7.1 instead of 2.6.6). With GTK+ 2.24.4 (master branch) cfwrapper.py generates 8811 interfaces. With GTK+ 3.0.8 (gtk3 branch) cfwrapper.py generates 8466 interfaces.
 
-#Useful links for migrating to GTK+ 3.0
+#Advices for migrating to GTK+ 3.0
+If you still use GTK+ 2, for your applications to be 3.0 ready, avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
+
 * [Index of deprecated symbols](http://developer.gnome.org/gtk3/stable/api-index-deprecated.html)
 * [Index of new symbols](http://developer.gnome.org/gtk3/stable/api-index-3-0.html)
 * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
