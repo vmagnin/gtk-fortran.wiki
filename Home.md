@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
  
-gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). gtk-fortran has already been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
+gtk-fortran offers currently an interface to around 8800 GTK+ 2.24 and 8450 GTK+ 3.0 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
@@ -9,7 +9,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
-* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run. See the [[Gtk3]] page.
+* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
 * 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
 * 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
 * 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
@@ -66,7 +66,7 @@ See the test.sh bash script to compile all the library and all examples.
 See the test.bat script to compile all the library and all examples.
 
 ## Advices to lower compilation time
-Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo...
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
 
 gtk-fortran modules offering interfaces to more than 8000 functions, you should add to your USE statements the ONLY option, e.g.:
 ```
@@ -81,7 +81,7 @@ The compilation time will be ten times faster than with a simple "use gtk" state
 python usemodules.py ../examples
 ```
 But the script does not find all used symbols and you will generally need to complete the USE statements by hand.
-Note also that the compilation time with gfortran under Windows is ten times longer than under Linux. We do not know why.
+Note also that the compilation time with gfortran under Windows is ten times longer than under Linux (why ?)
 
 # Widgets
 All these widgets and functions have been partially tested: [GtkWidget](http://library.gnome.org/devel/gtk/stable/GtkWidget.html), [GtkWindow](http://library.gnome.org/devel/gtk/stable/GtkWindow.html), [GtkContainer](http://library.gnome.org/devel/gtk/stable/GtkContainer.html), gtk_main_quit(), [g_signal_connect()](http://library.gnome.org/devel/gobject/stable/gobject-Signals.html), [GtkActionGroup](http://library.gnome.org/devel/gtk/stable/GtkActionGroup.html), [GtkUIManager](http://library.gnome.org/devel/gtk/stable/GtkUIManager.html), [GtkProgressBar](http://library.gnome.org/devel/gtk/stable/GtkProgressBar.html), [GtkTable](http://library.gnome.org/devel/gtk/stable/GtkTable.html), [GtkButton](http://library.gnome.org/devel/gtk/stable/GtkButton.html), [GtkLabel](http://library.gnome.org/devel/gtk/stable/GtkLabel.html), [GtkEntry](http://library.gnome.org/devel/gtk/stable/GtkEntry.html), [GtkTextView](http://library.gnome.org/devel/gtk/stable/GtkTextView.html), [GtkTextBuffer](http://library.gnome.org/devel/gtk/stable/GtkTextBuffer.html), [GtkScrolledWindow](http://library.gnome.org/devel/gtk/stable/GtkScrolledWindow.html), [GtkDrawingArea](http://library.gnome.org/devel/gtk/stable/GtkDrawingArea.html), [GtkFileChooserButton](http://library.gnome.org/devel/gtk/stable/GtkFileChooserButton.html), [GtkNotebook](http://library.gnome.org/devel/gtk/stable/GtkNotebook.html), [GtkAboutDialog](http://library.gnome.org/devel/gtk/stable/GtkAboutDialog.html), [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), [gdk-cairo-create()](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-create), [gdk_cairo_set_source_pixbuf](http://library.gnome.org/devel/gdk/stable/gdk-Cairo-Interaction.html#gdk-cairo-set-source-pixbuf),  cairo_set_line_width(), cairo_move_to(), cairo_line_to(), cairo_stroke(), cairo_set_source_rgb(), cairo_curve_to(), cairo_paint(), cairo_destroy(), [GdkPixbuf](http://library.gnome.org/devel//gdk-pixbuf/stable/gdk-pixbuf-gdk-pixbuf.html)...
@@ -94,6 +94,7 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * 85 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
 * Enums could cause problem with 64 bits systems.
+* All enums are in the gtk module. It would be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
@@ -102,8 +103,7 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * The first phase (proof concept) is over.
 * Second phase:
     * Writing more examples to test a maximum of widgets.
-    * Migrating to GTK+ 3.0. For your applications to be ready, avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing). See also [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html).
-* One day ?
+* Future:
     * Currently, the interfaces are generated by parsing the C header files with a python script using regular expressions. But the parsing is not perfect. Perhaps we could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The XML ".gir" files in /usr/share/gir-1.0/ could be parsed by a python script to generate a more complete binding. But it seems Cairo is currently not supported.
 
 # How can I help ?
