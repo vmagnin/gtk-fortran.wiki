@@ -2,15 +2,16 @@ The gtk-fortran project aims to offer scientists programming in Fortran a cross-
  
 gtk-fortran offers currently an interface to around 8800 GTK+ functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries (currently GTK+ 2.24.4). gtk-fortran has already been tested under Linux, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
 
-The second phase of the project is now concentrating on testing, writing examples and migrating to GTK+ 3.0. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
+The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
 [[notebooks.png|frame|alt=Notebooks example with gtk-fortran]]
 
 More [[Screenshots]].
 
 # News
+* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run. See the [[Gtk3]] page.
 * 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
-* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. See the [[Gtk3]] page.
+* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
 * 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 * 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
