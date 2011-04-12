@@ -220,4 +220,5 @@ There are still quite a lot of widgets need a high-level interface. The major on
 * Multiline text editor -- First cut written, not tested yet.
 * Combobox.
 * Multicolumn list.
+* File Chooser
 * Notebook containers (possibly).
