@@ -216,8 +216,8 @@ The interfaces to the individual routines are listed on the [[Highlevel-API]] pa
 
 There are still quite a lot of widgets need a high-level interface. The major ones right now look to be:
 
-* Sliders and Spin boxes -- Written and tested on GTK2, needs GTK3 testing
-* Multiline text editor -- First cut written, not tested yet.
+* Sliders and Spin boxes _(committed 12 Apr 11)_
+* Multiline text editor _(committed 12 Apr 11)_
 * Combobox.
 * Multicolumn list.
 * File Chooser
