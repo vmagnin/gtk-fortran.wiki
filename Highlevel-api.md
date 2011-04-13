@@ -46,6 +46,8 @@
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
 </table>
+
+
 ### Buttons
 
 #### hl_gtk_button_new
@@ -79,6 +81,7 @@
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
 </table>
+
 #### hl_gtk_check_button_new
 
       function hl_gtk_check_button_new(label, toggled, data, tooltip, &
@@ -114,6 +117,7 @@
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
 </table>
+
 #### hl_gtk_radio_button_new
 
       function hl_gtk_radio_button_new(group, label, toggled, data, tooltip, &
@@ -155,6 +159,7 @@
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
 </table>
+
 #### hl_gtk_radio_group_set_select
 
       subroutine hl_gtk_radio_group_set_select(group, index)
@@ -173,6 +178,7 @@
 <tr><td> INDEX </td><td>  integer </td><td>  required </td><td>  The index of the button to set
  		(starting from the first as 0).
 </table>
+
 #### hl_gtk_radio_group_get_select
 
       function hl_gtk_radio_group_get_select(group) result(index)
@@ -186,6 +192,7 @@
 <tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group of the last button added to
  		the radio menu
 </table>
+
 ### Text Entry
 
 #### hl_gtk_entry_new
@@ -228,6 +235,31 @@
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
 </table>
+
+#### hl_gtk_entry_get_text
+
+      subroutine hl_gtk_entry_get_text(entry, text, status)
+ Return the text in an entry box as a fortran string.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ENTRY </td><td>  c_ptr </td><td>  required </td><td>  The text entry to read
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  f_string </td><td>  required </td><td>  The text read.
+
+</td>
+</tr>
+<tr><td> STATUS </td><td>  c_int </td><td>  optional </td><td>  Returns -1 if the string is truncated.
+</td>
+</tr></table>
+
+ To return the text as a c-pointer use gtk_entry_get_text
+
 ### List1
 
 This is a single column list based on the GtkTreeView widget system.
@@ -279,6 +311,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> HEIGHT </td><td>  integer </td><td>  optional </td><td>  The height of the display (this is
             actually the height of the scroll box).
 </table>
+
 #### hl_gtk_list1_ins
 
       subroutine hl_gtk_list1_ins(list, text, row)
@@ -300,6 +333,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row at which to insert the text
  		(omit to append)
 </table>
+
 #### hl_gtk_list1_rem
 
       subroutine hl_gtk_list1_rem(list, row)
@@ -316,6 +350,7 @@ This is a single column list based on the GtkTreeView widget system.
 </tr>
 <tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
 </table>
+
 #### hl_gtk_list1_get_selections
 
       function hl_gtk_list1_get_selections(list, indices, selection) result(count)
@@ -345,6 +380,7 @@ This is a single column list based on the GtkTreeView widget system.
 </tr></table>
 
  Returns the number of selections.
+
 ### Pulldown Menu
 
 #### hl_gtk_menu_new
@@ -360,6 +396,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> ORIENTATION </td><td>  integer </td><td>  optional </td><td>  Whether to lay out the top level
  		horizontaly or vertically.
 </table>
+
 #### hl_gtk_menu_submenu_new
 
       function hl_gtk_menu_submenu_new(menu, label, tooltip, pos) result(submenu)
@@ -385,6 +422,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
  		(omit to append)
 </table>
+
 #### hl_gtk_menu_item_new
 
       function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, pos) &
@@ -421,6 +459,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
  		(omit to append)
 </table>
+
 ### Progress Bar
 
 #### hl_gtk_progress_bar_new
@@ -440,6 +479,7 @@ This is a single column list based on the GtkTreeView widget system.
 <tr><td> STEP </td><td>  double </td><td>  optional </td><td>  The fractional step to advance when
  		pulsing the bar
 </table>
+
 #### hl_gtk_progress_bar_set_f
 
       subroutine hl_gtk_progress_bar_set_f(bar, val, string, text)
@@ -468,6 +508,7 @@ This is a single column list based on the GtkTreeView widget system.
 
  This routine is normally accessed via the generic interface
  hl_gtk_progress_bar
+
 #### hl_gtk_progress_bar_set_ii
 
       subroutine hl_gtk_progress_bar_set_ii(bar, val, maxv, string, text)
@@ -500,6 +541,7 @@ This is a single column list based on the GtkTreeView widget system.
 
  This routine is normally accessed via the generic interface
  hl_gtk_progress_bar
+
 ### Dialogue
 
 The message dialogue provided is here because, the built-in message
@@ -532,6 +574,7 @@ based around the plain GtkDialog family.
 </tr></table>
 
  The return value is the response code, not the widget.
+
 ### Box
 
 A simplified way to make vertical or horizontal boxes
@@ -560,6 +603,7 @@ procedure is removed from GTK3.x
 </tr>
 <tr><td> SPACING </td><td>  c_int </td><td>  optional </td><td>  Set the space between children.
 </table>
+
 #### hl_gtk_box_pack
 
       subroutine hl_gtk_box_pack(box, child, expand, fill, padding, atend)
@@ -596,4 +640,701 @@ procedure is removed from GTK3.x
 </tr>
 <tr><td> ATEND </td><td>  boolean </td><td>  optional </td><td>  If present and TRUE, then put the child at
  		the end of the box rather than the start.
+</table>
+
+### Sliders and Spin buttons
+
+GTK sliders and spin buttons use floating point values, the HL interface
+implements an automatic interface selection between a floating point or
+an integer slider.
+
+Although they belong to completely different widget families in GTK, the
+interfaces are very similar, which is why they are grouped together here.
+#### hl_gtk_slider_flt_new
+
+      function hl_gtk_slider_flt_new(vmin, vmax, step, vertical, initial_value, &
+           & value_changed, data, digits, sensitive, tooltip, draw, length) &
+           & result(slider)
+ Floating point version of a slider
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VMIN </td><td>  c_double </td><td>  required </td><td>  The minimum value for the slider
+
+</td>
+</tr>
+<tr><td> VMAX </td><td>  c_double </td><td>  required </td><td>  The maximum value for the slider
+
+</td>
+</tr>
+<tr><td> STEP </td><td>  c_double </td><td>  required </td><td>  The step for the slider.
+
+</td>
+</tr>
+<tr><td> VERTICAL </td><td>  boolean </td><td>  optional </td><td>  if TRUE then a vertical slider is created
+ 		if FALSE or absent, then a horizontal silder is created.
+
+</td>
+</tr>
+<tr><td> INITIAL_VALUE </td><td>  c_double </td><td>  optional </td><td>  Set the intial value of the slider
+
+</td>
+</tr>
+<tr><td> VALUE_CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the
+ 		"value-changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass the the value_changed callback.
+
+</td>
+</tr>
+<tr><td> DIGITS </td><td>  c_int </td><td>  optional </td><td>  Number of decimal places to show.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is created in the
+ 		sensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display.
+
+</td>
+</tr>
+<tr><td> DRAW </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to suppress writing the
+ 		value.
+
+</td>
+</tr>
+<tr><td> LENGTH </td><td>  c_int </td><td>  optional </td><td>  Set the length of the slider in pixels
+</td>
+</tr></table>
+
+ This routine is usually called via its generic interface
+ hl_gtk_slider_new
+
+#### hl_gtk_slider_int_new
+
+      function hl_gtk_slider_int_new(imin, imax, vertical, initial_value, &
+           & value_changed, data, sensitive, tooltip, draw, length) result(slider)
+ Floating point version of a slider
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> IMIN </td><td>  c_int </td><td>  required </td><td>  The minimum value for the slider
+
+</td>
+</tr>
+<tr><td> IMAX </td><td>  c_int </td><td>  required </td><td>  The maximum value for the slider
+
+</td>
+</tr>
+<tr><td> VERTICAL </td><td>  boolean </td><td>  optional </td><td>  if TRUE then a vertical slider is created
+ 		if FALSE or absent, then a horizontal silder is created.
+
+</td>
+</tr>
+<tr><td> INITIAL_VALUE </td><td>  c_int </td><td>  optional </td><td>  Set the intial value of the slider
+
+</td>
+</tr>
+<tr><td> VALUE_CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the
+ 		"value-changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass the the value_changed callback.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is created in the
+ 		sensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display.
+
+</td>
+</tr>
+<tr><td> DRAW </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to suppress writing the
+ 		value.
+
+</td>
+</tr>
+<tr><td> LENGTH </td><td>  c_int </td><td>  optional </td><td>  Set the length of the slider in pixels
+</td>
+</tr></table>
+
+ This routine is usually called via its generic interface
+ hl_gtk_slider_new
+
+#### hl_gtk_slider_get_value
+
+      function hl_gtk_slider_get_value(slider) result(val)
+ Get the value of a slider
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to read.
+</td>
+</tr></table>
+
+ Note even for an integer slider we get a float value but there's
+ no problem letting Fortran do the truncation
+
+#### hl_gtk_slider_set_flt
+
+      subroutine hl_gtk_slider_set_flt(slider, val)
+ Set a floating point value for a slider
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to set.
+
+</td>
+</tr>
+<tr><td> VAL </td><td>  c_double </td><td>  required </td><td>  The value to set.
+</td>
+</tr></table>
+
+ This is usually accessed via the generic interface hl_gtk_slider_set_value
+
+#### hl_gtk_slider_set_int
+
+      subroutine hl_gtk_slider_set_int(slider, val)
+ Set a floating point value for a slider
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to set.
+
+</td>
+</tr>
+<tr><td> VAL </td><td>  c_int </td><td>  required </td><td>  The value to set.
+</td>
+</tr></table>
+
+ This is usually accessed via the generic interface hl_gtk_slider_set_value
+
+#### hl_gtk_spin_button_flt_new
+
+      function hl_gtk_spin_button_flt_new(vmin, vmax, step, initial_value, &
+           & value_changed, data, digits, sensitive, tooltip, wrap) &
+           & result(spin_button)
+ Floating point version of a spin_button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VMIN </td><td>  c_double </td><td>  required </td><td>  The minimum value for the spin_button
+
+</td>
+</tr>
+<tr><td> VMAX </td><td>  c_double </td><td>  required </td><td>  The maximum value for the spin_button
+
+</td>
+</tr>
+<tr><td> STEP </td><td>  c_double </td><td>  required </td><td>  The step for the spin_button.
+
+</td>
+</tr>
+<tr><td> INITIAL_VALUE </td><td>  c_double </td><td>  optional </td><td>  Set the intial value of the spin_button
+
+</td>
+</tr>
+<tr><td> VALUE_CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the
+ 		"value-changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass the the value_changed callback.
+
+</td>
+</tr>
+<tr><td> DIGITS </td><td>  c_int </td><td>  optional </td><td>  Number of decimal places to show.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is created in the
+ 		sensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display.
+
+</td>
+</tr>
+<tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
+ 		exceeded
+</td>
+</tr></table>
+
+ This routine is usually called via its generic interface
+ hl_gtk_spin_button_new
+
+#### hl_gtk_spin_button_int_new
+
+      function hl_gtk_spin_button_int_new(imin, imax, initial_value, &
+           & value_changed, data, sensitive, tooltip, wrap) result(spin_button)
+ Floating point version of a spin_button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> IMIN </td><td>  c_int </td><td>  required </td><td>  The minimum value for the spin_button
+
+</td>
+</tr>
+<tr><td> IMAX </td><td>  c_int </td><td>  required </td><td>  The maximum value for the spin_button
+
+</td>
+</tr>
+<tr><td> INITIAL_VALUE </td><td>  c_int </td><td>  optional </td><td>  Set the intial value of the spin_button
+
+</td>
+</tr>
+<tr><td> VALUE_CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the
+ 		"value-changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass the the value_changed callback.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is created in the
+ 		sensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display.
+
+</td>
+</tr>
+<tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
+ 		exceeded
+</td>
+</tr></table>
+
+ This routine is usually called via its generic interface
+ hl_gtk_spin_button_new
+
+#### hl_gtk_spin_button_get_value
+
+      function hl_gtk_spin_button_get_value(spin_button) result(val)
+ Get the value of a spin_button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SPIN_BUTTON </td><td>  c_ptr </td><td>  required </td><td>  The spin_button to read.
+</td>
+</tr></table>
+
+ Note even for an integer spin_button we get a float value but there's
+ no problem letting Fortran do the truncation
+
+#### hl_gtk_spin_button_set_flt
+
+      subroutine hl_gtk_spin_button_set_flt(spin_button, val)
+ Set a floating point value for a spin_button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SPIN_BUTTON </td><td>  c_ptr </td><td>  required </td><td>  The spin_button to set.
+
+</td>
+</tr>
+<tr><td> VAL </td><td>  c_double </td><td>  required </td><td>  The value to set.
+</td>
+</tr></table>
+
+ This is usually accessed via the generic interface hl_gtk_spin_button_set_value
+
+#### hl_gtk_spin_button_set_int
+
+      subroutine hl_gtk_spin_button_set_int(spin_button, val)
+ Set a floating point value for a spin_button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SPIN_BUTTON </td><td>  c_ptr </td><td>  required </td><td>  The spin_button to set.
+
+</td>
+</tr>
+<tr><td> VAL </td><td>  c_int </td><td>  required </td><td>  The value to set.
+</td>
+</tr></table>
+
+ This is usually accessed via the generic interface hl_gtk_spin_button_set_value
+
+### Multi-line text box
+
+This is based around the GtkTextView widget family. The HL interface hides
+the text buffer from the user, except in some callbacks where the signal
+is attached to the buffer not the view.
+
+If you do need to access the text buffer directly it can be obtained with
+the gtk_text_view_get_buffer function, or it can be returned via the optional
+BUFFER argument to the constructor.
+#### hl_gtk_text_view_new
+
+      function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
+           & insert_text, data_insert_text, delete_range, data_delete_range, &
+           & initial_text, sensitive, tooltip, ssize, buffer) result(view)
+ A multiline text edit widget
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SCROLL </td><td>  c_ptr </td><td>  optional </td><td>  A scrolled window in which the text editor
+ 		is placed. If it is present, then it must be used used for packing the
+ 		widget into your application. If it is not used, then scroll bars
+ 		will not be added if the text goes beyond the edge of the box.
+
+</td>
+</tr>
+<tr><td> EDITABLE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make a non-editable text box.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "activate" signal.
+
+</td>
+</tr>
+<tr><td> DATA_CHANGED </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to/from the activate
+ 		callback
+
+</td>
+</tr>
+<tr><td> INSERT_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "insert-text" signal.
+ 		This handler is attached to the text buffer not the text view.
+
+</td>
+</tr>
+<tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  User data for the insert-text callback.
+
+</td>
+</tr>
+<tr><td> DELETE_RANGE </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "delete-range" signal.
+ 		This handler is attached to the text buffer not the text view.
+
+</td>
+</tr>
+<tr><td> DATA_DELETE_RANGE </td><td>  c_ptr </td><td>  optional </td><td>  User data for the delete-range callback.
+
+</td>
+</tr>
+<tr><td> INITIAL_TEXT </td><td>  string() </td><td>  optional </td><td>  Initial text to put in the text window.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
+
+</td>
+</tr>
+<tr><td> SSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Size of the scroll widget.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer/
+</td>
+</tr></table>
+
+ NOTE -- The insert-text and delete-range callbacks take extra arguments. They
+ are called before the buffer is actually modified. The changed callback is called
+ after the change.
+
+#### hl_gtk_text_view_insert
+
+      subroutine hl_gtk_text_view_insert(view, text, line, column, replace, &
+           & at_cursor, buffer)
+ Insert text to an text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view into which to insert.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  The text to insert.
+
+</td>
+</tr>
+<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to insert (if omitted,
+ 		then the text is appended).
+
+</td>
+</tr>
+<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column as which to insert the text
+ 		(If omitted, then insert at the start of the line).
+
+</td>
+</tr>
+<tr><td> REPLACE </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE and LINE and COLUMN are omitted
+ 		then replace the text in the buffer.
+
+</td>
+</tr>
+<tr><td> AT_CURSOR </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to insert the text at the
+ 		cursor. 
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer in which to insert the text
+ 		If this is given, then VIEW is ignored -- used in signal
+ 		handlers attached to the buffer.
+</table>
+
+#### hl_gtk_text_view_delete
+
+      subroutine hl_gtk_text_view_delete(view, line, column, n_chars, n_lines, &
+           & buffer)
+ Delete from a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view from which to delete.
+
+</td>
+</tr>
+<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to start the deletion
+
+</td>
+</tr>
+<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start the deletion.
+ 		required if N_CHARS is given. Ignored if N_LINES is given.
+
+</td>
+</tr>
+<tr><td> N_CHARS </td><td>  c_int </td><td>  optional </td><td>  How many characters to delete. 
+
+</td>
+</tr>
+<tr><td> N_LINES </td><td>  c_int </td><td>  optional </td><td>  How many lines to delete.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to delete. If this
+ 		is given, then VIEW is ignored, used in signal handlers
+ 		attached to the buffer.
+</td>
+</tr></table>
+
+ If no location specifiers are given then the buffer is cleared
+
+#### hl_gtk_text_view_get_text
+
+      subroutine hl_gtk_text_view_get_text(view, text, start_line, start_column, &
+           & end_line, end_column, hidden, buffer)
+ Get text from s text view.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to read.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  A variable to contain the output text.
+
+</td>
+</tr>
+<tr><td> START_LINE </td><td>  c_int </td><td>  optional </td><td>  The first line to read.
+
+</td>
+</tr>
+<tr><td> START_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start reading.
+
+</td>
+</tr>
+<tr><td> END_LINE </td><td>  c_int </td><td>  optional </td><td>  The last line to read.
+
+</td>
+</tr>
+<tr><td> END_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to stop reading.
+
+</td>
+</tr>
+<tr><td> HIDDEN </td><td>  boolean </td><td>  optional </td><td>  If set to FALSE, then do not get hidden
+ 		characters
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to read. If this
+ 		is given, then VIEW is ignored, useful for signal handlers
+ 		attached to the buffer.
+</td>
+</tr></table>
+
+ Note the rules for selection.
+
+ * If no selection arguments are present, the whole text is returned.
+ * If either start_column or end_column is absent, but the matching line
+ is present, then selection is by line.
+ * If end_line is absent, but both columns are present, then the selection
+ is within start_line
+ * If neither start_line nor start_column is present, then the selection is
+ from the start of the buffer
+ * If neither end_line nor end_column is present, then the selection is
+ to the end of the buffer.
+
+#### hl_gtk_text_view_get_cursor
+
+      function hl_gtk_text_view_get_cursor(view, buffer) result(ipos)
+ Get the current cursor location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The buffer to query (if given, then
+ 		VIEW is ignored).
+</td>
+</tr></table>
+
+ Returns a 3-element array with the line, column and offset of the cursor
+
+#### hl_gtk_text_view_get_selection
+
+      function hl_gtk_text_view_get_selection(view, s_start, s_end, buffer) &
+           & result(issel)
+ Get the selection range 
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query.
+
+</td>
+</tr>
+<tr><td> S_START </td><td>  c_int() </td><td>  required </td><td>  The start of the selection. (line, column, offset)
+
+</td>
+</tr>
+<tr><td> S_END </td><td>  c_int() </td><td>  required </td><td>  The end of the selection. (line, column, offset)
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer to query. If present, then the
+ 		view argument is ignored.
+</td>
+</tr></table>
+
+ Returns TRUE if there is a selection, FALSE if there isn't
+
+#### hl_gtk_text_view_get_modified
+
+      function hl_gtk_text_view_get_modified(view) result(ismod)
+ Check if the buffer of a text view is modified
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to check.
+</td>
+</tr></table>
+
+ N.B. No BUFFER argument is provided as gtk_text_buffer_get_modified
+ is just a single call
+
+#### hl_gtk_text_view_set_modified
+
+      subroutine hl_gtk_text_view_set_modified(view, state)
+ Set/clear the modified flag on the text buffer of a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to set
+
+</td>
+</tr>
+<tr><td> STATE </td><td>  boolean </td><td>  required </td><td>  The state to set the flag to.
+</table>
+
+#### hl_gtk_text_view_get_info
+
+      subroutine hl_gtk_text_view_get_info(view, nlines, nchars, ncline, buffer)
+ Get various useful information about a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The view to query
+
+</td>
+</tr>
+<tr><td> NLINES </td><td>  c_int </td><td>  optional </td><td>  Return the number of lines in the view
+
+</td>
+</tr>
+<tr><td> NCHARS </td><td>  c_int </td><td>  optional </td><td>  Return the number of characters in the view
+
+</td>
+</tr>
+<tr><td> NCLINE </td><td>  c_int() </td><td>  optional </td><td>  Return the nuber of characters in each
+ 		line. Must be an allocatable array.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  If present use this buffer and ignore the
+ 		VIEW argument
 </table>
