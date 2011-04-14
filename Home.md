@@ -9,6 +9,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
+* 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
 * 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
 * 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
 * 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
