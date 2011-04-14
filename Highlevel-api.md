@@ -1338,3 +1338,112 @@ BUFFER argument to the constructor.
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  If present use this buffer and ignore the
  		VIEW argument
 </table>
+
+### ComboBox
+
+This interface implements the GtkComboBoxText widget for making a chooser.
+While this has more limited capabilities than the full GtkComboBox, it
+is adequate for the vast majority of uses.
+
+#### hl_gtk_combo_box_new
+
+      function hl_gtk_combo_box_new(has_entry, changed, data, initial_choices, &
+           & sensitive, tooltip) result(cbox)
+ Creator for the combobox.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> HAS_ENTRY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an entry field.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback routine for the "changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data for the changed callback.
+
+</td>
+</tr>
+<tr><td> INITIAL_CHOICES </td><td>  string() </td><td>  optional </td><td>  Initial list of choices.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
+</table>
+
+#### hl_gtk_combo_box_add_text
+
+      subroutine hl_gtk_combo_box_add_text(cbox, text, index, at_start)
+ Add a new choice to a combo box.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to modify.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  string </td><td>  required </td><td>  The text to add.
+
+</td>
+</tr>
+<tr><td> INDEX </td><td>  c_int </td><td>  optional </td><td>  The location at which to add the text.
+
+</td>
+</tr>
+<tr><td> AT_START </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE and INDEX is not given
+ 		then add the text at the start of the list.
+</td>
+</tr></table>
+
+ If neither INDEX nor AT_START is present the text is appended.
+
+#### hl_gtk_combo_box_delete
+
+      subroutine hl_gtk_combo_box_delete(cbox, index)
+ Delete a line from a combo box
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to update
+
+</td>
+</tr>
+<tr><td> INDEX </td><td>  c_int </td><td>  required </td><td>  The index of the choce to remove
+</table>
+
+#### hl_gtk_combo_box_get_active
+
+      function hl_gtk_combo_box_get_active(cbox, text, ftext) result(index)
+ Get the selection from a combo box
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to query.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  c_ptr </td><td>  optional </td><td>  C pointer to the text.
+
+</td>
+</tr>
+<tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
+</table>
