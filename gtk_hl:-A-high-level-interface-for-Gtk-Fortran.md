@@ -218,7 +218,7 @@ There are still quite a lot of widgets need a high-level interface. The major on
 
 * Sliders and Spin boxes _(committed 12 Apr 11)_
 * Multiline text editor _(committed 12 Apr 11)_
-* Combobox.
+* Combobox. _(committed 13 Apr 11)_
 * Multicolumn list.
 * File Chooser
 * Notebook containers (possibly).
