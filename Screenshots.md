@@ -22,4 +22,8 @@ Mandelbrot example (Ubuntu 10.10) using GdkImage ([mandelbrot.f90](https://githu
 
 [[mandelbrot-gtk-fortran.png]]
 ***
+Dialog (MacOSX 10.6.7 on x86_64) ([hl_dialog.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/hl_dialog.f90)):
+
+[[hl_dialog.png]]
+***
 Back to [[Home]]
