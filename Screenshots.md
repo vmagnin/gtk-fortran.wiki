@@ -18,7 +18,7 @@ A great bazaar to test widgets (Ubuntu 10.10) - [bazaar.f90](https://github.com/
 
 [[bazaar.png]]
 ***
-Mandelbrot example (Ubuntu 10.10) using GdkImage ([mandelbrot.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot.f90)) or GdkPixBuf ([mandelbrot_pixbuf.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot_pixbuf.f90)):
+Mandelbrot example (MacOSX 10.6.7 on x86_64) using GdkImage ([mandelbrot.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot.f90)) or GdkPixBuf ([mandelbrot_pixbuf.f90](https://github.com/jerryd/gtk-fortran/blob/devel/examples/mandelbrot_pixbuf.f90)):
 
 [[mandelbrot-gtk-fortran.png]]
 ***
