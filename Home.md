@@ -9,7 +9,8 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
-* 04-18-2011: gtk-fortran has been tested on Mac OS X !
+* 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90.
+* 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
 * 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
 * 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
 * 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
