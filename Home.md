@@ -1,4 +1,4 @@
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and MacOs X. 
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. 
  
 gtk-fortran offers currently an interface to around 8800 GTK+ 2.24 and 8450 GTK+ 3.0 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines.
 
@@ -17,10 +17,6 @@ More [[Screenshots]].
 * 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
 * 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
 * 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
-* 04-01-2011: First version of high level interface gtk-hl.f90 added, along with several demos (hl_*.f90) in examples.
-* 03-22-2011: a new example list_demo.f90 using [GtkTreeView](http://library.gnome.org/devel/gtk/stable/GtkTreeView.html), contributed by James Tappin. You will need the new src/gtk-sup.f90 module.
-* 03-20-2011: GtkAboutDialog widget added in bazaar.f90.
-* 03-18-2011: new example notebooks.f90 contributed by Jens Hunger.
 
 [[Older news]]
 
@@ -99,7 +95,6 @@ All these widgets and functions have been partially tested: [GtkWidget](http://l
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * 85 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
-* Enums could cause problem with 64 bits systems.
 * All enums are in the gtk module. It would be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
