@@ -57,15 +57,14 @@ optional argument system to allow the user to set those properties he
 needs while letting others take their default values without having to
 pass large numbers of unnecessary dummy values.
 
-## Usage
+<h2>Usage</h2>
 
-### Requirements
-
+<h3>Requirements</h3>
 The `gtk_hl` interface depends on the low-level Gtk-Fortran
 interfaces and on Gtk+ (currently it's being developed against version
 2.22).
 
-### Including gtk_hl in your program
+<h3>Including gtk_hl in your program</h3>
 
 N.B. Some of this may change as the low-level module definitions are
 finalized.
@@ -98,9 +97,7 @@ program my_gui_app
 .
 end program my_gui_app
 ```
-
-### Argument conventions
-
+<h3>Argument conventions</h3>
 Arguments are passed in the same forms as for the low-level
 interface. While it would in principle be possible to simplify the
 calls, there are two problems:
