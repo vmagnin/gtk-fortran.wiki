@@ -10,7 +10,7 @@ More [[Screenshots]].
 
 # News
 * 04-18-2011: Added File Choosers to `src/gtk-hl.f90`, and demo to `examples`.
-* 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90.
+* 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90 which needs GTK+ 2.24.
 * 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
 * 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
 * 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
@@ -54,9 +54,9 @@ Notes:
 
 
 ## Windows
-Most of the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GIMP 2.6.11 (GTK+ 2.16.6). Copy the dll in your src directory.
+All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
 
-For high-level examples you need GTK+ 2.18 or higher.
+Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90.
 
 ## Mac OS X
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
