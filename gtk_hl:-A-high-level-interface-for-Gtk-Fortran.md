@@ -211,6 +211,8 @@ top-level window has a signal handler with an event structure.</dd>
 
 The interfaces to the individual routines are listed on the [[Highlevel-API]] page.
 
+The supplemental routines and definitions are described in the [[Supplementary routines]] page.
+
 ## To Do
 
 There are still quite a lot of widgets need a high-level interface. The major ones right now look to be:
