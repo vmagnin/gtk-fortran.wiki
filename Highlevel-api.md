@@ -1,12 +1,71 @@
 ## GtkFortran High Level API
 
+
+### Routine list
+
+Currently included
+
+* hl_gtk_window_new; A top-level window.
+* hl_gtk_button_new; A simple button
+* hl_gtk_check_button_new; A check button
+* hl_gtk_radio_button_new; A radio button with group.
+*     hl_gtk_radio_group_get_select; Which member of a radio group
+     is selected.
+*     hl_gtk_radio_group_set_select; Select a member of a radio group.
+* hl_gtk_entry_new; A 1-line text box
+* hl_gtk_list1_new; A single column list with indexing
+*     hl_gtk_list1_get_selections; Get the selected row(s) from a list.
+*     hl_gtk_list1_ins; Insert a row into a list
+*     hl_gtk_list1_rem; Delete a row from a list, or clear the list.
+* hl_gtk_menu_new; Create a menubar.
+* hl_gtk_menu_submenu; Add a submenu to a menu
+* hl_gtk_menu_item; Add a button to a menu
+* hl_gtk_progress_bar_new; A progress bar.
+* hl_gtk_progress_bar_set; Set the value of a progress bar.
+* hl_gtk_message_dialog_show; Show a message dialogue
+* hl_gtk_box_new; A packing box
+* hl_gtk_box_pack; Pack widget into a box
+* hl_gtk_slider_flt_new; Floating point slider
+* hl_gtk_slider_int_new; Integer slider
+* hl_gtk_slider_get_value; Get the value of a slider (FP)
+* hl_gtk_slider_set_flt; Set a floating point slider
+* hl_gtk_slider_set_int; Set an integer slider
+* hl_gtk_spin_button_flt_new; Floating point spin button
+* hl_gtk_spin_button_int_new; Integer slider
+* hl_gtk_spin_button_get_value; Get a spin box value
+* hl_gtk_spin_button_set_flt; Set a floating point spin box
+* hl_gtk_spin_button_set_int; Set an integer spin box
+* hl_gtk_text_view_new; Multiline text view/edit
+* hl_gtk_text_view_insert; Insert text to text view
+* hl_gtk_text_view_delete; Delete text from text view
+* hl_gtk_text_view_get_text; Get text from text view
+* hl_gtk_text_view_get_cursor; Get text view cursor location
+* hl_gtk_text_view_get_selection; Get text view selection
+* hl_gtk_text_view_get_modified; Get modified status
+* hl_gtk_text_view_set_modified; Set/clear modified status
+* hl_gtk_text_view_get_info; Miscellaneous information
+* hl_gtk_combo_box_new; Combo box
+* hl_gtk_combo_box_add_text; Add an item to combo box
+* hl_gtk_combo_box_delete; Delete item
+* hl_gtk_combo_box_get_active; Get selected element
+* hl_gtk_file_chooser_button_new; Simple file chooser button
+* hl_gtk_file_chooser_show; Run a more advanced file chooser
+* hl_gtk_chooser_resp_cb; Internal signal handler
+* hl_gtk_chooser_filt_cb; Internal signal handler
+
 ### Window
+
 
 #### hl_gtk_window_new
 
       function hl_gtk_window_new(title, destroy, delete_event, data_destroy, &
+
+#### 
+
            & data_delete_event, border, wsize, sensitive) result(win)
- Higher-level interface to make a gtk_window
+
+
+####  Higher-level interface to make a gtk_window
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -47,14 +106,19 @@
  		be sensitive or not.
 </table>
 
-
 ### Buttons
+
 
 #### hl_gtk_button_new
 
       function hl_gtk_button_new(label, clicked, data, tooltip, sensitive) &
+
+#### 
+
            & result(but)
- Higher-level button
+
+
+####  Higher-level button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -85,8 +149,13 @@
 #### hl_gtk_check_button_new
 
       function hl_gtk_check_button_new(label, toggled, data, tooltip, &
+
+#### 
+
            & initial_state, sensitive) result(but)
- Higher level check box.
+
+
+####  Higher level check box.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -121,8 +190,13 @@
 #### hl_gtk_radio_button_new
 
       function hl_gtk_radio_button_new(group, label, toggled, data, tooltip, &
+
+#### 
+
            & sensitive) result(but)
- Radio button
+
+
+####  Radio button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -163,7 +237,9 @@
 #### hl_gtk_radio_group_set_select
 
       subroutine hl_gtk_radio_group_set_select(group, index)
- Set the indexth button of a radio group
+
+
+####  Set the indexth button of a radio group
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -182,7 +258,9 @@
 #### hl_gtk_radio_group_get_select
 
       function hl_gtk_radio_group_get_select(group) result(index)
- Find the selected button in a radio group.
+
+
+####  Find the selected button in a radio group.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -195,11 +273,17 @@
 
 ### Text Entry
 
+
 #### hl_gtk_entry_new
 
       function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
+
+#### 
+
            & sensitive) result(entry)
- Higher level text entry box
+
+
+####  Higher level text entry box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -239,7 +323,9 @@
 #### hl_gtk_entry_get_text
 
       subroutine hl_gtk_entry_get_text(entry, text, status)
- Return the text in an entry box as a fortran string.
+
+
+####  Return the text in an entry box as a fortran string.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -263,11 +349,17 @@
 ### List1
 
 This is a single column list based on the GtkTreeView widget system.
+
 #### hl_gtk_list1_new
 
       function hl_gtk_list1_new(scroll, width, changed, data, multiple, &
+
+#### 
+
            & sensitive, tooltip, title, height) result(list)
- A single column selectable list based on the GTK Tree View
+
+
+####  A single column selectable list based on the GTK Tree View
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -315,7 +407,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_list1_ins
 
       subroutine hl_gtk_list1_ins(list, text, row)
- Insert a row into a list
+
+
+####  Insert a row into a list
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -337,7 +431,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_list1_rem
 
       subroutine hl_gtk_list1_rem(list, row)
- Remove a row or clear a list
+
+
+####  Remove a row or clear a list
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -354,7 +450,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_list1_get_selections
 
       function hl_gtk_list1_get_selections(list, indices, selection) result(count)
- Get the indices of the selected rows
+
+
+####  Get the indices of the selected rows
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -383,10 +481,13 @@ This is a single column list based on the GtkTreeView widget system.
 
 ### Pulldown Menu
 
+
 #### hl_gtk_menu_new
 
       function hl_gtk_menu_new(orientation) result(menu)
- Menu initializer (mainly for consistency)
+
+
+####  Menu initializer (mainly for consistency)
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -400,7 +501,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_menu_submenu_new
 
       function hl_gtk_menu_submenu_new(menu, label, tooltip, pos) result(submenu)
- Make a submenu node
+
+
+####  Make a submenu node
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -426,8 +529,13 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_menu_item_new
 
       function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, pos) &
+
+#### 
+
            & result(item)
- Make a menu item or separator
+
+
+####  Make a menu item or separator
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -462,10 +570,13 @@ This is a single column list based on the GtkTreeView widget system.
 
 ### Progress Bar
 
+
 #### hl_gtk_progress_bar_new
 
       function hl_gtk_progress_bar_new(vertical, reversed, step) result(bar)
- Intializer for a progress bar
+
+
+####  Intializer for a progress bar
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -483,7 +594,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_progress_bar_set_f
 
       subroutine hl_gtk_progress_bar_set_f(bar, val, string, text)
- Set the value of a progress bar (fraction or pulse)
+
+
+####  Set the value of a progress bar (fraction or pulse)
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -512,7 +625,9 @@ This is a single column list based on the GtkTreeView widget system.
 #### hl_gtk_progress_bar_set_ii
 
       subroutine hl_gtk_progress_bar_set_ii(bar, val, maxv, string, text)
- Set the value of a progress bar (n of m)
+
+
+####  Set the value of a progress bar (n of m)
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -548,11 +663,17 @@ The message dialogue provided is here because, the built-in message
 dialogue GtkMessageDialog cannot be created without calling variadic
 functions which are not compatible with Fortran, therefore this is
 based around the plain GtkDialog family. 
+
 #### hl_gtk_message_dialog_show
 
-      function hl_gtk_message_dialog_show(message, button_set, title) &
-           & result(resp)
- A DIY version of the message dialogue, needed because both creators
+      function hl_gtk_message_dialog_show(message, button_set, title, type, &
+
+#### 
+
+           & parent) result(resp)
+
+
+####  A DIY version of the message dialogue, needed because both creators
  for the built in one are variadic and so not callable from Fortran.
 
 <table>
@@ -570,6 +691,14 @@ based around the plain GtkDialog family.
 </td>
 </tr>
 <tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  Message type (a GTK_MESSAGE_ value)
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent for the dialogue.
 </td>
 </tr></table>
 
@@ -580,10 +709,13 @@ based around the plain GtkDialog family.
 A simplified way to make vertical or horizontal boxes
 This was added because the gtk_box_pack_start_defaults
 procedure is removed from GTK3.x
+
 #### hl_gtk_box_new
 
       function hl_gtk_box_new(horizontal, homogeneous, spacing) result(box)
- Generic packing box
+
+
+####  Generic packing box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -607,7 +739,9 @@ procedure is removed from GTK3.x
 #### hl_gtk_box_pack
 
       subroutine hl_gtk_box_pack(box, child, expand, fill, padding, atend)
- Put a widget into a box
+
+
+####  Put a widget into a box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -650,12 +784,21 @@ an integer slider.
 
 Although they belong to completely different widget families in GTK, the
 interfaces are very similar, which is why they are grouped together here.
+
 #### hl_gtk_slider_flt_new
 
       function hl_gtk_slider_flt_new(vmin, vmax, step, vertical, initial_value, &
+
+#### 
+
            & value_changed, data, digits, sensitive, tooltip, draw, length) &
+
+#### 
+
            & result(slider)
- Floating point version of a slider
+
+
+####  Floating point version of a slider
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -720,8 +863,13 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_int_new
 
       function hl_gtk_slider_int_new(imin, imax, vertical, initial_value, &
+
+#### 
+
            & value_changed, data, sensitive, tooltip, draw, length) result(slider)
- Floating point version of a slider
+
+
+####  Floating point version of a slider
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -778,7 +926,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_get_value
 
       function hl_gtk_slider_get_value(slider) result(val)
- Get the value of a slider
+
+
+####  Get the value of a slider
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -795,7 +945,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_set_flt
 
       subroutine hl_gtk_slider_set_flt(slider, val)
- Set a floating point value for a slider
+
+
+####  Set a floating point value for a slider
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -815,7 +967,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_set_int
 
       subroutine hl_gtk_slider_set_int(slider, val)
- Set a floating point value for a slider
+
+
+####  Set a floating point value for a slider
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -835,9 +989,17 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_flt_new
 
       function hl_gtk_spin_button_flt_new(vmin, vmax, step, initial_value, &
+
+#### 
+
            & value_changed, data, digits, sensitive, tooltip, wrap) &
+
+#### 
+
            & result(spin_button)
- Floating point version of a spin_button
+
+
+####  Floating point version of a spin_button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -893,8 +1055,13 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_int_new
 
       function hl_gtk_spin_button_int_new(imin, imax, initial_value, &
+
+#### 
+
            & value_changed, data, sensitive, tooltip, wrap) result(spin_button)
- Floating point version of a spin_button
+
+
+####  Floating point version of a spin_button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -942,7 +1109,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_get_value
 
       function hl_gtk_spin_button_get_value(spin_button) result(val)
- Get the value of a spin_button
+
+
+####  Get the value of a spin_button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -959,7 +1128,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_set_flt
 
       subroutine hl_gtk_spin_button_set_flt(spin_button, val)
- Set a floating point value for a spin_button
+
+
+####  Set a floating point value for a spin_button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -979,7 +1150,9 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_set_int
 
       subroutine hl_gtk_spin_button_set_int(spin_button, val)
- Set a floating point value for a spin_button
+
+
+####  Set a floating point value for a spin_button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1005,12 +1178,21 @@ is attached to the buffer not the view.
 If you do need to access the text buffer directly it can be obtained with
 the gtk_text_view_get_buffer function, or it can be returned via the optional
 BUFFER argument to the constructor.
+
 #### hl_gtk_text_view_new
 
       function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
+
+#### 
+
            & insert_text, data_insert_text, delete_range, data_delete_range, &
+
+#### 
+
            & initial_text, sensitive, tooltip, ssize, buffer) result(view)
- A multiline text edit widget
+
+
+####  A multiline text edit widget
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1084,8 +1266,13 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_insert
 
       subroutine hl_gtk_text_view_insert(view, text, line, column, replace, &
+
+#### 
+
            & at_cursor, buffer)
- Insert text to an text view
+
+
+####  Insert text to an text view
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1128,8 +1315,13 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_delete
 
       subroutine hl_gtk_text_view_delete(view, line, column, n_chars, n_lines, &
+
+#### 
+
            & buffer)
- Delete from a text view
+
+
+####  Delete from a text view
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1168,8 +1360,13 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_text
 
       subroutine hl_gtk_text_view_get_text(view, text, start_line, start_column, &
+
+#### 
+
            & end_line, end_column, hidden, buffer)
- Get text from s text view.
+
+
+####  Get text from s text view.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1226,7 +1423,9 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_cursor
 
       function hl_gtk_text_view_get_cursor(view, buffer) result(ipos)
- Get the current cursor location
+
+
+####  Get the current cursor location
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1247,8 +1446,13 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_selection
 
       function hl_gtk_text_view_get_selection(view, s_start, s_end, buffer) &
+
+#### 
+
            & result(issel)
- Get the selection range 
+
+
+####  Get the selection range 
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1277,7 +1481,9 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_modified
 
       function hl_gtk_text_view_get_modified(view) result(ismod)
- Check if the buffer of a text view is modified
+
+
+####  Check if the buffer of a text view is modified
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1294,7 +1500,9 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_set_modified
 
       subroutine hl_gtk_text_view_set_modified(view, state)
- Set/clear the modified flag on the text buffer of a text view
+
+
+####  Set/clear the modified flag on the text buffer of a text view
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1311,7 +1519,9 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_info
 
       subroutine hl_gtk_text_view_get_info(view, nlines, nchars, ncline, buffer)
- Get various useful information about a text view
+
+
+####  Get various useful information about a text view
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1348,8 +1558,13 @@ is adequate for the vast majority of uses.
 #### hl_gtk_combo_box_new
 
       function hl_gtk_combo_box_new(has_entry, changed, data, initial_choices, &
+
+#### 
+
            & sensitive, tooltip) result(cbox)
- Creator for the combobox.
+
+
+####  Creator for the combobox.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1384,7 +1599,9 @@ is adequate for the vast majority of uses.
 #### hl_gtk_combo_box_add_text
 
       subroutine hl_gtk_combo_box_add_text(cbox, text, index, at_start)
- Add a new choice to a combo box.
+
+
+####  Add a new choice to a combo box.
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1413,7 +1630,9 @@ is adequate for the vast majority of uses.
 #### hl_gtk_combo_box_delete
 
       subroutine hl_gtk_combo_box_delete(cbox, index)
- Delete a line from a combo box
+
+
+####  Delete a line from a combo box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1430,7 +1649,9 @@ is adequate for the vast majority of uses.
 #### hl_gtk_combo_box_get_active
 
       function hl_gtk_combo_box_get_active(cbox, text, ftext) result(index)
- Get the selection from a combo box
+
+
+####  Get the selection from a combo box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -1447,3 +1668,246 @@ is adequate for the vast majority of uses.
 </tr>
 <tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
 </table>
+
+### File Choosers
+
+hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
+and its GtkFileChooser options in a convenient package.
+
+hl_gtk_file_chooser_show implements a more general chooser dialogue
+via the file_chooser_widget (file_choose_dialog only has variadic
+constructors).
+
+Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
+(e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
+the presence or absence of a '/' character. Each filter is a
+comma-separated list, which may contain any mixture of patterns and mime
+types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
+the filter specification is used as the name.
+
+#### hl_gtk_file_chooser_button_new
+
+      function hl_gtk_file_chooser_button_new(directory, title, &
+
+#### 
+
+           & width, show_hidden, &
+
+#### 
+
+           & initial_folder, initial_file, filter, filter_name, file_set, &
+
+#### 
+
+           & data, sensitive, tooltip) result(cbutton)
+
+
+####  Bundled file chooser button
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories rather
+ 		than files.
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  A title for the button.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  c_int </td><td>  optional </td><td>  A maximum number of characters to show.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to display hidden files.
+
+</td>
+</tr>
+<tr><td> INITIAL_FOLDER </td><td>  string </td><td>  optional </td><td>  Use to start the search other than
+ 		in the current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  An initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>  An initial list of filename patterns to
+ 		allow. Each filter is a comma-separated list.
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters.
+
+</td>
+</tr>
+<tr><td> FILE_SET </td><td>  f_funptr </td><td>  optional </td><td>  The callback routine for the "file-set"
+ 		signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the file_Set callback.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
+</table>
+
+#### hl_gtk_file_chooser_show
+
+      function hl_gtk_file_chooser_show(files, cdir, directory, create, &
+
+#### 
+
+           & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
+
+#### 
+
+           & initial_dir, initial_file, filter, filter_name, parent, all, &
+
+#### 
+
+           & wsize, edit_filters) result(isel)
+
+
+####  Create and show a file chooser widget.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> FILES </td><td>  string() </td><td>  required </td><td>  The file or files selected.
+
+</td>
+</tr>
+<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
+
+</td>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
+ 		instead of files.
+
+</td>
+</tr>
+<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
+ 		multiple files.
+
+</td>
+</tr>
+<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
+
+</td>
+</tr>
+<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
+ 		confirmation of an overwrite (only used if CREATE
+ 		is TRUE).
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
+ 		of the current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
+ 		may either be patterns or mime types. Each filter is a
+ 		comma-separated list of patterns
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
+
+</td>
+</tr>
+<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
+
+</td>
+</tr>
+<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
+
+</td>
+</tr>
+<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
+ 		to add extra filters.
+</td>
+</tr></table>
+
+ Returns TRUE if one or more files was selected, FALSE otherwise.
+
+#### hl_gtk_chooser_resp_cb
+
+      subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
+
+
+####  Callback for the "response" signal of the chooser
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DIALOG </td><td>  c_ptr </td><td>  required </td><td>  The dialog sending the response
+
+</td>
+</tr>
+<tr><td> RESPONSE </td><td>  c_int </td><td>  required </td><td>  The response code.
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
+
+#### hl_gtk_chooser_filt_cb
+
+      subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
+
+
+####  Callback for the new filter entry.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget sending the signal
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
