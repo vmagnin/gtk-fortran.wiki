@@ -73,15 +73,16 @@ finalized.
 
 To use the high level interface in your program, it is necessary to
 include the `gtk_hl` module in your code. Note that because this
-already includes `gtk`, `gtk_sup` and
+already includes `gtk_sup` and
 `iso_c_binding` you do not need to include them explicitly,
 doing so will only slow down compilation. The example below
 shows the essential elements to make
-`gtk_hl` available.
+`gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code.
 
 ```fortran
 module handlers
   use gtk_hl
+  use gtk, only: ...
   implicit none
 contains
 .
@@ -145,7 +146,8 @@ interface.
     dimension(*)`. A normal character variable passed to a dummy
   argument with the C-compatible form is accepted by the
   interface-matching rules, but it will confuse the selection of
-  overloaded names (at least in `gfortran`).</dd>
+  overloaded names (at least in `gfortran`), for this reason character arguments to
+overloaded routines are declared in the "Fortran" way.</dd>
 <dt>Routines</dt><dd> If a function or subroutine is to be passed as an
   argument (e.g. a signal callback routine) then it must be defined
   with the `bind(c)` attribute, and it is passed as
@@ -167,7 +169,7 @@ signals and their requirements can be found in the Gtk documentation
 page at [[http://www.gtk.org/documentation.html]]). Generally
 callbacks fall into 2 categories:
 <dl>
-<dt>Gtk Signals</dt><dd> Here there are just 2 arguments to the subroutine,
+<dt>Gtk Signals</dt><dd> Here there are usually just 2 arguments to the subroutine,
   the widget emitting the signal and a user data value, so a suitable
   declaration would be.
 
@@ -220,5 +222,5 @@ There are still quite a lot of widgets need a high-level interface. The major on
 * Multiline text editor _(committed 12 Apr 11)_
 * Combobox. _(committed 13 Apr 11)_
 * Multicolumn list.
-* File Chooser
+* File Chooser. _(Committed 18 Apr 11)_
 * Notebook containers (possibly).
