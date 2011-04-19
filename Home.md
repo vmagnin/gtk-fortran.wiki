@@ -9,6 +9,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
+* 04-18-2011: Added File Choosers to `src/gtk-hl.f90`, and demo to `examples`.
 * 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90.
 * 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
 * 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
