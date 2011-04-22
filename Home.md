@@ -48,6 +48,7 @@ sudo apt-get install libgtk2.0-dev
 
 Notes:
 
+* You can also use Fedora 15 which is one of the first distributions to come natively with gfortran 4.6.0 and GTK+ 3.0.9.
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 * gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
