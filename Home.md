@@ -106,7 +106,7 @@ Note also that the compilation time with gfortran under Windows is ten times lon
 # Roadmap
 * The first phase (proof concept) is over.
 * Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
-* Future: instead of parsing the C header files with a python & regular expressions, we should use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The XML ".gir" files in /usr/share/gir-1.0/ could be parsed by a python script to generate a more complete binding. GTK, GDK, GdkPixbuf, Pango and Atk are supported, but not Cairo (cfwrapper.py would still be needed). See also [http://mkestner.blogspot.com/2011/02/signs-of-life.html](Mike Kestner's blog) on the gtk-sharp binding.
+* Future: instead of parsing the C header files with python & regular expressions, we should use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The XML ".gir" files in /usr/share/gir-1.0/ could be parsed by a python script to generate a more complete binding. GTK, GDK, GdkPixbuf, Pango and Atk are supported, but not Cairo (cfwrapper.py would still be needed). See also [http://mkestner.blogspot.com/2011/02/signs-of-life.html](Mike Kestner's blog) on the gtk-sharp binding. After installing the gobject-introspection packet under Ubuntu, we have the python file /usr/lib/gobject-introspection/giscanner/girparser.py which we could perhaps use to parse the gir files. 
 
 
 # How can I help ?
