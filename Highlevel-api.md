@@ -52,6 +52,13 @@ Currently included
 * hl_gtk_file_chooser_show; Run a more advanced file chooser
 * hl_gtk_chooser_resp_cb; Internal signal handler
 * hl_gtk_chooser_filt_cb; Internal signal handler
+* hl_gtk_listn_new; Create a multi-column list
+* hl_gtk_listn_ins; Insert a row to a multi column list
+* hl_gtk_listn_rem; Delete a row from a multi column list
+* hl_gtk_listn_get_selections; Get the selected row(s) in a multi-column
+list
+* hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
+* hl_gtk_list1_set_cell; Wrapper for above for a single column list.
 
 ### Window
 
@@ -1734,3 +1741,222 @@ the filter specification is used as the name.
 </tr></table>
 
  The application developer should never need to use this routine directly.
+
+#### hl_gtk_listn_new
+
+      function hl_gtk_listn_new(scroll, ncols, types, changed, data, multiple,&
+           & width, titles, height, swidth, align, ixpad, iypad, sensitive, tooltip, &
+           & reorderable) result(list)
+ Make a multi column list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SCROLL </td><td>  c_ptr </td><td>  required </td><td>  The scrollable widget to contain the list.
+ 		(This is used to pack the list)
+
+</td>
+</tr>
+<tr><td> NCOLS </td><td>  c_int </td><td>  Optional </td><td>  The number of columns.
+
+</td>
+</tr>
+<tr><td> TYPES </td><td>  GType() </td><td>  Optional </td><td>  The types for each column.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the "changed"
+ 		signal to the associated selection object.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to/from the callback.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Whether multiple selections are allowed.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  integer() </td><td>  optional </td><td>  The width of the displayed columns.
+
+</td>
+</tr>
+<tr><td> TITLES </td><td>  string() </td><td>  optional </td><td>  Titles for the visible columns.
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  c_int </td><td>  optional </td><td>  The height of the display (this is
+            actually the height of the scroll box).
+
+</td>
+</tr>
+<tr><td> SWIDTH </td><td>  c_int </td><td>  Optional </td><td>  The width for the scroll box
+
+</td>
+</tr>
+<tr><td> ALIGN </td><td>  c_float() </td><td>  optional </td><td>  The alignment of the columns
+
+</td>
+</tr>
+<tr><td> IXPAD </td><td>  c_int() </td><td>  optional </td><td>  The X-padding around the cells.
+
+</td>
+</tr>
+<tr><td> IYPAD </td><td>  c_int() </td><td>  optional </td><td>  The Y-Padding around the cells.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  Tooltip for the widget
+
+</td>
+</tr>
+<tr><td> REORDERABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the list can be sorted
+ 		on that column.
+</td>
+</tr></table>
+
+ At least one of the array arguments or NCOLS must be given.
+ If TYPES is not given, then strings are assumed.
+
+#### hl_gtk_listn_ins
+
+      subroutine hl_gtk_listn_ins(list, row)
+ Insert a row into a tabular list.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list into which to insert the row.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the row
+ 		(append if absent)
+</table>
+
+#### hl_gtk_listn_rem
+
+      subroutine hl_gtk_listn_rem(list, row)
+ Remove a row or clear a list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to modify
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
+</table>
+
+#### hl_gtk_listn_get_selections
+
+      function hl_gtk_listn_get_selections(list, indices, selection) result(count)
+ Get the indices of the selected rows
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list whose selections are to be found.
+
+</td>
+</tr>
+<tr><td> INDICES </td><td>  integer </td><td>  optional </td><td>  An allocatable array to return the
+ 		list of selections. (If count = 0 it will not be allocated).
+ 		If this argument is not given, then the number of
+ 		selected rows is returned.
+
+</td>
+</tr>
+<tr><td> SELECTION </td><td>  c_ptr </td><td>  optional </td><td>  A selection. If this is given then LIST
+           is ignored. This is most often used in the callback routine
+           for the changed signal when that needs to find which element(s)
+           are selected.
+</td>
+</tr></table>
+
+ Returns the number of selections.
+
+#### hl_gtk_listn_set_cell
+
+      subroutine hl_gtk_listn_set_cell(list, row, col, &
+           & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+ Set the value of a cell.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> COL </td><td>  c_int </td><td>  required </td><td>  The column of the cell, N.B., column
+ 		zero is the hidden index column.
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value for the cell.
+
+</td>
+</tr>
+<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value for the cell.
+
+</td>
+</tr>
+<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value for the cell.
+
+</td>
+</tr>
+<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
+</td>
+</tr></table>
+
+ Note that reasonable conversions are made between types.
+
+#### hl_gtk_list1_set_cell
+
+      subroutine hl_gtk_list1_set_cell(list, row, svalue)
+ Set a cell in a single column list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value for the cell.
+</table>
