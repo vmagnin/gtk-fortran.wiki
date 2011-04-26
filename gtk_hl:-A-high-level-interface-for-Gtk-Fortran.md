@@ -121,11 +121,11 @@ interface.
 <dt>Integers</dt><dd> Integer variables are declared as
   `integer(kind=c_int)`. Passing by value or reference is
   handled by the low-level interface and Fortran's C interoperability
-  system. There are a small number of cases where a 16 or 64-bit integer is
+  system. There are a small number of cases where an explicit 16 or 64-bit integer is
   needed, in these cases the `c_int16_t` or
   `c_int64_t` types should be used.</dd>
 <dt>Reals</dt><dd> Real variables are declared as
-  `real(kind=c_double)`. Other issues are as for integers.</dd>
+  either `real(kind=c_double)` for `gdouble` arguments or `real(kind=c_float)` for `gfloat`. Other issues are as for integers.</dd>
 <dt>Booleans</dt><dd> The boolean type used by Gtk (`gboolean`) is
   **NOT** the same thing as a C `bool`
   type, therefore any
