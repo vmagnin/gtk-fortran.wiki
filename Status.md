@@ -12,6 +12,8 @@ April 26, 2011
 * nb_lines treated = 23781
 * nb_variadic functions = 85
 
+See also the list of [[Tested functions]]
+
 # GTK+ 3.0.8
 April 26, 2011
 
