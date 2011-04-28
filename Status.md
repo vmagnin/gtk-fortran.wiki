@@ -1,3 +1,5 @@
+gtk-fortran status.
+
 # GTK+ 2.24.4
 April 26, 2011
 
@@ -21,3 +23,15 @@ April 26, 2011
 * nb_errors (others) = 261
 * nb_lines treated = 21913
 * nb_variadic functions = 86
+
+# Windows 7
+GTK+ 2.24.0, Glib 2.28.1
+gfortran 4.6.0 20110209
+April, 28 2011.
+
+Problems: 
+
+* gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
+* julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
+
+
