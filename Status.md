@@ -26,7 +26,9 @@ April 26, 2011
 
 # Windows 7 - 32 bits
 GTK+ 2.24.0, Glib 2.28.1
+
 gfortran 4.6.0 20110209
+
 April 28, 2011. vmagnin
 
 Problems: 
