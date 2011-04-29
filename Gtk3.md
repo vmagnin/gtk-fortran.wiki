@@ -27,17 +27,4 @@ The gfortran 4.5.2 available in Ubuntu 11.04 has still the bug preventing us fro
 sudo ln -s /usr/local/gfortran/bin/gfortran /usr/local/bin/gfortran
 ```
 
-A bug (perhaps now solved) in binutils prevented ld to find crt1.o and crti.o: 
-[[https://bugs.launchpad.net/ubuntu/+source/binutils/+bug/738098]]
-You can solve the problem by founding the directory of these files:
-```bash
-find / -name crt1.o
-```
-then adding the following lines in your .bashrc file (here crt1.o was found in /usr/lib/i386-linux-gnu):
-```bash
-LIBRARY_PATH=/usr/lib/i386-linux-gnu:$LIBRARY_PATH
-export LIBRARY_PATH
-```
-
-
 Back to [[Home]]
