@@ -18,10 +18,6 @@ More [[Screenshots]].
 * 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
 * 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
 * 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
-* 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
-* 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
-* 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
-* 04-06-2011: Added wiki pages on [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]].
 
 [[Older news]]
 
@@ -60,7 +56,9 @@ Notes:
 ## Windows
 All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
 
-Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90.
+You can download the all-in-one GTK+ 2.22 bundle at [[http://www.gtk.org/download-windows.html]]. 
+
+Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90 and julia_pixbuf.f90.
 
 ## Mac OS X
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
@@ -68,7 +66,7 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 
 # Compilation
 ## Linux
-See the test.sh bash script to compile all the library and all examples.
+See the test.sh bash script to compile all the library and all examples using gfortran (test95.sh for g95).
 
 ## Windows
 See the test.bat script to compile all the library and all examples.
