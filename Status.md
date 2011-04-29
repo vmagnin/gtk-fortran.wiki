@@ -38,12 +38,24 @@ Problems:
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 * julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
 
+# Windows XP - 32 bits
+GTK+ 2.24.0, Glib 2.28.1
+
+GNU Fortran (GCC) 4.7.0 20110419
+
+April 29, 2011. vmagnin.
+
+Problems: 
+
+* gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
+* julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
+* cairo-tests.f90: is crashing (without message) before drawing the Mandelbrot set.
 
 # Ubuntu 11.04 - 32 bits
 
 * GNU Fortran (GCC) 4.6.0 20110107
 * GTK+ 2.24.4: no problem.
-* GTK+ 3.0.8: 'menu_proxy_module_load' messages for some programs. But this message is known to disappear in GNOME 3.0 (GTK+ 3 is not fully integrated in Ubuntu 11.04 desktop).
+* GTK+ 3.0.8: 'menu_proxy_module_load' messages for some programs. But this message is known to disappear in GNOME 3.0 (GTK+ 3 is not fully integrated in Ubuntu 11.04 desktop). See also [[Gtk3]].
 * April 29, 2011. vmagnin
 
 
