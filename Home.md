@@ -56,7 +56,7 @@ Notes:
 ## Windows
 All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
 
-You can download the all-in-one GTK+ 2.22 bundle at [[http://www.gtk.org/download-windows.html]]. 
+You can download the all-in-one GTK+ 2.22 bundle at [[http://www.gtk.org/download-windows.html]]. More recent versions of some individual libraries (GTK+ 2.24) can be found at [[http://ftp.gnome.org/pub/gnome/binaries/win32/gtk+/]].
 
 Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90 and julia_pixbuf.f90.
 
