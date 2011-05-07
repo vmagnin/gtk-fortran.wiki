@@ -17,10 +17,7 @@ constructed in fewer lines of code. The majority of the routines
 provided are constructors, however when setting or getting values
 involves multiple calls, then such routines are also provided.
 
-**WARNING:** At the present time
-only a relatively small subset of Gtk widget types are
-implemented in this interface.
-
+Not all the possible widgets are covered, nor are all the possible options. However most things likely to be needed for setting up and monitoring progress in a scientific program are covered. At present no drawing widgets or tools are provided, this *may* be added as a separate module at a later date.
 
 The following simple example shows the comparison between the standard
 interface and the high-level interface in setting up an ``Apply'' button
@@ -49,7 +46,7 @@ abut = hl_gtk_button_new("Apply"//cnull, sensitive=FALSE, &
 ```
 </dd></dl>
 
-While this example only reduces four calls to one, in other cases many
+While this example only reduces four calls to one, in other cases (particularly where the GtkTreeView is involved) many
 tens of lines may be saved.
 
 It will be seen that this interface makes heavy use of Fortran's
@@ -62,7 +59,7 @@ pass large numbers of unnecessary dummy values.
 <h3>Requirements</h3>
 The `gtk_hl` interface depends on the low-level Gtk-Fortran
 interfaces and on Gtk+ (currently it's being developed against version
-2.22).
+2.22 and 3.08). While there may be differences between the low-level calls between Gtk+ versions 2 and 3, these should be papered-over by the high level interface.
 
 <h3>Including gtk_hl in your program</h3>
 
@@ -76,7 +73,7 @@ already includes `gtk_sup` and
 `iso_c_binding` you do not need to include them explicitly,
 doing so will only slow down compilation. The example below
 shows the essential elements to make
-`gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code.
+`gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code. The `usemodules.py` routine may help here, or it may be easier just to try compiling and linking and add the missing definitions as the compiler finds them (depends on the size of the code).
 
 ```fortran
 module handlers
@@ -144,7 +141,7 @@ interface.
   argument with the C-compatible form is accepted by the
   interface-matching rules, but it will confuse the selection of
   overloaded names (at least in `gfortran`), for this reason character arguments to
-overloaded routines are declared in the "Fortran" way.</dd>
+overloaded routines are declared in the "Fortran" way. Character arrays, are declared internally in the _Fortran_ way, and the high-level interface routines handle the conversions.</dd>
 <dt>Routines</dt><dd> If a function or subroutine is to be passed as an
   argument (e.g. a signal callback routine) then it must be defined
   with the `bind(c)` attribute, and it is passed as
@@ -213,13 +210,3 @@ The interfaces to the individual routines are listed on the [[Highlevel-API]] pa
 
 The supplemental routines and definitions are described in the [[Supplementary routines]] page.
 
-## To Do
-
-There are still quite a lot of widgets need a high-level interface. The major ones right now look to be:
-
-* Sliders and Spin boxes _(committed 12 Apr 11)_
-* Multiline text editor _(committed 12 Apr 11)_
-* Combobox. _(committed 13 Apr 11)_
-* Multicolumn list.
-* File Chooser. _(Committed 18 Apr 11)_
-* Notebook containers (possibly).
