@@ -6,25 +6,58 @@
 Currently included
 
 * hl_gtk_window_new; A top-level window.
+* hl_gtk_box_new; A packing box
+* hl_gtk_box_pack; Pack widget into a box
+* hl_gtk_table_new; Make a new table widget
+* hl_gtk_table_attach; Put a widget into the table
+* hl_gtk_table_expand; Add row or columns to a table
+* hl_gtk_notebook_new; Create a new notebook widget
+* hl_gtk_notebook_add_page; Add a page to a noteboook widget
 * hl_gtk_button_new; A simple button
 * hl_gtk_check_button_new; A check button
 * hl_gtk_radio_button_new; A radio button with group.
-*     hl_gtk_radio_group_get_select; Which member of a radio group
+* hl_gtk_radio_group_get_select; Which member of a radio group
      is selected.
-*     hl_gtk_radio_group_set_select; Select a member of a radio group.
+* hl_gtk_radio_group_set_select; Select a member of a radio group.
 * hl_gtk_entry_new; A 1-line text box
+* hl_gtk_text_view_new; Multiline text view/edit
+* hl_gtk_text_view_insert; Insert text to text view
+* hl_gtk_text_view_delete; Delete text from text view
+* hl_gtk_text_view_get_text; Get text from text view
+* hl_gtk_text_view_get_cursor; Get text view cursor location
+* hl_gtk_text_view_get_selection; Get text view selection
+* hl_gtk_text_view_get_modified; Get modified status
+* hl_gtk_text_view_set_modified; Set/clear modified status
+* hl_gtk_text_view_get_info; Miscellaneous information
+* hl_gtk_listn_new; Create a multi-column list
+* hl_gtk_listn_ins; Insert a row to a multi column list
+* hl_gtk_listn_rem; Delete a row from a multi column list
+* hl_gtk_listn_get_selections; Get the selected row(s) in a multi-column
+list
+* hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
+* hl_gtk_listn_get_cell; Get the contents of a cell in a multi-column list
 * hl_gtk_list1_new; A single column list with indexing
-*     hl_gtk_list1_get_selections; Get the selected row(s) from a list.
-*     hl_gtk_list1_ins; Insert a row into a list
-*     hl_gtk_list1_rem; Delete a row from a list, or clear the list.
+* hl_gtk_list1_get_selections; Get the selected row(s) from a list.
+* hl_gtk_list1_ins; Insert a row into a list
+* hl_gtk_list1_rem; Delete a row from a list, or clear the list.
+* hl_gtk_list1_set_cell; Wrapper for above for a single column list.
+* hl_gtk_list1_get_cell; Wrapper for above for a single column list.
+* hl_gtk_tree_new; Create a tree view
+* hl_gtk_tree_ins; Insert a row to a tree view
+* hl_gtk_tree_abs_iter; Find the iter for a given "absolute" row
+* hl_gtk_tree_row_iter; Find the iter for a given row
+* hl_gtk_tree_rem; Delete a row from a tree view
+* hl_gtk_tree_get_selections; Get the selected rows of a tree view
+* hl_gtk_tree_set_cell; Set a cell in a tree view
+* hl_gtk_tree_get_cell; Get the value of a cell in a tree view
 * hl_gtk_menu_new; Create a menubar.
 * hl_gtk_menu_submenu; Add a submenu to a menu
 * hl_gtk_menu_item; Add a button to a menu
 * hl_gtk_progress_bar_new; A progress bar.
 * hl_gtk_progress_bar_set; Set the value of a progress bar.
 * hl_gtk_message_dialog_show; Show a message dialogue
-* hl_gtk_box_new; A packing box
-* hl_gtk_box_pack; Pack widget into a box
+* hl_gtk_file_chooser_button_new; Simple file chooser button
+* hl_gtk_file_chooser_show; Run a more advanced file chooser
 * hl_gtk_slider_flt_new; Floating point slider
 * hl_gtk_slider_int_new; Integer slider
 * hl_gtk_slider_get_value; Get the value of a slider (FP)
@@ -35,38 +68,29 @@ Currently included
 * hl_gtk_spin_button_get_value; Get a spin box value
 * hl_gtk_spin_button_set_flt; Set a floating point spin box
 * hl_gtk_spin_button_set_int; Set an integer spin box
-* hl_gtk_text_view_new; Multiline text view/edit
-* hl_gtk_text_view_insert; Insert text to text view
-* hl_gtk_text_view_delete; Delete text from text view
-* hl_gtk_text_view_get_text; Get text from text view
-* hl_gtk_text_view_get_cursor; Get text view cursor location
-* hl_gtk_text_view_get_selection; Get text view selection
-* hl_gtk_text_view_get_modified; Get modified status
-* hl_gtk_text_view_set_modified; Set/clear modified status
-* hl_gtk_text_view_get_info; Miscellaneous information
 * hl_gtk_combo_box_new; Combo box
 * hl_gtk_combo_box_add_text; Add an item to combo box
 * hl_gtk_combo_box_delete; Delete item
 * hl_gtk_combo_box_get_active; Get selected element
-* hl_gtk_file_chooser_button_new; Simple file chooser button
-* hl_gtk_file_chooser_show; Run a more advanced file chooser
 * hl_gtk_chooser_resp_cb; Internal signal handler
 * hl_gtk_chooser_filt_cb; Internal signal handler
-* hl_gtk_listn_new; Create a multi-column list
-* hl_gtk_listn_ins; Insert a row to a multi column list
-* hl_gtk_listn_rem; Delete a row from a multi column list
-* hl_gtk_listn_get_selections; Get the selected row(s) in a multi-column
-list
-* hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
-* hl_gtk_list1_set_cell; Wrapper for above for a single column list.
 
-### Window
+### Containers
 
+The high-level interface provides convenience interfaces for:
+* Window, the gtk top-level window.
+* Box, Horizontal and vertical boxes to pack widgets. This was added because the
+  gtk_box_pack_start_defaults procedure is removed from GTK3.x
+* Table, a grid layout of widgets
+  Note that the wierd convention where rows comes before columns in sizing
+  tables, but X before Y in adding widgets follows the convention of GTK proper.
+* Notebook, a tabbed container to pack widgets
 
 #### hl_gtk_window_new
 
       function hl_gtk_window_new(title, destroy, delete_event, data_destroy, &
-           & data_delete_event, border, wsize, sensitive) result(win)
+           & data_delete_event, border, wsize, sensitive, resizable, decorated, &
+           & deletable, above, below) result(win)
  Higher-level interface to make a gtk_window
 
 <table>
@@ -106,42 +130,259 @@ list
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
+
+</td>
+</tr>
+<tr><td> RESIZABLE </td><td>  boolean </td><td>  optional </td><td>  Is the window resizable.
+
+</td>
+</tr>
+<tr><td> DECORATED </td><td>  boolean </td><td>  optional </td><td>  Set FALSE to disable window decorations.
+
+</td>
+</tr>
+<tr><td> DELETABLE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to remove the "delete" button.
+
+</td>
+</tr>
+<tr><td> ABOVE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay on to of others.
+
+</td>
+</tr>
+<tr><td> BELOW </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay below others.
+</table>
 </table>
 
-### Buttons
+#### hl_gtk_box_pack
 
-
-#### hl_gtk_button_new
-
-      function hl_gtk_button_new(label, clicked, data, tooltip, sensitive) &
-           & result(but)
- Higher-level button
+      subroutine hl_gtk_box_pack(box, child, expand, fill, padding, atend)
+ Put a widget into a box
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
 
 </th>
 </tr>
-<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The label on the button
+<tr><td> BOX </td><td>  c_ptr </td><td>  required </td><td>  The box into which to put the child
 
 </td>
 </tr>
-<tr><td> CLICKED </td><td>  c_funptr </td><td>  optional </td><td>  callback routine for the "clicked" signal
+<tr><td> CHILD </td><td>  c_ptr </td><td>  required </td><td>  The child to pack
 
 </td>
 </tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the clicked callback
+<tr><td> EXPAND </td><td>  boolean </td><td>  optional </td><td>  If TRUE then expand this child when
+ 		filling the box, if FALSE don't, (Default TRUE)
 
 </td>
 </tr>
-<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  tooltip to be displayed when the pointer
- 		is held over the button.
+<tr><td> FILL </td><td>  boolean </td><td>  optional </td><td>  If TRUE, then expand the widget when
+ 		expanding, if FALSE, then put space round it. (Default TRUE,
+ 		ignored if EXPAND==FALSE.
 
 </td>
 </tr>
-<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
- 		be sensitive or not.
+<tr><td> PADDING </td><td>  c_int </td><td>  optional </td><td>  Extra space to put around the child in the
+ 		fill direction.
+
+</td>
+</tr>
+<tr><td> ATEND </td><td>  boolean </td><td>  optional </td><td>  If present and TRUE, then put the child at
+ 		the end of the box rather than the start.
 </table>
+
+#### hl_gtk_table_new
+
+      function hl_gtk_table_new(nrows, ncols, homogeneous, row_spacing, &
+           & col_spacing) result(table)
+ Utility interface to create a table container
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NROWS </td><td>  c_int </td><td>  required </td><td>  The initial number of rows.
+
+</td>
+</tr>
+<tr><td> NCOLS </td><td>  c_int </td><td>  required </td><td>  The initial number of columns.
+
+</td>
+</tr>
+<tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the cells all have the
+ 	same size.
+
+</td>
+</tr>
+<tr><td> ROW_SPACING </td><td>  c_int </td><td>  optional </td><td>  Spacing between rows.
+
+</td>
+</tr>
+<tr><td> COL_SPACING </td><td>  c_int </td><td>  optional </td><td>  Spacing between columns.
+</table>
+
+#### hl_gtk_table_attach
+
+      subroutine hl_gtk_table_attach(table, widget, ix, iy, xspan, yspan, &
+           & xpad, ypad, xopts, yopts)
+ Attach a widget to a table
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TABLE </td><td>  c_ptr </td><td>  required </td><td>  The table to which to attach
+
+</td>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget to attach to the table
+
+</td>
+</tr>
+<tr><td> IX </td><td>  c_int </td><td>  required </td><td>  The cell number of the left edge of the widget
+
+</td>
+</tr>
+<tr><td> IY </td><td>  c_int </td><td>  required </td><td>  The cell number of the top edge of the widget.
+
+</td>
+</tr>
+<tr><td> XSPAN </td><td>  c_int </td><td>  optional </td><td>  How many cells to span in the X direction (1)
+
+</td>
+</tr>
+<tr><td> YSPAN </td><td>  c_int </td><td>  optional </td><td>  How many cells to span in the Y direction (1)
+
+</td>
+</tr>
+<tr><td> XPAD </td><td>  c_int </td><td>  optional </td><td>  Padding around the cell in the X direction
+
+</td>
+</tr>
+<tr><td> YPAD </td><td>  c_int </td><td>  optional </td><td>  Padding in the Y direction
+
+</td>
+</tr>
+<tr><td> XOPTS </td><td>  c_int </td><td>  optional </td><td>  X fill/expand options (from the
+ 		GtkAttachOptions enumerator, or 0 for none)
+
+</td>
+</tr>
+<tr><td> YOPTS </td><td>  c_int </td><td>  optional </td><td>  Y fill/expand options.
+</table>
+
+#### hl_gtk_table_expand
+
+      subroutine hl_gtk_table_expand(table, ny, nx)
+ Add rows and/or columns to a table
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TABLE </td><td>  c_ptr </td><td>  required </td><td>  The table to enlarge
+
+</td>
+</tr>
+<tr><td> NY </td><td>  c_int </td><td>  optional </td><td>  How many rows to add
+
+</td>
+</tr>
+<tr><td> NX </td><td>  c_int </td><td>  optional </td><td>  How many columns to add
+</td>
+</tr></table>
+
+ To set an absolute size, use gtk_table_resize
+ directly. Negative NX and/or NY will reduce the table.
+
+#### hl_gtk_notebook_new
+
+      function hl_gtk_notebook_new(show_tabs, tab_position, popup, &
+           & scrollable, homogeneous, group) result(nbook)
+ Convenience function to create a notebook (tabbed) container
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SHOW_TABS </td><td>  boolean </td><td>  optional </td><td>  Whether the tabs are visible
+
+</td>
+</tr>
+<tr><td> TAB_POSITION </td><td>  c_int </td><td>  optional </td><td>   Where the tabs are placed (from the
+ 		GtkPositionType enumerator).
+
+</td>
+</tr>
+<tr><td> POPUP </td><td>  boolean </td><td>  optional </td><td>  Whether to have a popup tab selector.
+
+</td>
+</tr>
+<tr><td> SCROLLABLE </td><td>  boolean </td><td>  optional </td><td>  Whether the tabs are scrollable if
+ 		there are too many to fit.
+
+</td>
+</tr>
+<tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the tabs are all the same size.
+
+</td>
+</tr>
+<tr><td> GROUP </td><td>  string </td><td>  optional </td><td>  A group name for the notebook (needed if you
+ 		want to drag tabs from one book to another). N.B. For GTK+2,
+ 		this probably has to be a variable to work.
+</table>
+
+#### hl_gtk_notebook_add_page
+
+      function hl_gtk_notebook_add_page(nbook, page, position, at_start, &
+           & reorderable, detachable, label) result(location)
+ Convenience function to add a page to a notebook.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NBOOK </td><td>  c_ptr </td><td>  required </td><td>  The book to which to add the page
+
+</td>
+</tr>
+<tr><td> PAGE </td><td>  c_ptr </td><td>  required </td><td>  The page to at to the book.
+
+</td>
+</tr>
+<tr><td> POSITION </td><td>  c_int </td><td>  optional </td><td>  The position at which to add the page.
+
+</td>
+</tr>
+<tr><td> AT_START </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add at the start. (If neither
+ 		AT_START nor POSITION is given the page is added at the end).
+
+</td>
+</tr>
+<tr><td> REORDERABLE </td><td>  boolean </td><td>  optional </td><td>  Whether the tab can be reordered by
+ 		drag and drop
+
+</td>
+</tr>
+<tr><td> DETACHABLE </td><td>  boolean </td><td>  optional </td><td>  Whether the tab can be dragged to a
+ 		different notebook (requires a group name for the notebooks).
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  optional </td><td>  A label to show on the tab.
+</td>
+</tr></table>
+
+ Returns the location at which the tab was added or -1 for failure.
+
+### Buttons
+
+Convenience interfaces for regular buttons, checkboxes and radio menus.
 
 #### hl_gtk_check_button_new
 
@@ -256,6 +497,17 @@ list
 
 ### Text Entry
 
+Convenience functions for both single and multiple line text boxes.
+
+The single line is just wrappers for the GtkEntry widget.
+
+The multi line editor is based around the GtkTextView widget family. The HL interface hides
+the text buffer from the user, except in some callbacks where the signal
+is attached to the buffer not the view.
+
+If you do need to access the text buffer directly it can be obtained with
+the gtk_text_view_get_buffer function, or it can be returned via the optional
+BUFFER argument to the constructor.
 
 #### hl_gtk_entry_new
 
@@ -322,9 +574,601 @@ list
 
  To return the text as a c-pointer use gtk_entry_get_text
 
-### List1
+#### hl_gtk_text_view_new
 
-This is a single column list based on the GtkTreeView widget system.
+      function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
+           & insert_text, data_insert_text, delete_range, data_delete_range, &
+           & initial_text, sensitive, tooltip, ssize, buffer) result(view)
+ A multiline text edit widget
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SCROLL </td><td>  c_ptr </td><td>  optional </td><td>  A scrolled window in which the text editor
+ 		is placed. If it is present, then it must be used used for packing the
+ 		widget into your application. If it is not used, then scroll bars
+ 		will not be added if the text goes beyond the edge of the box.
+
+</td>
+</tr>
+<tr><td> EDITABLE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make a non-editable text box.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "activate" signal.
+
+</td>
+</tr>
+<tr><td> DATA_CHANGED </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to/from the activate
+ 		callback
+
+</td>
+</tr>
+<tr><td> INSERT_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "insert-text" signal.
+ 		This handler is attached to the text buffer not the text view.
+
+</td>
+</tr>
+<tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  User data for the insert-text callback.
+
+</td>
+</tr>
+<tr><td> DELETE_RANGE </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "delete-range" signal.
+ 		This handler is attached to the text buffer not the text view.
+
+</td>
+</tr>
+<tr><td> DATA_DELETE_RANGE </td><td>  c_ptr </td><td>  optional </td><td>  User data for the delete-range callback.
+
+</td>
+</tr>
+<tr><td> INITIAL_TEXT </td><td>  string() </td><td>  optional </td><td>  Initial text to put in the text window.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
+
+</td>
+</tr>
+<tr><td> SSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Size of the scroll widget.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer/
+</td>
+</tr></table>
+
+ NOTE -- The insert-text and delete-range callbacks take extra arguments. They
+ are called before the buffer is actually modified. The changed callback is called
+ after the change.
+
+#### hl_gtk_text_view_insert
+
+      subroutine hl_gtk_text_view_insert(view, text, line, column, replace, &
+           & at_cursor, buffer)
+ Insert text to an text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view into which to insert.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  The text to insert.
+
+</td>
+</tr>
+<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to insert (if omitted,
+ 		then the text is appended).
+
+</td>
+</tr>
+<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column as which to insert the text
+ 		(If omitted, then insert at the start of the line).
+
+</td>
+</tr>
+<tr><td> REPLACE </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE and LINE and COLUMN are omitted
+ 		then replace the text in the buffer.
+
+</td>
+</tr>
+<tr><td> AT_CURSOR </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to insert the text at the
+ 		cursor.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer in which to insert the text
+ 		If this is given, then VIEW is ignored -- used in signal
+ 		handlers attached to the buffer.
+</table>
+
+#### hl_gtk_text_view_delete
+
+      subroutine hl_gtk_text_view_delete(view, line, column, n_chars, n_lines, &
+           & buffer)
+ Delete from a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view from which to delete.
+
+</td>
+</tr>
+<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to start the deletion
+
+</td>
+</tr>
+<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start the deletion.
+ 		required if N_CHARS is given. Ignored if N_LINES is given.
+
+</td>
+</tr>
+<tr><td> N_CHARS </td><td>  c_int </td><td>  optional </td><td>  How many characters to delete.
+
+</td>
+</tr>
+<tr><td> N_LINES </td><td>  c_int </td><td>  optional </td><td>  How many lines to delete.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to delete. If this
+ 		is given, then VIEW is ignored, used in signal handlers
+ 		attached to the buffer.
+</td>
+</tr></table>
+
+ If no location specifiers are given then the buffer is cleared
+
+#### hl_gtk_text_view_get_text
+
+      subroutine hl_gtk_text_view_get_text(view, text, start_line, start_column, &
+           & end_line, end_column, hidden, buffer)
+ Get text from s text view.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to read.
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  A variable to contain the output text.
+
+</td>
+</tr>
+<tr><td> START_LINE </td><td>  c_int </td><td>  optional </td><td>  The first line to read.
+
+</td>
+</tr>
+<tr><td> START_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start reading.
+
+</td>
+</tr>
+<tr><td> END_LINE </td><td>  c_int </td><td>  optional </td><td>  The last line to read.
+
+</td>
+</tr>
+<tr><td> END_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to stop reading.
+
+</td>
+</tr>
+<tr><td> HIDDEN </td><td>  boolean </td><td>  optional </td><td>  If set to FALSE, then do not get hidden
+ 		characters
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to read. If this
+ 		is given, then VIEW is ignored, useful for signal handlers
+ 		attached to the buffer.
+</td>
+</tr></table>
+
+ Note the rules for selection.
+
+ * If no selection arguments are present, the whole text is returned.
+ * If either start_column or end_column is absent, but the matching line
+ is present, then selection is by line.
+ * If end_line is absent, but both columns are present, then the selection
+ is within start_line
+ * If neither start_line nor start_column is present, then the selection is
+ from the start of the buffer
+ * If neither end_line nor end_column is present, then the selection is
+ to the end of the buffer.
+
+#### hl_gtk_text_view_get_cursor
+
+      function hl_gtk_text_view_get_cursor(view, buffer) result(ipos)
+ Get the current cursor location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The buffer to query (if given, then
+ 		VIEW is ignored).
+</td>
+</tr></table>
+
+ Returns a 3-element array with the line, column and offset of the cursor
+
+#### hl_gtk_text_view_get_selection
+
+      function hl_gtk_text_view_get_selection(view, s_start, s_end, buffer) &
+           & result(issel)
+ Get the selection range
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query.
+
+</td>
+</tr>
+<tr><td> S_START </td><td>  c_int() </td><td>  required </td><td>  The start of the selection. (line, column, offset)
+
+</td>
+</tr>
+<tr><td> S_END </td><td>  c_int() </td><td>  required </td><td>  The end of the selection. (line, column, offset)
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer to query. If present, then the
+ 		view argument is ignored.
+</td>
+</tr></table>
+
+ Returns TRUE if there is a selection, FALSE if there isn't
+
+#### hl_gtk_text_view_get_modified
+
+      function hl_gtk_text_view_get_modified(view) result(ismod)
+ Check if the buffer of a text view is modified
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to check.
+</td>
+</tr></table>
+
+ N.B. No BUFFER argument is provided as gtk_text_buffer_get_modified
+ is just a single call
+
+#### hl_gtk_text_view_set_modified
+
+      subroutine hl_gtk_text_view_set_modified(view, state)
+ Set/clear the modified flag on the text buffer of a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to set
+
+</td>
+</tr>
+<tr><td> STATE </td><td>  boolean </td><td>  required </td><td>  The state to set the flag to.
+</table>
+
+#### hl_gtk_text_view_get_info
+
+      subroutine hl_gtk_text_view_get_info(view, nlines, nchars, ncline, buffer)
+ Get various useful information about a text view
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The view to query
+
+</td>
+</tr>
+<tr><td> NLINES </td><td>  c_int </td><td>  optional </td><td>  Return the number of lines in the view
+
+</td>
+</tr>
+<tr><td> NCHARS </td><td>  c_int </td><td>  optional </td><td>  Return the number of characters in the view
+
+</td>
+</tr>
+<tr><td> NCLINE </td><td>  c_int() </td><td>  optional </td><td>  Return the nuber of characters in each
+ 		line. Must be an allocatable array.
+
+</td>
+</tr>
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  If present use this buffer and ignore the
+ 		VIEW argument
+</table>
+
+### Lists and Trees
+
+These functions attempt to hide some of the complexity of the GtkTreeView
+system of widgets and object, while still allowing the main functionality
+to be accessed. Only "text" displays are supported.
+
+There are three types.
+1. listn; A multi-column flat list. At present, there
+is no support for determining selected columns, or for editing the cell
+contents, because to date I've not been able to decipher the documentation
+on how to do it.
+2. list1; A single-column flat list, that allows only string values. (This is
+   now implemented nbby calls to the corresponding listn routines).
+3. tree; A tree view (similar to listn but with child rows).
+
+#### hl_gtk_listn_new
+
+      function hl_gtk_listn_new(scroll, ncols, types, changed, data, multiple,&
+           & width, titles, height, swidth, align, ixpad, iypad, sensitive, tooltip, &
+           & sortable) result(list)
+ Make a multi column list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SCROLL </td><td>  c_ptr </td><td>  required </td><td>  The scrollable widget to contain the list.
+ 		(This is used to pack the list)
+
+</td>
+</tr>
+<tr><td> NCOLS </td><td>  c_int </td><td>  Optional </td><td>  The number of columns.
+
+</td>
+</tr>
+<tr><td> TYPES </td><td>  GType() </td><td>  Optional </td><td>  The types for each column.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the "changed"
+ 		signal to the associated selection object.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to/from the callback.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Whether multiple selections are allowed.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  integer() </td><td>  optional </td><td>  The width of the displayed columns.
+
+</td>
+</tr>
+<tr><td> TITLES </td><td>  string() </td><td>  optional </td><td>  Titles for the visible columns.
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  c_int </td><td>  optional </td><td>  The height of the display (this is
+            actually the height of the scroll box).
+
+</td>
+</tr>
+<tr><td> SWIDTH </td><td>  c_int </td><td>  Optional </td><td>  The width for the scroll box
+
+</td>
+</tr>
+<tr><td> ALIGN </td><td>  c_float() </td><td>  optional </td><td>  The alignment of the columns
+
+</td>
+</tr>
+<tr><td> IXPAD </td><td>  c_int() </td><td>  optional </td><td>  The X-padding around the cells.
+
+</td>
+</tr>
+<tr><td> IYPAD </td><td>  c_int() </td><td>  optional </td><td>  The Y-Padding around the cells.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  Tooltip for the widget
+
+</td>
+</tr>
+<tr><td> SORTABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the list can be sorted
+ 		on that column.
+</td>
+</tr></table>
+
+ At least one of the array arguments or NCOLS must be given.
+ If TYPES is not given, then strings are assumed.
+
+#### hl_gtk_listn_ins
+
+      subroutine hl_gtk_listn_ins(list, row)
+ Insert a row into a tabular list.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list into which to insert the row.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the row
+ 		(append if absent)
+</table>
+
+#### hl_gtk_listn_rem
+
+      subroutine hl_gtk_listn_rem(list, row)
+ Remove a row or clear a list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to modify
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
+</table>
+
+#### hl_gtk_listn_get_selections
+
+      function hl_gtk_listn_get_selections(list, indices, selection) result(count)
+ Get the indices of the selected rows
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list whose selections are to be found.
+
+</td>
+</tr>
+<tr><td> INDICES </td><td>  integer </td><td>  optional </td><td>  An allocatable array to return the
+ 		list of selections. (If count = 0 it will not be allocated).
+ 		If this argument is not given, then the number of
+ 		selected rows is returned.
+
+</td>
+</tr>
+<tr><td> SELECTION </td><td>  c_ptr </td><td>  optional </td><td>  A selection. If this is given then LIST
+           is ignored. This is most often used in the callback routine
+           for the changed signal when that needs to find which element(s)
+           are selected.
+</td>
+</tr></table>
+
+ Returns the number of selections.
+
+#### hl_gtk_listn_set_cell
+
+      subroutine hl_gtk_listn_set_cell(list, row, col, &
+           & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+ Set the value of a cell.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> COL </td><td>  c_int </td><td>  required </td><td>  The column of the cell.
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value for the cell.
+
+</td>
+</tr>
+<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value for the cell.
+
+</td>
+</tr>
+<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value for the cell.
+
+</td>
+</tr>
+<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
+</td>
+</tr></table>
+
+ Note that reasonable conversions are made between types.
+
+#### hl_gtk_listn_get_cell
+
+      subroutine hl_gtk_listn_get_cell(list, row, col, &
+        & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+ Retrieve the value of a cell.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> COL </td><td>  c_int </td><td>  required </td><td>  The column of the cell.
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value from the cell.
+
+</td>
+</tr>
+<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value from the cell.
+
+</td>
+</tr>
+<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value from the cell.
+
+</td>
+</tr>
+<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value from the cell.
+
+</td>
+</tr>
+<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value from the cell.
+
+</td>
+</tr>
+<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
+</td>
+</tr></table>
+
+ Note that a similar conversion system to the set_cell routine
+ except that strings can only be returned to SVALUE.
 
 #### hl_gtk_list1_new
 
@@ -389,7 +1233,7 @@ This is a single column list based on the GtkTreeView widget system.
 
 </td>
 </tr>
-<tr><td> TEXT </td><td>  string </td><td>  required </td><td>  The text to insert.
+<tr><td> TEXT </td><td>  string </td><td>  optional </td><td>  The text to insert.
 
 </td>
 </tr>
@@ -444,8 +1288,385 @@ This is a single column list based on the GtkTreeView widget system.
 
  Returns the number of selections.
 
+#### hl_gtk_list1_set_cell
+
+      subroutine hl_gtk_list1_set_cell(list, row, svalue)
+ Set a cell in a single column list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value for the cell.
+</table>
+
+#### hl_gtk_list1_get_cell
+
+      subroutine hl_gtk_list1_get_cell(list, row, svalue)
+ Set a cell in a single column list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value from the cell.
+</table>
+
+#### hl_gtk_tree_new
+
+      function hl_gtk_tree_new(scroll, ncols, types, changed, data, multiple,&
+           & width, titles, height, swidth, align, ixpad, iypad, sensitive, &
+           & tooltip, sortable) result(tree)
+ Make a tree veiw
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SCROLL </td><td>  c_ptr </td><td>  required </td><td>  The scrollable widget to contain the tree.
+ 		(This is used to pack the tree)
+
+</td>
+</tr>
+<tr><td> NCOLS </td><td>  c_int </td><td>  Optional </td><td>  The number of columns.
+
+</td>
+</tr>
+<tr><td> TYPES </td><td>  GType() </td><td>  Optional </td><td>  The types for each column.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the "changed"
+ 		signal to the associated selection object.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to/from the callback.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Whether multiple selections are allowed.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  integer() </td><td>  optional </td><td>  The width of the displayed columns.
+
+</td>
+</tr>
+<tr><td> TITLES </td><td>  string() </td><td>  optional </td><td>  Titles for the visible columns.
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  c_int </td><td>  optional </td><td>  The height of the display (this is
+            actually the height of the scroll box).
+
+</td>
+</tr>
+<tr><td> SWIDTH </td><td>  c_int </td><td>  Optional </td><td>  The width for the scroll box
+
+</td>
+</tr>
+<tr><td> ALIGN </td><td>  c_float() </td><td>  optional </td><td>  The alignment of the columns
+
+</td>
+</tr>
+<tr><td> IXPAD </td><td>  c_int() </td><td>  optional </td><td>  The X-padding around the cells.
+
+</td>
+</tr>
+<tr><td> IYPAD </td><td>  c_int() </td><td>  optional </td><td>  The Y-Padding around the cells.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  Tooltip for the widget
+
+</td>
+</tr>
+<tr><td> SORTABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the tree can be sorted
+ 		on that column.
+</td>
+</tr></table>
+
+ At least one of the array arguments or NCOLS must be given.
+ If TYPES is not given, then strings are assumed.
+
+#### hl_gtk_tree_ins
+
+      subroutine hl_gtk_tree_ins(tree, row, absrow)
+ Insert a row into a tabular tree.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree into which to insert the row.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int() </td><td>  optional </td><td>  The row BEFORE which to insert the row
+ 		(append if an element is -1) For example; to put a new row
+ 		after all other children of the second child of the fifth
+ 		top-level row use (/ 4, 1, -1 /).
+
+</td>
+</tr>
+<tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the new row
+ 		treating the tree as a flat list.
+</table>
+
+#### hl_gtk_tree_abs_iter
+
+      function hl_gtk_tree_abs_iter(tree, iter, index, model) result(valid)
+ Get the indexth iterator of a tree (treating it as a flat list)
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree to traverse
+
+</td>
+</tr>
+<tr><td> ITER </td><td>  gtktreeiter </td><td>  required </td><td>  The iterator found
+
+</td>
+</tr>
+<tr><td> INDEX </td><td>  c_int </td><td>  required </td><td>   The location to be identified
+
+</td>
+</tr>
+<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
+ 		ignored
+</td>
+</tr></table>
+
+ Returns TRUE if the search was successful, FALSE otherwise (not usually
+ called directly by applications).
+
+#### hl_gtk_tree_row_iter
+
+      function hl_gtk_tree_row_iter(tree, iter, row, model) result(valid)
+ Get the iterator for a given row of the tree
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree to traverse
+
+</td>
+</tr>
+<tr><td> ITER </td><td>  gtktreeiter </td><td>  required </td><td>  The iterator found
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int() </td><td>  required </td><td>  The row specifier
+
+</td>
+</tr>
+<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
+ 		ignored
+</table>
+
+#### hl_gtk_tree_rem
+
+      subroutine hl_gtk_tree_rem(tree, row, absrow)
+ Remove a row or clear a tree
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree to modify
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  integer() </td><td>  optional </td><td>  The row to remove, if absent clear the tree
+
+</td>
+</tr>
+<tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row to remove, treating the tree as a
+ 		flat list.
+</table>
+
+#### hl_gtk_tree_get_selections
+
+      function hl_gtk_tree_get_selections(tree, indices, depths, &
+           & selection) result(count)
+ Get the indices of the selected rows
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree whose selections are to be found.
+
+</td>
+</tr>
+<tr><td> INDICES </td><td>  c_int(,) </td><td>  optional </td><td>  An allocatable array to return the
+ 		tree of selections. (If count = 0 it will not be allocated).
+ 		If this argument is not given, then the number of
+ 		selected rows is returned.
+
+</td>
+</tr>
+<tr><td> DEPTHS </td><td>  c_int() </td><td>  optional </td><td>  An allocatable array to return the depth
+ 		of each selection. (Strictly the last meaningful element
+ 		of each row of INDICES).
+
+</td>
+</tr>
+<tr><td> SELECTION </td><td>  c_ptr </td><td>  optional </td><td>  A selection. If this is given then TREE
+           is ignored. This is most often used in the callback routine
+           for the changed signal when that needs to find which element(s)
+           are selected.
+</td>
+</tr></table>
+
+ Returns the number of selections.
+
+#### hl_gtk_tree_set_cell
+
+      subroutine hl_gtk_tree_set_cell(tree, row, col, absrow, &
+           & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+ Set the value of a cell.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int() </td><td>  optional </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> COL </td><td>  c_int </td><td>  optional </td><td>  The column of the cell, N.B., column
+ 		zero is the hidden index column. (Only optional to
+ 		allow format similar to the LISTs).
+
+</td>
+</tr>
+<tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row, treating the tree as a flat list.
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value for the cell.
+
+</td>
+</tr>
+<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value for the cell.
+
+</td>
+</tr>
+<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value for the cell.
+
+</td>
+</tr>
+<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value for the cell.
+
+</td>
+</tr>
+<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
+</td>
+</tr></table>
+
+ Note that reasonable conversions are made between types.
+
+#### hl_gtk_tree_get_cell
+
+      subroutine hl_gtk_tree_get_cell(tree, row, col, absrow, &
+           & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+ Retrieve the value of a cell.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TREE </td><td>  c_ptr </td><td>  required </td><td>  The tree containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int() </td><td>  optional </td><td>  The row of the cell
+
+</td>
+</tr>
+<tr><td> COL </td><td>  c_int </td><td>  optional </td><td>  The column of the cell. (Only optional to
+ 		allow format similar to the LISTs).
+
+</td>
+</tr>
+<tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row of the cell, treating the tree as
+ 		a flat list.
+
+</td>
+</tr>
+<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value from the cell.
+
+</td>
+</tr>
+<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value from the cell.
+
+</td>
+</tr>
+<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value from the cell.
+
+</td>
+</tr>
+<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value from the cell.
+
+</td>
+</tr>
+<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value from the cell.
+
+</td>
+</tr>
+<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
+</td>
+</tr></table>
+
+ Note that a similar conversion system to the set_cell routine
+ except that strings can only be returned to SVALUE.
+
 ### Pulldown Menu
 
+Implements the GtkMenuBar menu system.
 
 #### hl_gtk_menu_new
 
@@ -489,7 +1710,7 @@ This is a single column list based on the GtkTreeView widget system.
 
 #### hl_gtk_menu_item_new
 
-      function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, pos) &
+      function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, pos, tearoff) &
            & result(item)
  Make a menu item or separator
 
@@ -522,10 +1743,16 @@ This is a single column list based on the GtkTreeView widget system.
 </tr>
 <tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
  		(omit to append)
+
+</td>
+</tr>
+<tr><td> TEAROFF </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make a tearoff point.
 </table>
 
 ### Progress Bar
 
+Implements the GtkProgressBar widget. Includes the facility to
+make a bar display "n of m" as well as the usual fraction.
 
 #### hl_gtk_progress_bar_new
 
@@ -612,7 +1839,7 @@ This is a single column list based on the GtkTreeView widget system.
 The message dialogue provided is here because, the built-in message
 dialogue GtkMessageDialog cannot be created without calling variadic
 functions which are not compatible with Fortran, therefore this is
-based around the plain GtkDialog family. 
+based around the plain GtkDialog family.
 
 #### hl_gtk_message_dialog_show
 
@@ -649,73 +1876,222 @@ based around the plain GtkDialog family.
 
  The return value is the response code, not the widget.
 
-### Box
+### File Choosers
 
-A simplified way to make vertical or horizontal boxes
-This was added because the gtk_box_pack_start_defaults
-procedure is removed from GTK3.x
+hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
+and its GtkFileChooser options in a convenient package.
 
-#### hl_gtk_box_new
+hl_gtk_file_chooser_show implements a more general chooser dialogue
+via the file_chooser_widget (file_choose_dialog only has variadic
+constructors).
 
-      function hl_gtk_box_new(horizontal, homogeneous, spacing) result(box)
- Generic packing box
+Filters may be either patterns (e.g. '\*.f90' or '2011\*.lis') or mime types
+(e.g. 'image/png' or 'text/\*'). The constructors recognise the difference by
+the presence or absence of a '/' character. Each filter is a
+comma-separated list, which may contain any mixture of patterns and mime
+types (e.g. '\*.png,image/tiff,\*.jpg'). If a name is not provided, then
+the filter specification is used as the name.
 
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+#### hl_gtk_file_chooser_button_new
 
-</th>
-</tr>
-<tr><td> HORIZONTAL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make a row box. FALSE or
-		absent implies a column box.
-
-</td>
-</tr>
-<tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then all children are
- 		the same size, FALSE or absent allows each widget to take its
- 		natural size.
-
-</td>
-</tr>
-<tr><td> SPACING </td><td>  c_int </td><td>  optional </td><td>  Set the space between children.
-</table>
-
-#### hl_gtk_box_pack
-
-      subroutine hl_gtk_box_pack(box, child, expand, fill, padding, atend)
- Put a widget into a box
+      function hl_gtk_file_chooser_button_new(directory, title, &
+           & width, show_hidden, &
+           & initial_folder, initial_file, filter, filter_name, file_set, &
+           & data, sensitive, tooltip) result(cbutton)
+ Bundled file chooser button
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
 
 </th>
 </tr>
-<tr><td> BOX </td><td>  c_ptr </td><td>  required </td><td>  The box into which to put the child
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories rather
+ 		than files.
 
 </td>
 </tr>
-<tr><td> CHILD </td><td>  c_ptr </td><td>  required </td><td>  The child to pack
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  A title for the button.
 
 </td>
 </tr>
-<tr><td> EXPAND </td><td>  boolean </td><td>  optional </td><td>  If TRUE then expand this child when
- 		filling the box, if FALSE don't, (Default TRUE)
+<tr><td> WIDTH </td><td>  c_int </td><td>  optional </td><td>  A maximum number of characters to show.
 
 </td>
 </tr>
-<tr><td> FILL </td><td>  boolean </td><td>  optional </td><td>  If TRUE, then expand the widget when
- 		expanding, if FALSE, then put space round it. (Default TRUE,
- 		ignored if EXPAND==FALSE.
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to display hidden files.
 
 </td>
 </tr>
-<tr><td> PADDING </td><td>  c_int </td><td>  optional </td><td>  Extra space to put around the child in the
- 		fill direction.
+<tr><td> INITIAL_FOLDER </td><td>  string </td><td>  optional </td><td>  Use to start the search other than
+ 		in the current directory.
 
 </td>
 </tr>
-<tr><td> ATEND </td><td>  boolean </td><td>  optional </td><td>  If present and TRUE, then put the child at
- 		the end of the box rather than the start.
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  An initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>  An initial list of filename patterns to
+ 		allow. Each filter is a comma-separated list.
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters.
+
+</td>
+</tr>
+<tr><td> FILE_SET </td><td>  f_funptr </td><td>  optional </td><td>  The callback routine for the "file-set"
+ 		signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the file_Set callback.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
 </table>
+
+#### hl_gtk_file_chooser_show
+
+      function hl_gtk_file_chooser_show(files, cdir, directory, create, &
+           & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
+           & initial_dir, initial_file, filter, filter_name, parent, all, &
+           & wsize, edit_filters) result(isel)
+ Create and show a file chooser widget.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> FILES </td><td>  string() </td><td>  required </td><td>  The file or files selected.
+
+</td>
+</tr>
+<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
+
+</td>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
+ 		instead of files.
+
+</td>
+</tr>
+<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
+ 		multiple files.
+
+</td>
+</tr>
+<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
+
+</td>
+</tr>
+<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
+ 		confirmation of an overwrite (only used if CREATE
+ 		is TRUE).
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
+ 		of the current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
+ 		may either be patterns or mime types. Each filter is a
+ 		comma-separated list of patterns
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
+
+</td>
+</tr>
+<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
+
+</td>
+</tr>
+<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
+
+</td>
+</tr>
+<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
+ 		to add extra filters.
+</td>
+</tr></table>
+
+ Returns TRUE if one or more files was selected, FALSE otherwise.
+
+#### hl_gtk_chooser_resp_cb
+
+      subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
+ Callback for the "response" signal of the chooser
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DIALOG </td><td>  c_ptr </td><td>  required </td><td>  The dialog sending the response
+
+</td>
+</tr>
+<tr><td> RESPONSE </td><td>  c_int </td><td>  required </td><td>  The response code.
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
+
+#### hl_gtk_chooser_filt_cb
+
+      subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
+ Callback for the new filter entry.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget sending the signal
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
 
 ### Sliders and Spin buttons
 
@@ -1072,350 +2448,6 @@ interfaces are very similar, which is why they are grouped together here.
 
  This is usually accessed via the generic interface hl_gtk_spin_button_set_value
 
-### Multi-line text box
-
-This is based around the GtkTextView widget family. The HL interface hides
-the text buffer from the user, except in some callbacks where the signal
-is attached to the buffer not the view.
-
-If you do need to access the text buffer directly it can be obtained with
-the gtk_text_view_get_buffer function, or it can be returned via the optional
-BUFFER argument to the constructor.
-
-#### hl_gtk_text_view_new
-
-      function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
-           & insert_text, data_insert_text, delete_range, data_delete_range, &
-           & initial_text, sensitive, tooltip, ssize, buffer) result(view)
- A multiline text edit widget
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> SCROLL </td><td>  c_ptr </td><td>  optional </td><td>  A scrolled window in which the text editor
- 		is placed. If it is present, then it must be used used for packing the
- 		widget into your application. If it is not used, then scroll bars
- 		will not be added if the text goes beyond the edge of the box.
-
-</td>
-</tr>
-<tr><td> EDITABLE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make a non-editable text box.
-
-</td>
-</tr>
-<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "activate" signal.
-
-</td>
-</tr>
-<tr><td> DATA_CHANGED </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to/from the activate
- 		callback
-
-</td>
-</tr>
-<tr><td> INSERT_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "insert-text" signal.
- 		This handler is attached to the text buffer not the text view.
-
-</td>
-</tr>
-<tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  User data for the insert-text callback.
-
-</td>
-</tr>
-<tr><td> DELETE_RANGE </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "delete-range" signal.
- 		This handler is attached to the text buffer not the text view.
-
-</td>
-</tr>
-<tr><td> DATA_DELETE_RANGE </td><td>  c_ptr </td><td>  optional </td><td>  User data for the delete-range callback.
-
-</td>
-</tr>
-<tr><td> INITIAL_TEXT </td><td>  string() </td><td>  optional </td><td>  Initial text to put in the text window.
-
-</td>
-</tr>
-<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
- 		insensitive state.
-
-</td>
-</tr>
-<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
- 		held over the widget.
-
-</td>
-</tr>
-<tr><td> SSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Size of the scroll widget.
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer/
-</td>
-</tr></table>
-
- NOTE -- The insert-text and delete-range callbacks take extra arguments. They
- are called before the buffer is actually modified. The changed callback is called
- after the change.
-
-#### hl_gtk_text_view_insert
-
-      subroutine hl_gtk_text_view_insert(view, text, line, column, replace, &
-           & at_cursor, buffer)
- Insert text to an text view
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view into which to insert.
-
-</td>
-</tr>
-<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  The text to insert.
-
-</td>
-</tr>
-<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to insert (if omitted,
- 		then the text is appended).
-
-</td>
-</tr>
-<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column as which to insert the text
- 		(If omitted, then insert at the start of the line).
-
-</td>
-</tr>
-<tr><td> REPLACE </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE and LINE and COLUMN are omitted
- 		then replace the text in the buffer.
-
-</td>
-</tr>
-<tr><td> AT_CURSOR </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to insert the text at the
- 		cursor. 
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer in which to insert the text
- 		If this is given, then VIEW is ignored -- used in signal
- 		handlers attached to the buffer.
-</table>
-
-#### hl_gtk_text_view_delete
-
-      subroutine hl_gtk_text_view_delete(view, line, column, n_chars, n_lines, &
-           & buffer)
- Delete from a text view
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view from which to delete.
-
-</td>
-</tr>
-<tr><td> LINE </td><td>  c_int </td><td>  optional </td><td>  The line at which to start the deletion
-
-</td>
-</tr>
-<tr><td> COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start the deletion.
- 		required if N_CHARS is given. Ignored if N_LINES is given.
-
-</td>
-</tr>
-<tr><td> N_CHARS </td><td>  c_int </td><td>  optional </td><td>  How many characters to delete. 
-
-</td>
-</tr>
-<tr><td> N_LINES </td><td>  c_int </td><td>  optional </td><td>  How many lines to delete.
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to delete. If this
- 		is given, then VIEW is ignored, used in signal handlers
- 		attached to the buffer.
-</td>
-</tr></table>
-
- If no location specifiers are given then the buffer is cleared
-
-#### hl_gtk_text_view_get_text
-
-      subroutine hl_gtk_text_view_get_text(view, text, start_line, start_column, &
-           & end_line, end_column, hidden, buffer)
- Get text from s text view.
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to read.
-
-</td>
-</tr>
-<tr><td> TEXT </td><td>  string() </td><td>  required </td><td>  A variable to contain the output text.
-
-</td>
-</tr>
-<tr><td> START_LINE </td><td>  c_int </td><td>  optional </td><td>  The first line to read.
-
-</td>
-</tr>
-<tr><td> START_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to start reading.
-
-</td>
-</tr>
-<tr><td> END_LINE </td><td>  c_int </td><td>  optional </td><td>  The last line to read.
-
-</td>
-</tr>
-<tr><td> END_COLUMN </td><td>  c_int </td><td>  optional </td><td>  The column at which to stop reading.
-
-</td>
-</tr>
-<tr><td> HIDDEN </td><td>  boolean </td><td>  optional </td><td>  If set to FALSE, then do not get hidden
- 		characters
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer from which to read. If this
- 		is given, then VIEW is ignored, useful for signal handlers
- 		attached to the buffer.
-</td>
-</tr></table>
-
- Note the rules for selection.
-
- * If no selection arguments are present, the whole text is returned.
- * If either start_column or end_column is absent, but the matching line
- is present, then selection is by line.
- * If end_line is absent, but both columns are present, then the selection
- is within start_line
- * If neither start_line nor start_column is present, then the selection is
- from the start of the buffer
- * If neither end_line nor end_column is present, then the selection is
- to the end of the buffer.
-
-#### hl_gtk_text_view_get_cursor
-
-      function hl_gtk_text_view_get_cursor(view, buffer) result(ipos)
- Get the current cursor location
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The buffer to query (if given, then
- 		VIEW is ignored).
-</td>
-</tr></table>
-
- Returns a 3-element array with the line, column and offset of the cursor
-
-#### hl_gtk_text_view_get_selection
-
-      function hl_gtk_text_view_get_selection(view, s_start, s_end, buffer) &
-           & result(issel)
- Get the selection range 
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to query.
-
-</td>
-</tr>
-<tr><td> S_START </td><td>  c_int() </td><td>  required </td><td>  The start of the selection. (line, column, offset)
-
-</td>
-</tr>
-<tr><td> S_END </td><td>  c_int() </td><td>  required </td><td>  The end of the selection. (line, column, offset)
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer to query. If present, then the
- 		view argument is ignored.
-</td>
-</tr></table>
-
- Returns TRUE if there is a selection, FALSE if there isn't
-
-#### hl_gtk_text_view_get_modified
-
-      function hl_gtk_text_view_get_modified(view) result(ismod)
- Check if the buffer of a text view is modified
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to check.
-</td>
-</tr></table>
-
- N.B. No BUFFER argument is provided as gtk_text_buffer_get_modified
- is just a single call
-
-#### hl_gtk_text_view_set_modified
-
-      subroutine hl_gtk_text_view_set_modified(view, state)
- Set/clear the modified flag on the text buffer of a text view
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to set
-
-</td>
-</tr>
-<tr><td> STATE </td><td>  boolean </td><td>  required </td><td>  The state to set the flag to.
-</table>
-
-#### hl_gtk_text_view_get_info
-
-      subroutine hl_gtk_text_view_get_info(view, nlines, nchars, ncline, buffer)
- Get various useful information about a text view
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The view to query
-
-</td>
-</tr>
-<tr><td> NLINES </td><td>  c_int </td><td>  optional </td><td>  Return the number of lines in the view
-
-</td>
-</tr>
-<tr><td> NCHARS </td><td>  c_int </td><td>  optional </td><td>  Return the number of characters in the view
-
-</td>
-</tr>
-<tr><td> NCLINE </td><td>  c_int() </td><td>  optional </td><td>  Return the nuber of characters in each
- 		line. Must be an allocatable array.
-
-</td>
-</tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  If present use this buffer and ignore the
- 		VIEW argument
-</table>
-
 ### ComboBox
 
 This interface implements the GtkComboBoxText widget for making a chooser.
@@ -1523,440 +2555,4 @@ is adequate for the vast majority of uses.
 </td>
 </tr>
 <tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
-</table>
-
-### File Choosers
-
-hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
-and its GtkFileChooser options in a convenient package.
-
-hl_gtk_file_chooser_show implements a more general chooser dialogue
-via the file_chooser_widget (file_choose_dialog only has variadic
-constructors).
-
-Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
-(e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
-the presence or absence of a '/' character. Each filter is a
-comma-separated list, which may contain any mixture of patterns and mime
-types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
-the filter specification is used as the name.
-
-#### hl_gtk_file_chooser_button_new
-
-      function hl_gtk_file_chooser_button_new(directory, title, &
-           & width, show_hidden, &
-           & initial_folder, initial_file, filter, filter_name, file_set, &
-           & data, sensitive, tooltip) result(cbutton)
- Bundled file chooser button
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories rather
- 		than files.
-
-</td>
-</tr>
-<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  A title for the button.
-
-</td>
-</tr>
-<tr><td> WIDTH </td><td>  c_int </td><td>  optional </td><td>  A maximum number of characters to show.
-
-</td>
-</tr>
-<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to display hidden files.
-
-</td>
-</tr>
-<tr><td> INITIAL_FOLDER </td><td>  string </td><td>  optional </td><td>  Use to start the search other than
- 		in the current directory.
-
-</td>
-</tr>
-<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  An initial file selection.
-
-</td>
-</tr>
-<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>  An initial list of filename patterns to
- 		allow. Each filter is a comma-separated list.
-
-</td>
-</tr>
-<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters.
-
-</td>
-</tr>
-<tr><td> FILE_SET </td><td>  f_funptr </td><td>  optional </td><td>  The callback routine for the "file-set"
- 		signal.
-
-</td>
-</tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the file_Set callback.
-
-</td>
-</tr>
-<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
- 		insensitive state.
-
-</td>
-</tr>
-<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
- 		held over the widget.
-</table>
-
-#### hl_gtk_file_chooser_show
-
-      function hl_gtk_file_chooser_show(files, cdir, directory, create, &
-           & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
-           & initial_dir, initial_file, filter, filter_name, parent, all, &
-           & wsize, edit_filters) result(isel)
- Create and show a file chooser widget.
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> FILES </td><td>  string() </td><td>  required </td><td>  The file or files selected.
-
-</td>
-</tr>
-<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
-
-</td>
-</tr>
-<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
- 		instead of files.
-
-</td>
-</tr>
-<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
-
-</td>
-</tr>
-<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
- 		multiple files.
-
-</td>
-</tr>
-<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
-
-</td>
-</tr>
-<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
-
-</td>
-</tr>
-<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
- 		confirmation of an overwrite (only used if CREATE
- 		is TRUE).
-
-</td>
-</tr>
-<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
-
-</td>
-</tr>
-<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
- 		of the current directory.
-
-</td>
-</tr>
-<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
-
-</td>
-</tr>
-<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
- 		may either be patterns or mime types. Each filter is a
- 		comma-separated list of patterns
-
-</td>
-</tr>
-<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
-
-</td>
-</tr>
-<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
-
-</td>
-</tr>
-<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
-
-</td>
-</tr>
-<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
-
-</td>
-</tr>
-<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
- 		to add extra filters.
-</td>
-</tr></table>
-
- Returns TRUE if one or more files was selected, FALSE otherwise.
-
-#### hl_gtk_chooser_resp_cb
-
-      subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
- Callback for the "response" signal of the chooser
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DIALOG </td><td>  c_ptr </td><td>  required </td><td>  The dialog sending the response
-
-</td>
-</tr>
-<tr><td> RESPONSE </td><td>  c_int </td><td>  required </td><td>  The response code.
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
-</td>
-</tr></table>
-
- The application developer should never need to use this routine directly.
-
-#### hl_gtk_chooser_filt_cb
-
-      subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
- Callback for the new filter entry.
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget sending the signal
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
-</td>
-</tr></table>
-
- The application developer should never need to use this routine directly.
-
-#### hl_gtk_listn_new
-
-      function hl_gtk_listn_new(scroll, ncols, types, changed, data, multiple,&
-           & width, titles, height, swidth, align, ixpad, iypad, sensitive, tooltip, &
-           & reorderable) result(list)
- Make a multi column list
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> SCROLL </td><td>  c_ptr </td><td>  required </td><td>  The scrollable widget to contain the list.
- 		(This is used to pack the list)
-
-</td>
-</tr>
-<tr><td> NCOLS </td><td>  c_int </td><td>  Optional </td><td>  The number of columns.
-
-</td>
-</tr>
-<tr><td> TYPES </td><td>  GType() </td><td>  Optional </td><td>  The types for each column.
-
-</td>
-</tr>
-<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback function for the "changed"
- 		signal to the associated selection object.
-
-</td>
-</tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to/from the callback.
-
-</td>
-</tr>
-<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Whether multiple selections are allowed.
-
-</td>
-</tr>
-<tr><td> WIDTH </td><td>  integer() </td><td>  optional </td><td>  The width of the displayed columns.
-
-</td>
-</tr>
-<tr><td> TITLES </td><td>  string() </td><td>  optional </td><td>  Titles for the visible columns.
-
-</td>
-</tr>
-<tr><td> HEIGHT </td><td>  c_int </td><td>  optional </td><td>  The height of the display (this is
-            actually the height of the scroll box).
-
-</td>
-</tr>
-<tr><td> SWIDTH </td><td>  c_int </td><td>  Optional </td><td>  The width for the scroll box
-
-</td>
-</tr>
-<tr><td> ALIGN </td><td>  c_float() </td><td>  optional </td><td>  The alignment of the columns
-
-</td>
-</tr>
-<tr><td> IXPAD </td><td>  c_int() </td><td>  optional </td><td>  The X-padding around the cells.
-
-</td>
-</tr>
-<tr><td> IYPAD </td><td>  c_int() </td><td>  optional </td><td>  The Y-Padding around the cells.
-
-</td>
-</tr>
-<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
-
-</td>
-</tr>
-<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  Tooltip for the widget
-
-</td>
-</tr>
-<tr><td> REORDERABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the list can be sorted
- 		on that column.
-</td>
-</tr></table>
-
- At least one of the array arguments or NCOLS must be given.
- If TYPES is not given, then strings are assumed.
-
-#### hl_gtk_listn_ins
-
-      subroutine hl_gtk_listn_ins(list, row)
- Insert a row into a tabular list.
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list into which to insert the row.
-
-</td>
-</tr>
-<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the row
- 		(append if absent)
-</table>
-
-#### hl_gtk_listn_rem
-
-      subroutine hl_gtk_listn_rem(list, row)
- Remove a row or clear a list
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to modify
-
-</td>
-</tr>
-<tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
-</table>
-
-#### hl_gtk_listn_get_selections
-
-      function hl_gtk_listn_get_selections(list, indices, selection) result(count)
- Get the indices of the selected rows
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list whose selections are to be found.
-
-</td>
-</tr>
-<tr><td> INDICES </td><td>  integer </td><td>  optional </td><td>  An allocatable array to return the
- 		list of selections. (If count = 0 it will not be allocated).
- 		If this argument is not given, then the number of
- 		selected rows is returned.
-
-</td>
-</tr>
-<tr><td> SELECTION </td><td>  c_ptr </td><td>  optional </td><td>  A selection. If this is given then LIST
-           is ignored. This is most often used in the callback routine
-           for the changed signal when that needs to find which element(s)
-           are selected.
-</td>
-</tr></table>
-
- Returns the number of selections.
-
-#### hl_gtk_listn_set_cell
-
-      subroutine hl_gtk_listn_set_cell(list, row, col, &
-           & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
- Set the value of a cell.
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
-
-</td>
-</tr>
-<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
-
-</td>
-</tr>
-<tr><td> COL </td><td>  c_int </td><td>  required </td><td>  The column of the cell, N.B., column
- 		zero is the hidden index column.
-
-</td>
-</tr>
-<tr><td> SVALUE </td><td>  string </td><td>  optional </td><td>  A string value for the cell.
-
-</td>
-</tr>
-<tr><td> FVALUE </td><td>  float </td><td>  optional </td><td>  A single precision FP value for the cell.
-
-</td>
-</tr>
-<tr><td> DVALUE </td><td>  double </td><td>  optional </td><td>  A double precision FP value for the cell.
-
-</td>
-</tr>
-<tr><td> IVALUE </td><td>  c_int </td><td>  optional </td><td>  A normal integer value for the cell.
-
-</td>
-</tr>
-<tr><td> LVALUE </td><td>  c_long </td><td>  optional </td><td>  A long integer value for the cell.
-
-</td>
-</tr>
-<tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
-</td>
-</tr></table>
-
- Note that reasonable conversions are made between types.
-
-#### hl_gtk_list1_set_cell
-
-      subroutine hl_gtk_list1_set_cell(list, row, svalue)
- Set a cell in a single column list
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list containing the cell.
-
-</td>
-</tr>
-<tr><td> ROW </td><td>  c_int </td><td>  required </td><td>  The row of the cell
-
-</td>
-</tr>
-<tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value for the cell.
 </table>
