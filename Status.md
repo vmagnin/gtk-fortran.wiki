@@ -1,9 +1,8 @@
-gtk-fortran status.
+This page presents the current gtk-fortran status.
 
-# GTK+ 2.24.4
+# Wrapper statistics
+## GTK+ 2.24.4
 April 26, 2011
-
-=== Statistics ===
 
 * nb_files scanned = 538
 * nb_generated_interfaces = 8803
@@ -14,10 +13,8 @@ April 26, 2011
 
 See also the list of [[Tested functions]]
 
-# GTK+ 3.0.8
+## GTK+ 3.0.8
 April 26, 2011
-
-=== Statistics ===
 
 * nb_files scanned = 545
 * nb_generated_interfaces = 8466
@@ -26,43 +23,42 @@ April 26, 2011
 * nb_lines treated = 21913
 * nb_variadic functions = 86
 
-# Windows 7 - 32 bits
-GTK+ 2.24.0, Glib 2.28.1
 
-gfortran 4.6.0 20110209
+# Tests under various systems
+All examples available at the indicated date have been tested using the test.sh or test.bat scripts.
 
-April 28, 2011. vmagnin
-
-Problems: 
+## Windows 7 - 32 bits
+gfortran 4.6.0 20110209, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 * julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
 
-# Windows XP - 32 bits
-GTK+ 2.24.0, Glib 2.28.1
+April 28, 2011. vmagnin
 
-GNU Fortran (GCC) 4.7.0 20110419
 
-April 29, 2011. vmagnin.
-
-Problems: 
+## Windows XP - 32 bits
+GNU Fortran (GCC) 4.7.0 20110419, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 * julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
 * cairo-tests.f90: is crashing (without message) before drawing the Mandelbrot set.
 
-# Ubuntu 11.04 - 32 bits
+April 29, 2011. vmagnin.
 
-* GNU Fortran (GCC) 4.6.0 20110107
+## Ubuntu 11.04 - 32 bits
+GNU Fortran (GCC) 4.6.0 20110107
+
 * GTK+ 2.24.4: no problem.
 * GTK+ 3.0.8: 'menu_proxy_module_load' messages for some programs. But this message is known to disappear in GNOME 3.0 (GTK+ 3 is not fully integrated in Ubuntu 11.04 desktop). See also [[Gtk3]].
-* April 29, 2011. vmagnin
 
-# Fedora 15 - 32 bits
+April 29, 2011. vmagnin
 
-* GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
+## Fedora 15 - 32 bits
+GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
+
 * GNOME 3.0, GTK+ 3.0.9: gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
-* May 8, 2011. vmagnin
+
+May 8, 2011. vmagnin
 
 
 
