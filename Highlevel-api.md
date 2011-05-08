@@ -36,12 +36,20 @@ Currently included
 list
 * hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
 * hl_gtk_listn_get_cell; Get the contents of a cell in a multi-column list
+* hl_gtk_listn_move_row; Move a row to a new location
+* hl_gtk_listn_swap_rows; Exchange 2 rows
+* hl_gtk_listn_reorder; New order of rows.
+* hl_gtk_listn_get_n_rows; How many rows?
 * hl_gtk_list1_new; A single column list with indexing
 * hl_gtk_list1_get_selections; Get the selected row(s) from a list.
 * hl_gtk_list1_ins; Insert a row into a list
 * hl_gtk_list1_rem; Delete a row from a list, or clear the list.
 * hl_gtk_list1_set_cell; Wrapper for above for a single column list.
 * hl_gtk_list1_get_cell; Wrapper for above for a single column list.
+* hl_gtk_list1_move_row; Move a row to a new location
+* hl_gtk_list1_swap_rows; Exchange 2 rows
+* hl_gtk_list1_reorder; New order of rows.
+* hl_gtk_list1_get_n_rows; How many rows?
 * hl_gtk_tree_new; Create a tree view
 * hl_gtk_tree_ins; Insert a row to a tree view
 * hl_gtk_tree_abs_iter; Find the iter for a given "absolute" row
@@ -1170,6 +1178,87 @@ on how to do it.
  Note that a similar conversion system to the set_cell routine
  except that strings can only be returned to SVALUE.
 
+#### hl_gtk_listn_move_row
+
+      subroutine hl_gtk_listn_move_row(list, row1, row2, after)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW1 </td><td>  c_int </td><td>  required </td><td>  The index of the row to move.
+
+</td>
+</tr>
+<tr><td> ROW2 </td><td>  c_int </td><td>  optional </td><td>  The location before which to place
+ 		the row. (If omitted, then move to start (or end if AFTER
+ 		is TRUE)).
+
+</td>
+</tr>
+<tr><td> AFTER </td><td>  boolean </td><td>  optional </td><td>   Set this to TRUE to put the row after
+ 		the location instead of before.
+</table>
+
+#### hl_gtk_listn_swap_rows
+
+      subroutine hl_gtk_listn_swap_rows(list, row1, row2)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW1 </td><td>  c_int </td><td>  required </td><td>  The index of the first row to move.
+
+</td>
+</tr>
+<tr><td> ROW2 </td><td>  c_int </td><td>  required </td><td>  The index of the second row to move
+</table>
+
+#### hl_gtk_listn_reorder
+
+      subroutine hl_gtk_listn_reorder(list, indices)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> INDICES </td><td>  c_int() </td><td>  required </td><td>  The sorting array. The ith element
+ 		contains the old location of the new (i-1)th row.
+</table>
+
+#### hl_gtk_listn_get_n_rows
+
+      function hl_gtk_listn_get_n_rows(list) result(nrows)
+ Return the number of rows in a list.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  the list to query
+</table>
+
+
 #### hl_gtk_list1_new
 
       function hl_gtk_list1_new(scroll, width, changed, data, multiple, &
@@ -1328,6 +1417,85 @@ on how to do it.
 </td>
 </tr>
 <tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value from the cell.
+</table>
+
+#### hl_gtk_list1_move_row
+
+      subroutine hl_gtk_list1_move_row(list, row1, row2, after)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW1 </td><td>  c_int </td><td>  required </td><td>  The index of the row to move.
+
+</td>
+</tr>
+<tr><td> ROW2 </td><td>  c_int </td><td>  optional </td><td>  The location before which to place
+ 		the row.
+
+</td>
+</tr>
+<tr><td> AFTER </td><td>  boolean </td><td>  optional </td><td>   Set this to TRUE to put the row after
+ 		the location instead of before.
+</table>
+
+#### hl_gtk_list1_swap_rows
+
+      subroutine hl_gtk_list1_swap_rows(list, row1, row2)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW1 </td><td>  c_int </td><td>  required </td><td>  The index of the first row to move.
+
+</td>
+</tr>
+<tr><td> ROW2 </td><td>  c_int </td><td>  required </td><td>  The index of the second row to move
+</table>
+
+#### hl_gtk_list1_reorder
+
+      subroutine hl_gtk_list1_reorder(list, indices)
+ Move a row in a list to a new location
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> INDICES </td><td>  c_int() </td><td>  required </td><td>  The sorting array. The ith element
+ 		contains the old location of the new (i-1)th row.
+</table>
+
+#### hl_gtk_list1_get_n_rows
+
+      function hl_gtk_list1_get_n_rows(list) result(nrows)
+ Return the number of rows in a list.
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  the list to query
 </table>
 
 #### hl_gtk_tree_new
