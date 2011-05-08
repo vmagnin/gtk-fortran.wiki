@@ -60,5 +60,12 @@ GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
 
 May 8, 2011. vmagnin
 
+##Linux Ubuntu 11.04 - 64 bits
+...
 
+##Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64) on a MacBook Pro with a Core2Duo
+gtk 2.24.4 quartz version as well as gfortran 4.6 using macports.
 
+* gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
+
+April 18, 2011. Paul F.
