@@ -520,7 +520,7 @@ BUFFER argument to the constructor.
 #### hl_gtk_entry_new
 
       function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
-           & sensitive) result(entry)
+           & sensitive, changed, data_changed) result(entry)
  Higher level text entry box
 
 <table>
@@ -541,7 +541,8 @@ BUFFER argument to the constructor.
 
 </td>
 </tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the activate callback
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the activate callback (this
+ 		is a plain DATA because the changed signal was added later.
 
 </td>
 </tr>
@@ -556,6 +557,14 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
+
+</td>
+</tr>
+<tr><td> CHANGED </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "changed" signal.
+
+</td>
+</tr>
+<tr><td> DATA_CHANGED </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the changed callback.
 </table>
 
 #### hl_gtk_entry_get_text
