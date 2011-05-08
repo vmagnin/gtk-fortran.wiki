@@ -1,7 +1,7 @@
 This page presents the current gtk-fortran status.
 
-# Wrapper statistics
-## GTK+ 2.24.4
+#Wrapper statistics
+##GTK+ 2.24.4
 April 26, 2011
 
 * nb_files scanned = 538
@@ -13,7 +13,7 @@ April 26, 2011
 
 See also the list of [[Tested functions]]
 
-## GTK+ 3.0.8
+##GTK+ 3.0.8
 April 26, 2011
 
 * nb_files scanned = 545
@@ -24,10 +24,10 @@ April 26, 2011
 * nb_variadic functions = 86
 
 
-# Tests under various systems
+#Tests under various systems
 All examples available at the indicated date have been tested using the test.sh or test.bat scripts.
 
-## Windows 7 - 32 bits
+##Windows 7 - 32 bits
 gfortran 4.6.0 20110209, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
@@ -36,7 +36,7 @@ gfortran 4.6.0 20110209, GTK+ 2.24.0, Glib 2.28.1
 April 28, 2011. vmagnin
 
 
-## Windows XP - 32 bits
+##Windows XP - 32 bits
 GNU Fortran (GCC) 4.7.0 20110419, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
@@ -45,7 +45,7 @@ GNU Fortran (GCC) 4.7.0 20110419, GTK+ 2.24.0, Glib 2.28.1
 
 April 29, 2011. vmagnin.
 
-## Ubuntu 11.04 - 32 bits
+##Linux Ubuntu 11.04 - 32 bits
 GNU Fortran (GCC) 4.6.0 20110107
 
 * GTK+ 2.24.4: no problem.
@@ -53,7 +53,7 @@ GNU Fortran (GCC) 4.6.0 20110107
 
 April 29, 2011. vmagnin
 
-## Fedora 15 - 32 bits
+##Linux Fedora 15 - 32 bits
 GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
 
 * GNOME 3.0, GTK+ 3.0.9: gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
