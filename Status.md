@@ -58,4 +58,11 @@ Problems:
 * GTK+ 3.0.8: 'menu_proxy_module_load' messages for some programs. But this message is known to disappear in GNOME 3.0 (GTK+ 3 is not fully integrated in Ubuntu 11.04 desktop). See also [[Gtk3]].
 * April 29, 2011. vmagnin
 
+# Fedora 15 - 32 bits
+
+* GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
+* GNOME 3.0, GTK+ 3.0.9: gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
+* May 8, 2011. vmagnin
+
+
 
