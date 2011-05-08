@@ -69,3 +69,16 @@ gtk 2.24.4 quartz version as well as gfortran 4.6 using macports.
 * gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 
 April 18, 2011. Paul F.
+
+##Linux Pardus 2011 - 32 bits.
+
+* gtk 2.22.1: GTK_STOCK_QUESTION icon is incorrectly displayed (probable Gtk/KDE conflict).
+
+May 8, 2011. James T
+
+##Linux Debian (Sid) - PowerPc 32 Bits
+
+* Gtk 2.24.4: No problems
+* Gtk 3.0.8: No problems
+
+May 8, 2011. James T
