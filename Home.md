@@ -102,6 +102,7 @@ Note also that the compilation time with gfortran under Windows is ten times lon
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
+See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) page.
 
 # Roadmap
 * The first phase (proof concept) is over.
