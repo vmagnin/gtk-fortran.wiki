@@ -31,7 +31,7 @@ All examples available at the indicated date have been tested using the test.sh 
 gfortran 4.6.0 20110209, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
-* julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
+* julia_pixbuf.f90: g_usleep is not available under windows ? Use SLEEP(1) instead (gfortran extension). But `strings libglib-2.0-0.dll|grep -C 5 sleep` find g_usleep...
 
 April 28, 2011. vmagnin
 
@@ -40,7 +40,7 @@ April 28, 2011. vmagnin
 GNU Fortran (GCC) 4.7.0 20110419, GTK+ 2.24.0, Glib 2.28.1
 
 * gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
-* julia_pixbuf.f90: g_usleep is not available under windows. Use SLEEP(1) instead (gfortran extension).
+* julia_pixbuf.f90: g_usleep is not available under windows ? Use SLEEP(1) instead (gfortran extension).
 * cairo-tests.f90: is crashing (without message) before drawing the Mandelbrot set.
 
 April 29, 2011. vmagnin.
