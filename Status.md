@@ -72,9 +72,10 @@ April 18, 2011. Paul F.
 
 ##Linux Pardus 2011 - 32 bits.
 
-* gtk 2.22.1: GTK_STOCK_QUESTION icon is incorrectly displayed (probable Gtk/KDE conflict).
+* gtk 2.22.1: GTK_STOCK_QUESTION icon is incorrectly displayed (probable Gtk/KDE conflict). (Also seen in Kubuntu 11.04 64 bits with 2.24)
+* gtk_combo_box_text* routines in `julia_pixbuf.f90` are not found (need gtk+ >= 2.24)
 
-May 8, 2011. James T
+May 11, 2011. James T
 
 ##Linux Debian (Sid) - PowerPc 32 Bits
 
