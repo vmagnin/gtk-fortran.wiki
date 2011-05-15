@@ -61,7 +61,11 @@ GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
 May 8, 2011. vmagnin
 
 ##Linux Ubuntu 11.04 - 64 bits
-...
+GCC 4.6.0 20110318
+
+*GTK+ 3.0.8: 'menu_proxy_module_load' messages for: menu.f90, julia_pixbuf.f90, hl_menu.f90, hl_combo.f90, hl_choosers.f90 and bazaar.f90
+
+May 15, 2011. bonanza
 
 ##Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64) on a MacBook Pro with a Core2Duo
 gtk 2.24.4 quartz version as well as gfortran 4.6 using macports.
