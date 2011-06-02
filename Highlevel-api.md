@@ -34,14 +34,17 @@ Currently included
 * hl_gtk_listn_rem; Delete a row from a multi column list
 * hl_gtk_listn_get_selections; Get the selected row(s) in a multi-column
 list
+* hl_gtk_listn_set_selection; Set the selected row in a multi column list
 * hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
 * hl_gtk_listn_get_cell; Get the contents of a cell in a multi-column list
 * hl_gtk_listn_move_row; Move a row to a new location
 * hl_gtk_listn_swap_rows; Exchange 2 rows
 * hl_gtk_listn_reorder; New order of rows.
 * hl_gtk_listn_get_n_rows; How many rows?
+* hl_gtk_listn_set_cell_data_func; Set a rendering function for a list
 * hl_gtk_list1_new; A single column list with indexing
 * hl_gtk_list1_get_selections; Get the selected row(s) from a list.
+* hl_gtk_list1_set_selection; Set the selected row in a single column list
 * hl_gtk_list1_ins; Insert a row into a list
 * hl_gtk_list1_rem; Delete a row from a list, or clear the list.
 * hl_gtk_list1_set_cell; Wrapper for above for a single column list.
@@ -50,6 +53,7 @@ list
 * hl_gtk_list1_swap_rows; Exchange 2 rows
 * hl_gtk_list1_reorder; New order of rows.
 * hl_gtk_list1_get_n_rows; How many rows?
+* hl_gtk_list1_set_cell_data_func; Set a rendering function for a list
 * hl_gtk_tree_new; Create a tree view
 * hl_gtk_tree_ins; Insert a row to a tree view
 * hl_gtk_tree_abs_iter; Find the iter for a given "absolute" row
@@ -58,9 +62,14 @@ list
 * hl_gtk_tree_get_selections; Get the selected rows of a tree view
 * hl_gtk_tree_set_cell; Set a cell in a tree view
 * hl_gtk_tree_get_cell; Get the value of a cell in a tree view
+* hl_gtk_tree_set_cell_data_func; Set a rendering function for a tree
 * hl_gtk_menu_new; Create a menubar.
-* hl_gtk_menu_submenu; Add a submenu to a menu
-* hl_gtk_menu_item; Add a button to a menu
+* hl_gtk_menu_submenu_new; Add a submenu to a menu
+* hl_gtk_menu_item_new; Add a button to a menu
+* hl_gtk_check_menu_item_new: A checkable item in a menu
+* hl_gtk_radio_menu_item_new: A radio checkable item in a menu
+* hl_gtk_radio_menu_group_set_select: Select an item in a radio
+group in a menu
 * hl_gtk_progress_bar_new; A progress bar.
 * hl_gtk_progress_bar_set; Set the value of a progress bar.
 * hl_gtk_message_dialog_show; Show a message dialogue
@@ -98,7 +107,18 @@ The high-level interface provides convenience interfaces for:
 
       function hl_gtk_window_new(title, destroy, delete_event, data_destroy, &
            & data_delete_event, border, wsize, sensitive, resizable, decorated, &
-           & deletable, above, below) result(win)
+           & deletable, above, below, parent) result(win)
+    
+        type(c_ptr) :: win
+        character(kind=c_char), dimension(*), intent(in), optional :: title
+        type(c_funptr), optional :: destroy, delete_event
+        type(c_ptr), optional :: data_destroy, data_delete_event
+        integer, optional, intent(in) :: border
+        integer, optional, intent(in), dimension(2) :: wsize
+        integer(kind=c_int), intent(in), optional :: sensitive, resizable, decorated
+        integer(kind=c_int), intent(in), optional :: deletable, above, below
+        type(c_ptr), intent(in), optional :: parent
+    
  Higher-level interface to make a gtk_window
 
 <table>
@@ -153,17 +173,56 @@ The high-level interface provides convenience interfaces for:
 
 </td>
 </tr>
-<tr><td> ABOVE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay on to of others.
+<tr><td> ABOVE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay on top of others.
 
 </td>
 </tr>
 <tr><td> BELOW </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay below others.
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent window for the new window.</td>
+</tr>
 </table>
-</table>
+
+#### hl_gtk_box_new
+
+      function hl_gtk_box_new(horizontal, homogeneous, spacing) result(box)
+    
+        type(c_ptr) :: box
+        integer(kind=c_int), intent(in), optional :: horizontal, homogeneous
+        integer(kind=c_int), intent(in), optional :: spacing
+    
+ Generic packing box
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> HORIZONTAL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make a row box. FALSE or
+		absent implies a column box.
+
+</td>
+</tr>
+<tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then all children are
+ 		the same size, FALSE or absent allows each widget to take its
+ 		natural size.
+
+</td>
+</tr>
+<tr><td> SPACING </td><td>  c_int </td><td>  optional </td><td>  Set the space between children.
+</td></tr></table>
 
 #### hl_gtk_box_pack
 
       subroutine hl_gtk_box_pack(box, child, expand, fill, padding, atend)
+    
+        type(c_ptr), intent(in) :: box, child
+        integer(kind=c_int), intent(in), optional :: expand, fill
+        integer(kind=c_int), intent(in), optional :: padding
+        integer(kind=c_int), intent(in), optional :: atend
+    
  Put a widget into a box
 
 <table>
@@ -197,12 +256,18 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> ATEND </td><td>  boolean </td><td>  optional </td><td>  If present and TRUE, then put the child at
  		the end of the box rather than the start.
-</table>
+</td></tr></table>
 
 #### hl_gtk_table_new
 
       function hl_gtk_table_new(nrows, ncols, homogeneous, row_spacing, &
            & col_spacing) result(table)
+    
+        type(c_ptr) :: table
+        integer(kind=c_int), intent(in) :: nrows, ncols
+        integer(kind=c_int), intent(in), optional :: homogeneous
+        integer(kind=c_int), intent(in), optional :: row_spacing, col_spacing
+    
  Utility interface to create a table container
 
 <table>
@@ -228,12 +293,19 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr>
 <tr><td> COL_SPACING </td><td>  c_int </td><td>  optional </td><td>  Spacing between columns.
-</table>
+</td></tr></table>
 
 #### hl_gtk_table_attach
 
       subroutine hl_gtk_table_attach(table, widget, ix, iy, xspan, yspan, &
            & xpad, ypad, xopts, yopts)
+    
+        type(c_ptr), intent(in) :: table, widget
+        integer(kind=c_int), intent(in) :: ix, iy
+        integer(kind=c_int), intent(in), optional :: xspan, yspan
+        integer(kind=c_int), intent(in), optional :: xpad, ypad
+        integer(kind=c_int), intent(in), optional :: xopts, yopts
+    
  Attach a widget to a table
 
 <table>
@@ -279,11 +351,15 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr>
 <tr><td> YOPTS </td><td>  c_int </td><td>  optional </td><td>  Y fill/expand options.
-</table>
+</td></tr></table>
 
 #### hl_gtk_table_expand
 
       subroutine hl_gtk_table_expand(table, ny, nx)
+    
+        type(c_ptr), intent(in) :: table
+        integer(kind=c_int), intent(in), optional :: ny, nx
+    
  Add rows and/or columns to a table
 
 <table>
@@ -301,7 +377,7 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> NX </td><td>  c_int </td><td>  optional </td><td>  How many columns to add
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  To set an absolute size, use gtk_table_resize
  directly. Negative NX and/or NY will reduce the table.
@@ -309,7 +385,14 @@ The high-level interface provides convenience interfaces for:
 #### hl_gtk_notebook_new
 
       function hl_gtk_notebook_new(show_tabs, tab_position, popup, &
-           & scrollable, homogeneous, group) result(nbook)
+           & scrollable, group) result(nbook)
+    
+        type(c_ptr) :: nbook
+        integer(kind=c_int), intent(in), optional :: show_tabs
+        integer(kind=c_int), intent(in), optional :: tab_position
+        integer(kind=c_int), intent(in), optional :: popup, scrollable
+        character(kind=c_char), intent(in), optional, dimension(*), target :: group
+    
  Convenience function to create a notebook (tabbed) container
 
 <table>
@@ -335,19 +418,23 @@ The high-level interface provides convenience interfaces for:
 
 </td>
 </tr>
-<tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the tabs are all the same size.
-
-</td>
-</tr>
 <tr><td> GROUP </td><td>  string </td><td>  optional </td><td>  A group name for the notebook (needed if you
  		want to drag tabs from one book to another). N.B. For GTK+2,
  		this probably has to be a variable to work.
-</table>
+</td></tr></table>
 
 #### hl_gtk_notebook_add_page
 
       function hl_gtk_notebook_add_page(nbook, page, position, at_start, &
            & reorderable, detachable, label) result(location)
+    
+        integer(kind=c_int) :: location
+        type(c_ptr), intent(in) :: nbook, page
+        integer(kind=c_int), intent(in), optional :: position
+        integer(kind=c_int), intent(in), optional :: at_start, reorderable, &
+             & detachable
+        character(kind=c_char), dimension(*), intent(in), optional :: label
+    
  Convenience function to add a page to a notebook.
 
 <table>
@@ -384,7 +471,7 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> LABEL </td><td>  string </td><td>  optional </td><td>  A label to show on the tab.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns the location at which the tab was added or -1 for failure.
 
@@ -396,6 +483,15 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 
       function hl_gtk_check_button_new(label, toggled, data, tooltip, &
            & initial_state, sensitive) result(but)
+    
+        type(c_ptr) :: but
+        character(kind=c_char), dimension(*), intent(in) :: label
+        type(c_funptr), optional :: toggled
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), intent(in), optional :: initial_state
+        integer(kind=c_int), intent(in), optional :: sensitive
+    
  Higher level check box.
 
 <table>
@@ -426,12 +522,21 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
-</table>
+</td></tr></table>
 
 #### hl_gtk_radio_button_new
 
       function hl_gtk_radio_button_new(group, label, toggled, data, tooltip, &
            & sensitive) result(but)
+    
+        type(c_ptr) :: but
+        type(c_ptr), intent(inout) :: group
+        character(kind=c_char), dimension(*), intent(in) :: label
+        type(c_funptr), optional :: toggled
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), intent(in), optional :: sensitive
+    
  Radio button
 
 <table>
@@ -468,11 +573,15 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
-</table>
+</td></tr></table>
 
 #### hl_gtk_radio_group_set_select
 
       subroutine hl_gtk_radio_group_set_select(group, index)
+    
+        type(c_ptr), intent(in) :: group
+        integer(kind=c_int), intent(in) :: index
+    
  Set the indexth button of a radio group
 
 <table>
@@ -487,11 +596,15 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> INDEX </td><td>  integer </td><td>  required </td><td>  The index of the button to set
  		(starting from the first as 0).
-</table>
+</td></tr></table>
 
 #### hl_gtk_radio_group_get_select
 
       function hl_gtk_radio_group_get_select(group) result(index)
+    
+        integer(kind=c_int) :: index
+        type(c_ptr) :: group
+    
  Find the selected button in a radio group.
 
 <table>
@@ -501,7 +614,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group of the last button added to
  		the radio menu
-</table>
+</td></tr></table>
 
 ### Text Entry
 
@@ -520,7 +633,19 @@ BUFFER argument to the constructor.
 #### hl_gtk_entry_new
 
       function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
-           & sensitive, changed, data_changed) result(entry)
+           & sensitive, changed, data_changed, delete_text, data_delete_text, &
+           & insert_text, data_insert_text) result(entry)
+    
+        type(c_ptr) :: entry
+        integer, intent(in), optional :: len
+        integer(c_int), intent(in), optional :: editable
+        type(c_funptr), optional :: activate
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip, value
+        integer(kind=c_int), intent(in), optional :: sensitive
+        type(c_funptr), optional :: changed, delete_text, insert_text
+        type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text
+    
  Higher level text entry box
 
 <table>
@@ -542,7 +667,8 @@ BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the activate callback (this
- 		is a plain DATA because the changed signal was added later.
+ 		is a plain DATA because the changed and other signals were
+ 		added later.
 
 </td>
 </tr>
@@ -565,11 +691,34 @@ BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> DATA_CHANGED </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the changed callback.
-</table>
+
+</td>
+</tr>
+<tr><td> DELETE_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "delete-text" signal.
+
+</td>
+</tr>
+<tr><td> DATA_DELETE_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the delete_text
+            callback
+
+</td>
+</tr>
+<tr><td> INSERT_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "insert-text" signal.
+
+</td>
+</tr>
+<tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the insert_text
+            callback
+</td></tr></table>
 
 #### hl_gtk_entry_get_text
 
       subroutine hl_gtk_entry_get_text(entry, text, status)
+    
+        type(c_ptr), intent(in) :: entry
+        character(len=*), intent(out) :: text
+        integer(kind=c_int), optional, intent(out) :: status
+    
  Return the text in an entry box as a fortran string.
 
 <table>
@@ -587,7 +736,7 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> STATUS </td><td>  c_int </td><td>  optional </td><td>  Returns -1 if the string is truncated.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  To return the text as a c-pointer use gtk_entry_get_text
 
@@ -596,6 +745,18 @@ BUFFER argument to the constructor.
       function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
            & insert_text, data_insert_text, delete_range, data_delete_range, &
            & initial_text, sensitive, tooltip, ssize, buffer) result(view)
+    
+        type(c_ptr) :: view
+        type(c_ptr), intent(out), optional :: scroll
+        integer(kind=c_int), intent(in), optional :: editable
+        type(c_funptr), optional :: changed, insert_text, delete_range
+        type(c_ptr), optional :: data_changed, data_insert_text, data_delete_range
+        character(len=*), dimension(:), intent(in), optional :: initial_text
+        integer(kind=c_int), intent(in), optional :: sensitive
+        character(kind=c_char), dimension(*), optional :: tooltip
+        integer(kind=c_int), dimension(:), optional :: ssize
+        type(c_ptr), intent(out), optional :: buffer
+    
  A multiline text edit widget
 
 <table>
@@ -659,9 +820,9 @@ BUFFER argument to the constructor.
 
 </td>
 </tr>
-<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer/
+<tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  NOTE -- The insert-text and delete-range callbacks take extra arguments. They
  are called before the buffer is actually modified. The changed callback is called
@@ -671,6 +832,13 @@ BUFFER argument to the constructor.
 
       subroutine hl_gtk_text_view_insert(view, text, line, column, replace, &
            & at_cursor, buffer)
+    
+        type(c_ptr), intent(in) :: view
+        character(len=*), dimension(:), intent(in) :: text
+        integer(kind=c_int), optional, intent(in) :: line, column
+        integer(kind=c_int), optional, intent(in) :: replace, at_cursor
+        type(c_ptr), intent(in), optional :: buffer
+    
  Insert text to an text view
 
 <table>
@@ -709,12 +877,17 @@ BUFFER argument to the constructor.
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer in which to insert the text
  		If this is given, then VIEW is ignored -- used in signal
  		handlers attached to the buffer.
-</table>
+</td></tr></table>
 
 #### hl_gtk_text_view_delete
 
       subroutine hl_gtk_text_view_delete(view, line, column, n_chars, n_lines, &
            & buffer)
+    
+        type(c_ptr), intent(in) :: view
+        integer(kind=c_int), intent(in), optional :: line, column, n_chars, n_lines
+        type(c_ptr), intent(in), optional :: buffer
+    
  Delete from a text view
 
 <table>
@@ -747,7 +920,7 @@ BUFFER argument to the constructor.
  		is given, then VIEW is ignored, used in signal handlers
  		attached to the buffer.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  If no location specifiers are given then the buffer is cleared
 
@@ -755,6 +928,14 @@ BUFFER argument to the constructor.
 
       subroutine hl_gtk_text_view_get_text(view, text, start_line, start_column, &
            & end_line, end_column, hidden, buffer)
+    
+        type(c_ptr), intent(in) :: view
+        character(len=*), dimension(:), allocatable, intent(out) :: text
+        integer(kind=c_int), intent(in), optional :: start_column, start_line, &
+             & end_line, end_column
+        integer(kind=c_int), intent(in), optional :: hidden
+        type(c_ptr), intent(in), optional :: buffer
+    
  Get text from s text view.
 
 <table>
@@ -795,7 +976,7 @@ BUFFER argument to the constructor.
  		is given, then VIEW is ignored, useful for signal handlers
  		attached to the buffer.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note the rules for selection.
 
@@ -812,6 +993,11 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_get_cursor
 
       function hl_gtk_text_view_get_cursor(view, buffer) result(ipos)
+    
+        integer(kind=c_int), dimension(3) :: ipos
+        type(c_ptr), intent(in) :: view
+        type(c_ptr), intent(in), optional :: buffer
+    
  Get the current cursor location
 
 <table>
@@ -826,7 +1012,7 @@ BUFFER argument to the constructor.
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The buffer to query (if given, then
  		VIEW is ignored).
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns a 3-element array with the line, column and offset of the cursor
 
@@ -834,6 +1020,12 @@ BUFFER argument to the constructor.
 
       function hl_gtk_text_view_get_selection(view, s_start, s_end, buffer) &
            & result(issel)
+    
+        integer(kind=c_int) :: issel
+        type(c_ptr), intent(in) :: view
+        integer(kind=c_int), dimension(3), intent(out) :: s_start, s_end
+        type(c_ptr), intent(in), optional :: buffer
+    
  Get the selection range
 
 <table>
@@ -856,13 +1048,17 @@ BUFFER argument to the constructor.
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  The text buffer to query. If present, then the
  		view argument is ignored.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns TRUE if there is a selection, FALSE if there isn't
 
 #### hl_gtk_text_view_get_modified
 
       function hl_gtk_text_view_get_modified(view) result(ismod)
+    
+        integer(kind=c_int) :: ismod
+        type(c_ptr), intent(in) :: view
+    
  Check if the buffer of a text view is modified
 
 <table>
@@ -872,7 +1068,7 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The text view to check.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  N.B. No BUFFER argument is provided as gtk_text_buffer_get_modified
  is just a single call
@@ -880,6 +1076,10 @@ BUFFER argument to the constructor.
 #### hl_gtk_text_view_set_modified
 
       subroutine hl_gtk_text_view_set_modified(view, state)
+    
+        type(c_ptr), intent(in) :: view
+        integer(kind=c_int), intent(in) :: state
+    
  Set/clear the modified flag on the text buffer of a text view
 
 <table>
@@ -892,11 +1092,17 @@ BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> STATE </td><td>  boolean </td><td>  required </td><td>  The state to set the flag to.
-</table>
+</td></tr></table>
 
 #### hl_gtk_text_view_get_info
 
       subroutine hl_gtk_text_view_get_info(view, nlines, nchars, ncline, buffer)
+    
+        type(c_ptr), intent(in) :: view
+        integer(kind=c_int), intent(out), optional :: nlines, nchars
+        integer(kind=c_int), intent(out), optional, allocatable, dimension(:) :: ncline
+        type(c_ptr), intent(in), optional :: buffer
+    
  Get various useful information about a text view
 
 <table>
@@ -923,7 +1129,7 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  If present use this buffer and ignore the
  		VIEW argument
-</table>
+</td></tr></table>
 
 ### Lists and Trees
 
@@ -943,8 +1149,25 @@ on how to do it.
 #### hl_gtk_listn_new
 
       function hl_gtk_listn_new(scroll, ncols, types, changed, data, multiple,&
-           & width, titles, height, swidth, align, ixpad, iypad, sensitive, tooltip, &
-           & sortable) result(list)
+           & width, titles, height, swidth, align, ixpad, iypad, sensitive, &
+           & tooltip, sortable) result(list)
+    
+        type(c_ptr) :: list
+        type(c_ptr), intent(out) :: scroll
+        integer(kind=c_int), intent(in), optional :: ncols
+        integer(kind=type_kind), dimension(:), intent(in), optional :: types
+        type(c_funptr), optional :: changed
+        type(c_ptr), intent(in), optional :: data
+        integer(kind=c_int), intent(in), optional :: multiple
+        integer(kind=c_int), intent(in), optional, dimension(:) :: width
+        character(len=*), dimension(:), intent(in), optional :: titles
+        integer(kind=c_int), intent(in), optional :: height, swidth
+        real(kind=c_float), intent(in), optional, dimension(:) :: align
+        integer(kind=c_int), intent(in), optional, dimension(:) :: ixpad, iypad
+        integer(kind=c_int), intent(in), optional :: sensitive
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), intent(in), optional, dimension(:) :: sortable
+    
  Make a multi column list
 
 <table>
@@ -1018,7 +1241,7 @@ on how to do it.
 <tr><td> SORTABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the list can be sorted
  		on that column.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  At least one of the array arguments or NCOLS must be given.
  If TYPES is not given, then strings are assumed.
@@ -1026,6 +1249,10 @@ on how to do it.
 #### hl_gtk_listn_ins
 
       subroutine hl_gtk_listn_ins(list, row)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in), optional :: row
+    
  Insert a row into a tabular list.
 
 <table>
@@ -1039,11 +1266,15 @@ on how to do it.
 </tr>
 <tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the row
  		(append if absent)
-</table>
+</td></tr></table>
 
 #### hl_gtk_listn_rem
 
       subroutine hl_gtk_listn_rem(list, row)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), optional, intent(in) :: row
+    
  Remove a row or clear a list
 
 <table>
@@ -1056,11 +1287,18 @@ on how to do it.
 </td>
 </tr>
 <tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
-</table>
+</td></tr></table>
 
 #### hl_gtk_listn_get_selections
 
       function hl_gtk_listn_get_selections(list, indices, selection) result(count)
+    
+        integer(kind=c_int) :: count
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), dimension(:), allocatable, target, &
+             & intent(out), optional :: indices
+        type(c_ptr), optional :: selection
+    
  Get the indices of the selected rows
 
 <table>
@@ -1084,14 +1322,46 @@ on how to do it.
            for the changed signal when that needs to find which element(s)
            are selected.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns the number of selections.
+
+#### hl_gtk_listn_set_selection
+
+      subroutine  hl_gtk_listn_set_selection(list, row)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in), optional :: row
+    
+ Set the selected row in a list (single row only).
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or < 0 is clear
+ selection)
+</td></tr></table>
 
 #### hl_gtk_listn_set_cell
 
       subroutine hl_gtk_listn_set_cell(list, row, col, &
            & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: row, col
+        character(len=*), intent(in), optional :: svalue
+        real(kind=c_float), intent(in), optional :: fvalue
+        real(kind=c_double), intent(in), optional :: dvalue
+        integer(kind=c_int), intent(in), optional :: ivalue
+        integer(kind=c_long), intent(in), optional :: lvalue
+        integer(kind=c_int64_t), intent(in), optional :: l64value
+    
  Set the value of a cell.
 
 <table>
@@ -1133,7 +1403,7 @@ on how to do it.
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note that reasonable conversions are made between types.
 
@@ -1141,6 +1411,16 @@ on how to do it.
 
       subroutine hl_gtk_listn_get_cell(list, row, col, &
         & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: row, col
+        character(len=*), intent(out), optional :: svalue
+        real(kind=c_float), intent(out), optional :: fvalue
+        real(kind=c_double), intent(out), optional :: dvalue
+        integer(kind=c_int), intent(out), optional :: ivalue
+        integer(kind=c_long), intent(out), optional :: lvalue
+        integer(kind=c_int64_t), intent(out), optional :: l64value
+    
  Retrieve the value of a cell.
 
 <table>
@@ -1182,7 +1462,7 @@ on how to do it.
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note that a similar conversion system to the set_cell routine
  except that strings can only be returned to SVALUE.
@@ -1190,6 +1470,12 @@ on how to do it.
 #### hl_gtk_listn_move_row
 
       subroutine hl_gtk_listn_move_row(list, row1, row2, after)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: row1
+        integer(kind=c_int), intent(in), optional :: row2
+        integer(kind=c_int), intent(in), optional :: after
+    
  Move a row in a list to a new location
 
 <table>
@@ -1213,11 +1499,15 @@ on how to do it.
 </tr>
 <tr><td> AFTER </td><td>  boolean </td><td>  optional </td><td>   Set this to TRUE to put the row after
  		the location instead of before.
-</table>
+</td></tr></table>
 
 #### hl_gtk_listn_swap_rows
 
       subroutine hl_gtk_listn_swap_rows(list, row1, row2)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: row1, row2
+    
  Move a row in a list to a new location
 
 <table>
@@ -1234,11 +1524,15 @@ on how to do it.
 </td>
 </tr>
 <tr><td> ROW2 </td><td>  c_int </td><td>  required </td><td>  The index of the second row to move
-</table>
+</td></tr></table>
 
 #### hl_gtk_listn_reorder
 
       subroutine hl_gtk_listn_reorder(list, indices)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in), dimension(:) :: indices
+    
  Move a row in a list to a new location
 
 <table>
@@ -1252,11 +1546,15 @@ on how to do it.
 </tr>
 <tr><td> INDICES </td><td>  c_int() </td><td>  required </td><td>  The sorting array. The ith element
  		contains the old location of the new (i-1)th row.
-</table>
+</td></tr></table>
 
 #### hl_gtk_listn_get_n_rows
 
       function hl_gtk_listn_get_n_rows(list) result(nrows)
+    
+        integer(kind=c_int) :: nrows
+        type(c_ptr), intent(in) :: list
+    
  Return the number of rows in a list.
 
 <table>
@@ -1265,13 +1563,65 @@ on how to do it.
 </th>
 </tr>
 <tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  the list to query
-</table>
+</td></tr></table>
 
+#### hl_gtk_listn_set_cell_data_func
+
+      subroutine hl_gtk_listn_set_cell_data_func(list, colno, func, &
+           & data, destroy_notify)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: colno
+        type(c_funptr), optional :: func
+        type(c_ptr), optional :: data
+        type(c_funptr), optional :: destroy_notify
+    
+ Add a custom rendering function to a column of a list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to which to apply the rendering function
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  c_int </td><td>  required </td><td>  The column index to which to apply it.
+
+</td>
+</tr>
+<tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
+
+</td>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+ 		details). Omit or set to FNULL to remove a function.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the function.
+
+</td>
+</tr>
+<tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
+</td></tr></table>
 
 #### hl_gtk_list1_new
 
       function hl_gtk_list1_new(scroll, width, changed, data, multiple, &
            & sensitive, tooltip, title, height) result(list)
+    
+        type(c_ptr) :: list
+        type(c_ptr), intent(out) :: scroll
+        integer(kind=c_int), intent(in), optional :: width
+        type(c_funptr), intent(in), optional :: changed
+        type(c_ptr), intent(in), optional :: data
+        integer(kind=c_int), intent(in),  optional :: multiple, sensitive
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        character(len=*), intent(in), optional :: title
+        integer(kind=c_int), intent(in), optional :: height
+    
  A single column selectable list based on the GTK Tree View
 
 <table>
@@ -1315,11 +1665,16 @@ on how to do it.
 </tr>
 <tr><td> HEIGHT </td><td>  integer </td><td>  optional </td><td>  The height of the display (this is
             actually the height of the scroll box).
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_ins
 
       subroutine hl_gtk_list1_ins(list, text, row)
+    
+        type(c_ptr), intent(in) :: list
+        character(kind=c_char, len=*), intent(in), optional :: text
+        integer(kind=c_int), intent(in), optional :: row
+    
  Insert a row into a list
 
 <table>
@@ -1337,11 +1692,15 @@ on how to do it.
 </tr>
 <tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row at which to insert the text
  		(omit to append)
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_rem
 
       subroutine hl_gtk_list1_rem(list, row)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), optional, intent(in) :: row
+    
  Remove a row or clear a list
 
 <table>
@@ -1354,11 +1713,18 @@ on how to do it.
 </td>
 </tr>
 <tr><td> ROW </td><td>  integer </td><td>  optional </td><td>  The row to remove, if absent clear the list
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_get_selections
 
       function hl_gtk_list1_get_selections(list, indices, selection) result(count)
+    
+        integer(kind=c_int) :: count
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), dimension(:), allocatable, target, &
+             & intent(out), optional :: indices
+        type(c_ptr), optional :: selection
+    
  Get the indices of the selected rows
 
 <table>
@@ -1382,9 +1748,26 @@ on how to do it.
            for the changed signal when that needs to find which element(s)
            are selected.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns the number of selections.
+
+#### hl_gtk_list1_set_selection
+
+      subroutine  hl_gtk_list1_set_selection(list, row)
+ Set the selected row in a list (single row only)
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to work on.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or < 0 is clear selection)
+</td></tr></table>
 
 #### hl_gtk_list1_set_cell
 
@@ -1405,7 +1788,7 @@ on how to do it.
 </td>
 </tr>
 <tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value for the cell.
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_get_cell
 
@@ -1426,7 +1809,7 @@ on how to do it.
 </td>
 </tr>
 <tr><td> SVALUE </td><td>  string </td><td>  required </td><td>  A string value from the cell.
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_move_row
 
@@ -1453,7 +1836,7 @@ on how to do it.
 </tr>
 <tr><td> AFTER </td><td>  boolean </td><td>  optional </td><td>   Set this to TRUE to put the row after
  		the location instead of before.
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_swap_rows
 
@@ -1474,7 +1857,7 @@ on how to do it.
 </td>
 </tr>
 <tr><td> ROW2 </td><td>  c_int </td><td>  required </td><td>  The index of the second row to move
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_reorder
 
@@ -1492,11 +1875,15 @@ on how to do it.
 </tr>
 <tr><td> INDICES </td><td>  c_int() </td><td>  required </td><td>  The sorting array. The ith element
  		contains the old location of the new (i-1)th row.
-</table>
+</td></tr></table>
 
 #### hl_gtk_list1_get_n_rows
 
       function hl_gtk_list1_get_n_rows(list) result(nrows)
+    
+        integer(kind=c_int) :: nrows
+        type(c_ptr), intent(in) :: list
+    
  Return the number of rows in a list.
 
 <table>
@@ -1505,13 +1892,67 @@ on how to do it.
 </th>
 </tr>
 <tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  the list to query
-</table>
+</td></tr></table>
+
+#### hl_gtk_list1_set_cell_data_func
+
+      subroutine hl_gtk_list1_set_cell_data_func(list, func, &
+           & data, destroy_notify)
+    
+        type(c_ptr), intent(in) :: list
+        type(c_funptr), optional :: func
+        type(c_ptr), optional :: data
+        type(c_funptr), optional :: destroy_notify
+    
+ Add a custom rendering function to a column of a list
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to which to apply the rendering function
+
+</td>
+</tr>
+<tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
+
+</td>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+ 		details). Omit or set to FNULL to remove a function.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the function.
+
+</td>
+</tr>
+<tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
+</td></tr></table>
 
 #### hl_gtk_tree_new
 
       function hl_gtk_tree_new(scroll, ncols, types, changed, data, multiple,&
            & width, titles, height, swidth, align, ixpad, iypad, sensitive, &
            & tooltip, sortable) result(tree)
+    
+        type(c_ptr) :: tree
+        type(c_ptr), intent(out) :: scroll
+        integer(kind=c_int), intent(in), optional :: ncols
+        integer(kind=type_kind), dimension(:), intent(in), optional :: types
+        type(c_funptr), optional :: changed
+        type(c_ptr), intent(in), optional :: data
+        integer(kind=c_int), intent(in), optional :: multiple
+        integer(kind=c_int), intent(in), optional, dimension(:) :: width
+        character(len=*), dimension(:), intent(in), optional :: titles
+        integer(kind=c_int), intent(in), optional :: height, swidth
+        real(kind=c_float), intent(in), optional, dimension(:) :: align
+        integer(kind=c_int), intent(in), optional, dimension(:) :: ixpad, iypad
+        integer(kind=c_int), intent(in), optional :: sensitive
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), intent(in), optional, dimension(:) :: sortable
+    
  Make a tree veiw
 
 <table>
@@ -1585,7 +2026,7 @@ on how to do it.
 <tr><td> SORTABLE </td><td>  boolean() </td><td>  optional </td><td>  Set whether the tree can be sorted
  		on that column.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  At least one of the array arguments or NCOLS must be given.
  If TYPES is not given, then strings are assumed.
@@ -1593,6 +2034,11 @@ on how to do it.
 #### hl_gtk_tree_ins
 
       subroutine hl_gtk_tree_ins(tree, row, absrow)
+    
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), intent(in), optional, dimension(:) :: row
+        integer(kind=c_int), intent(in), optional :: absrow
+    
  Insert a row into a tabular tree.
 
 <table>
@@ -1613,11 +2059,18 @@ on how to do it.
 </tr>
 <tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row BEFORE which to insert the new row
  		treating the tree as a flat list.
-</table>
+</td></tr></table>
 
 #### hl_gtk_tree_abs_iter
 
       function hl_gtk_tree_abs_iter(tree, iter, index, model) result(valid)
+    
+        integer(kind=c_int) :: valid
+        type(c_ptr), intent(in) :: tree
+        type(gtktreeiter), intent(out), target :: iter
+        integer(kind=c_int), intent(in) :: index
+        type(c_ptr), intent(in), optional :: model
+    
  Get the indexth iterator of a tree (treating it as a flat list)
 
 <table>
@@ -1640,7 +2093,7 @@ on how to do it.
 <tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
  		ignored
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns TRUE if the search was successful, FALSE otherwise (not usually
  called directly by applications).
@@ -1648,6 +2101,12 @@ on how to do it.
 #### hl_gtk_tree_row_iter
 
       function hl_gtk_tree_row_iter(tree, iter, row, model) result(valid)
+    
+        type(gtktreeiter), target :: iter
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), intent(in), dimension(:) :: row
+        type(c_ptr), intent(in), optional :: model
+    
  Get the iterator for a given row of the tree
 
 <table>
@@ -1669,11 +2128,16 @@ on how to do it.
 </tr>
 <tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
  		ignored
-</table>
+</td></tr></table>
 
 #### hl_gtk_tree_rem
 
       subroutine hl_gtk_tree_rem(tree, row, absrow)
+    
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), optional, intent(in), dimension(:) :: row
+        integer(kind=c_int), intent(in), optional :: absrow
+    
  Remove a row or clear a tree
 
 <table>
@@ -1691,12 +2155,21 @@ on how to do it.
 </tr>
 <tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row to remove, treating the tree as a
  		flat list.
-</table>
+</td></tr></table>
 
 #### hl_gtk_tree_get_selections
 
       function hl_gtk_tree_get_selections(tree, indices, depths, &
            & selection) result(count)
+    
+        integer(kind=c_int) :: count
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), dimension(:,:), allocatable, target, &
+             & intent(out), optional :: indices
+        integer(kind=c_int), dimension(:), allocatable, target, &
+             & intent(out), optional :: depths
+        type(c_ptr), optional :: selection
+    
  Get the indices of the selected rows
 
 <table>
@@ -1726,7 +2199,7 @@ on how to do it.
            for the changed signal when that needs to find which element(s)
            are selected.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns the number of selections.
 
@@ -1734,6 +2207,17 @@ on how to do it.
 
       subroutine hl_gtk_tree_set_cell(tree, row, col, absrow, &
            & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+    
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), intent(in), optional :: absrow, col
+        integer(kind=c_int), intent(in), optional, dimension(:) :: row
+        character(len=*), intent(in), optional :: svalue
+        real(kind=c_float), intent(in), optional :: fvalue
+        real(kind=c_double), intent(in), optional :: dvalue
+        integer(kind=c_int), intent(in), optional :: ivalue
+        integer(kind=c_long), intent(in), optional :: lvalue
+        integer(kind=c_int64_t), intent(in), optional :: l64value
+    
  Set the value of a cell.
 
 <table>
@@ -1781,7 +2265,7 @@ on how to do it.
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note that reasonable conversions are made between types.
 
@@ -1789,6 +2273,17 @@ on how to do it.
 
       subroutine hl_gtk_tree_get_cell(tree, row, col, absrow, &
            & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+    
+        type(c_ptr), intent(in) :: tree
+        integer(kind=c_int), intent(in), optional :: absrow, col
+        integer(kind=c_int), intent(in), optional, dimension(:) :: row
+        character(len=*), intent(out), optional :: svalue
+        real(kind=c_float), intent(out), optional :: fvalue
+        real(kind=c_double), intent(out), optional :: dvalue
+        integer(kind=c_int), intent(out), optional :: ivalue
+        integer(kind=c_long), intent(out), optional :: lvalue
+        integer(kind=c_int64_t), intent(out), optional :: l64value
+    
  Retrieve the value of a cell.
 
 <table>
@@ -1836,10 +2331,48 @@ on how to do it.
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note that a similar conversion system to the set_cell routine
  except that strings can only be returned to SVALUE.
+
+#### hl_gtk_tree_set_cell_data_func
+
+      subroutine hl_gtk_tree_set_cell_data_func(list, colno, func, &
+           & data, destroy_notify)
+    
+        type(c_ptr), intent(in) :: list
+        integer(kind=c_int), intent(in) :: colno
+        type(c_funptr), optional :: func
+        type(c_ptr), optional :: data
+        type(c_funptr), optional :: destroy_notify
+    
+ Add a custom rendering function to a column of a tree
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to which to apply the rendering function
+
+</td>
+</tr>
+<tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
+
+</td>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+ 		details). Omit or set to FNULL to remove a function.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the function.
+
+</td>
+</tr>
+<tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
+</td></tr></table>
 
 ### Pulldown Menu
 
@@ -1848,6 +2381,10 @@ Implements the GtkMenuBar menu system.
 #### hl_gtk_menu_new
 
       function hl_gtk_menu_new(orientation) result(menu)
+    
+        type(c_ptr) :: menu
+        integer(kind=c_int), intent(in), optional :: orientation
+    
  Menu initializer (mainly for consistency)
 
 <table>
@@ -1857,11 +2394,18 @@ Implements the GtkMenuBar menu system.
 </tr>
 <tr><td> ORIENTATION </td><td>  integer </td><td>  optional </td><td>  Whether to lay out the top level
  		horizontaly or vertically.
-</table>
+</td></tr></table>
 
 #### hl_gtk_menu_submenu_new
 
       function hl_gtk_menu_submenu_new(menu, label, tooltip, pos) result(submenu)
+    
+        type(c_ptr) :: submenu
+        type(c_ptr) :: menu
+        character(kind=c_char), dimension(*), intent(in) :: label
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), optional :: pos
+    
  Make a submenu node
 
 <table>
@@ -1883,12 +2427,22 @@ Implements the GtkMenuBar menu system.
 </tr>
 <tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
  		(omit to append)
-</table>
+</td></tr></table>
 
 #### hl_gtk_menu_item_new
 
-      function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, pos, tearoff) &
-           & result(item)
+      function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, &
+           & pos, tearoff, sensitive) result(item)
+    
+        type(c_ptr) ::  item
+        type(c_ptr) :: menu
+        character(kind=c_char), dimension(*), intent(in), optional :: label
+        type(c_funptr), optional :: activate
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), optional :: pos
+        integer(kind=c_int), optional :: tearoff, sensitive
+    
  Make a menu item or separator
 
 <table>
@@ -1924,6 +2478,124 @@ Implements the GtkMenuBar menu system.
 </td>
 </tr>
 <tr><td> TEAROFF </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make a tearoff point.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+</td></tr></table>
+
+#### hl_gtk_check_menu_item_new
+
+      function hl_gtk_check_menu_item_new(menu, label, toggled, data, &
+           & tooltip, pos, initial_state, sensitive)  result(item)
+    
+        type(c_ptr) ::  item
+        type(c_ptr) :: menu
+        character(kind=c_char), dimension(*), intent(in) :: label
+        type(c_funptr), optional :: toggled
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), optional :: pos
+        integer(kind=c_int), optional :: initial_state
+        integer(kind=c_int), optional :: sensitive
+    
+ Make a menu item or separator
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> MENU </td><td>  c_ptr </td><td>  required </td><td>  The parent menu.
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The label for the menu.
+
+</td>
+</tr>
+<tr><td> TOGGLED </td><td>  c_funptr </td><td>  optional </td><td>  The callback function for the
+ 		"toggled" signal
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the callback.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip for the menu item.
+
+</td>
+</tr>
+<tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
+ 		(omit to append)
+
+</td>
+</tr>
+<tr><td> INITIAL_STATE </td><td>  boolean </td><td>  optional </td><td>  Whether the item is initially selected.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+</td></tr></table>
+
+#### hl_gtk_radio_menu_item_new
+
+      function hl_gtk_radio_menu_item_new(group, menu, label, toggled, data, &
+           & tooltip, pos, sensitive)  result(item)
+    
+        type(c_ptr) ::  group, item
+        type(c_ptr) :: menu
+        character(kind=c_char), dimension(*), intent(in) :: label
+        type(c_funptr), optional :: toggled
+        type(c_ptr), optional :: data
+        character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+        integer(kind=c_int), optional :: pos
+        integer(kind=c_int), optional :: sensitive
+    
+ Make a menu item or separator
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group for the radio item (NULL for a
+ 		new group).
+
+</td>
+</tr>
+<tr><td> MENU </td><td>  c_ptr </td><td>  required </td><td>  The parent menu.
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The label for the menu.
+
+</td>
+</tr>
+<tr><td> TOGGLED </td><td>  c_funptr </td><td>  optional </td><td>  The callback function for the
+ 		"toggled" signal
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the callback.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip for the menu item.
+
+</td>
+</tr>
+<tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
+ 		(omit to append)
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+</td></tr></table>
 </table>
 
 ### Progress Bar
@@ -1934,6 +2606,11 @@ make a bar display "n of m" as well as the usual fraction.
 #### hl_gtk_progress_bar_new
 
       function hl_gtk_progress_bar_new(vertical, reversed, step) result(bar)
+    
+        type(c_ptr) :: bar
+        integer(kind=c_int), optional :: vertical, reversed
+        real(kind=c_double), optional :: step
+    
  Intializer for a progress bar
 
 <table>
@@ -1947,11 +2624,17 @@ make a bar display "n of m" as well as the usual fraction.
 </tr>
 <tr><td> STEP </td><td>  double </td><td>  optional </td><td>  The fractional step to advance when
  		pulsing the bar
-</table>
+</td></tr></table>
 
 #### hl_gtk_progress_bar_set_f
 
       subroutine hl_gtk_progress_bar_set_f(bar, val, string, text)
+    
+        type(c_ptr) :: bar
+        real(kind=c_double), optional :: val
+        integer(kind=c_int), optional :: string
+        character(len=*), intent(in), optional:: text
+    
  Set the value of a progress bar (fraction or pulse)
 
 <table>
@@ -1973,7 +2656,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr>
 <tr><td> TEXT </td><td>  string </td><td>  optional </td><td>  Text to put in the bar, (overrides STRING)
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is normally accessed via the generic interface
  hl_gtk_progress_bar
@@ -1981,7 +2664,23 @@ make a bar display "n of m" as well as the usual fraction.
 #### hl_gtk_progress_bar_set_ii
 
       subroutine hl_gtk_progress_bar_set_ii(bar, val, maxv, string, text)
+    
+        type(c_ptr) :: bar
+        integer(kind=c_int) :: val, maxv
+        integer(kind=c_int), optional :: string
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+        character(len=*), intent(in), optional:: text
+        real(kind=c_double) :: frac
+        character(len=50) :: sval
+    
  Set the value of a progress bar (n of m)
+</td>
+</td></tr></tr></table>
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -2006,7 +2705,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr>
 <tr><td> TEXT </td><td>  string </td><td>  optional </td><td>  Text to put in the bar, (overrides STRING)
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is normally accessed via the generic interface
  hl_gtk_progress_bar
@@ -2022,6 +2721,14 @@ based around the plain GtkDialog family.
 
       function hl_gtk_message_dialog_show(message, button_set, title, type, &
            & parent) result(resp)
+    
+        integer(kind=c_int) :: resp
+        character(len=*), dimension(:), intent(in) :: message
+        integer(kind=c_int), intent(in) :: button_set
+        character(kind=c_char), dimension(*), intent(in), optional :: title
+        integer(kind=c_int), intent(in), optional :: type
+        type(c_ptr), intent(in), optional :: parent
+    
  A DIY version of the message dialogue, needed because both creators
  for the built in one are variadic and so not callable from Fortran.
 
@@ -2049,7 +2756,7 @@ based around the plain GtkDialog family.
 </tr>
 <tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent for the dialogue.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  The return value is the response code, not the widget.
 
@@ -2062,11 +2769,11 @@ hl_gtk_file_chooser_show implements a more general chooser dialogue
 via the file_chooser_widget (file_choose_dialog only has variadic
 constructors).
 
-Filters may be either patterns (e.g. '\*.f90' or '2011\*.lis') or mime types
-(e.g. 'image/png' or 'text/\*'). The constructors recognise the difference by
+Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
+(e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
 the presence or absence of a '/' character. Each filter is a
 comma-separated list, which may contain any mixture of patterns and mime
-types (e.g. '\*.png,image/tiff,\*.jpg'). If a name is not provided, then
+types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
 the filter specification is used as the name.
 
 #### hl_gtk_file_chooser_button_new
@@ -2075,6 +2782,20 @@ the filter specification is used as the name.
            & width, show_hidden, &
            & initial_folder, initial_file, filter, filter_name, file_set, &
            & data, sensitive, tooltip) result(cbutton)
+    
+        type(c_ptr) :: cbutton
+        integer(kind=c_int), intent(in), optional :: directory
+        character(kind=c_char), dimension(*), optional, intent(in) :: title
+        integer(kind=c_int), intent(in), optional :: width
+        integer(kind=c_int), intent(in), optional :: show_hidden
+        character(kind=c_char), dimension(*), optional, intent(in) :: initial_folder, initial_file
+        character(len=*), dimension(:), intent(in), optional :: filter
+        character(len=*), dimension(:), optional, intent(in) :: filter_name
+        type(c_funptr), optional :: file_set
+        type(c_ptr), optional :: data
+        integer(kind=c_int), intent(in), optional :: sensitive
+        character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
+    
  Bundled file chooser button
 
 <table>
@@ -2133,7 +2854,7 @@ the filter specification is used as the name.
 </tr>
 <tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
  		held over the widget.
-</table>
+</td></tr></table>
 
 #### hl_gtk_file_chooser_show
 
@@ -2141,6 +2862,21 @@ the filter specification is used as the name.
            & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
            & initial_dir, initial_file, filter, filter_name, parent, all, &
            & wsize, edit_filters) result(isel)
+    
+        integer(kind=c_int) :: isel
+        character(len=*), dimension(:), intent(out), allocatable :: files
+        character(len=*), intent(out), optional :: cdir
+        integer(kind=c_int), intent(in), optional :: directory, create, multiple
+        integer(kind=c_int), intent(in), optional :: allow_uri, show_hidden
+        integer(kind=c_int), intent(in), optional :: confirm_overwrite
+        character(kind=c_char), dimension(*), intent(in), optional :: title, initial_dir, initial_file
+        character(len=*), dimension(:), intent(in), optional :: filter
+        character(len=*), dimension(:), intent(in), optional :: filter_name
+        type(c_ptr), intent(in), optional :: parent
+        integer(kind=c_int), intent(in), optional :: all
+        integer(kind=c_int), intent(in), dimension(2), optional :: wsize
+        integer(kind=c_int), intent(in), optional :: edit_filters
+    
  Create and show a file chooser widget.
 
 <table>
@@ -2222,13 +2958,18 @@ the filter specification is used as the name.
 <tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
  		to add extra filters.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Returns TRUE if one or more files was selected, FALSE otherwise.
 
 #### hl_gtk_chooser_resp_cb
 
       subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
+    
+        type(c_ptr), value :: dialog
+        integer(c_int), value :: response
+        type(c_ptr), value :: gdata
+    
  Callback for the "response" signal of the chooser
 
 <table>
@@ -2246,13 +2987,17 @@ the filter specification is used as the name.
 </tr>
 <tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  The application developer should never need to use this routine directly.
 
 #### hl_gtk_chooser_filt_cb
 
       subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
+    
+        type(c_ptr), value :: widget
+        type(c_ptr), value :: gdata
+    
  Callback for the new filter entry.
 
 <table>
@@ -2266,7 +3011,7 @@ the filter specification is used as the name.
 </tr>
 <tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  The application developer should never need to use this routine directly.
 
@@ -2284,6 +3029,19 @@ interfaces are very similar, which is why they are grouped together here.
       function hl_gtk_slider_flt_new(vmin, vmax, step, vertical, initial_value, &
            & value_changed, data, digits, sensitive, tooltip, draw, length) &
            & result(slider)
+    
+        type(c_ptr) :: slider
+        real(kind=c_double), intent(in) :: vmin, vmax, step
+        integer(kind=c_int), intent(in), optional :: vertical
+        real(kind=c_double), intent(in), optional :: initial_value
+        type(c_funptr), optional :: value_changed
+        type(c_ptr), optional :: data
+        integer(kind=c_int), optional, intent(in) :: digits
+        integer(kind=c_int), optional, intent(in) :: sensitive
+        character(len=*), intent(in), optional:: tooltip
+        integer(kind=c_int), intent(in), optional :: draw
+        integer(kind=c_int), intent(in), optional :: length
+    
  Floating point version of a slider
 
 <table>
@@ -2341,7 +3099,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> LENGTH </td><td>  c_int </td><td>  optional </td><td>  Set the length of the slider in pixels
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is usually called via its generic interface
  hl_gtk_slider_new
@@ -2350,7 +3108,26 @@ interfaces are very similar, which is why they are grouped together here.
 
       function hl_gtk_slider_int_new(imin, imax, vertical, initial_value, &
            & value_changed, data, sensitive, tooltip, draw, length) result(slider)
+    
+        type(c_ptr) :: slider
+        integer(kind=c_int), intent(in) :: imin, imax
+        integer(kind=c_int), intent(in), optional :: vertical
+        integer(kind=c_int), intent(in), optional :: initial_value
+        type(c_funptr), optional :: value_changed
+        type(c_ptr), optional :: data
+        integer(kind=c_int), optional, intent(in) :: sensitive
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+        integer(kind=c_int), intent(in), optional :: draw
+        integer(kind=c_int), intent(in), optional :: length
+    
  Floating point version of a slider
+</td>
+</td></tr></tr></table>
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -2399,7 +3176,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> LENGTH </td><td>  c_int </td><td>  optional </td><td>  Set the length of the slider in pixels
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is usually called via its generic interface
  hl_gtk_slider_new
@@ -2407,6 +3184,10 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_get_value
 
       function hl_gtk_slider_get_value(slider) result(val)
+    
+        real(kind=c_double) :: val
+        type(c_ptr) :: slider
+    
  Get the value of a slider
 
 <table>
@@ -2416,7 +3197,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to read.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note even for an integer slider we get a float value but there's
  no problem letting Fortran do the truncation
@@ -2424,6 +3205,10 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_slider_set_flt
 
       subroutine hl_gtk_slider_set_flt(slider, val)
+    
+        type(c_ptr), intent(in) :: slider
+        real(kind=c_double), intent(in) :: val
+    
  Set a floating point value for a slider
 
 <table>
@@ -2437,13 +3222,17 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> VAL </td><td>  c_double </td><td>  required </td><td>  The value to set.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This is usually accessed via the generic interface hl_gtk_slider_set_value
 
 #### hl_gtk_slider_set_int
 
       subroutine hl_gtk_slider_set_int(slider, val)
+    
+        type(c_ptr), intent(in) :: slider
+        integer(kind=c_int), intent(in) :: val
+    
  Set a floating point value for a slider
 
 <table>
@@ -2457,7 +3246,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> VAL </td><td>  c_int </td><td>  required </td><td>  The value to set.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This is usually accessed via the generic interface hl_gtk_slider_set_value
 
@@ -2466,7 +3255,25 @@ interfaces are very similar, which is why they are grouped together here.
       function hl_gtk_spin_button_flt_new(vmin, vmax, step, initial_value, &
            & value_changed, data, digits, sensitive, tooltip, wrap) &
            & result(spin_button)
+    
+        type(c_ptr) :: spin_button
+        real(kind=c_double), intent(in) :: vmin, vmax, step
+        real(kind=c_double), intent(in), optional :: initial_value
+        type(c_funptr), optional :: value_changed
+        type(c_ptr), optional :: data
+        integer(kind=c_int), optional, intent(in) :: digits
+        integer(kind=c_int), optional, intent(in) :: sensitive
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+        integer(kind=c_int), intent(in), optional :: wrap
+    
  Floating point version of a spin_button
+</td>
+</td></tr></tr></table>
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -2514,7 +3321,7 @@ interfaces are very similar, which is why they are grouped together here.
 <tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
  		exceeded
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is usually called via its generic interface
  hl_gtk_spin_button_new
@@ -2523,7 +3330,24 @@ interfaces are very similar, which is why they are grouped together here.
 
       function hl_gtk_spin_button_int_new(imin, imax, initial_value, &
            & value_changed, data, sensitive, tooltip, wrap) result(spin_button)
+    
+        type(c_ptr) :: spin_button
+        integer(kind=c_int), intent(in) :: imin, imax
+        integer(kind=c_int), intent(in), optional :: initial_value
+        type(c_funptr), optional :: value_changed
+        type(c_ptr), optional :: data
+        integer(kind=c_int), optional, intent(in) :: sensitive
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+        integer(kind=c_int), intent(in), optional :: wrap
+    
  Floating point version of a spin_button
+</td>
+</td></tr></tr></table>
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -2563,7 +3387,7 @@ interfaces are very similar, which is why they are grouped together here.
 <tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
  		exceeded
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This routine is usually called via its generic interface
  hl_gtk_spin_button_new
@@ -2571,6 +3395,10 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_get_value
 
       function hl_gtk_spin_button_get_value(spin_button) result(val)
+    
+        real(kind=c_double) :: val
+        type(c_ptr) :: spin_button
+    
  Get the value of a spin_button
 
 <table>
@@ -2580,7 +3408,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> SPIN_BUTTON </td><td>  c_ptr </td><td>  required </td><td>  The spin_button to read.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  Note even for an integer spin_button we get a float value but there's
  no problem letting Fortran do the truncation
@@ -2588,6 +3416,10 @@ interfaces are very similar, which is why they are grouped together here.
 #### hl_gtk_spin_button_set_flt
 
       subroutine hl_gtk_spin_button_set_flt(spin_button, val)
+    
+        type(c_ptr), intent(in) :: spin_button
+        real(kind=c_double), intent(in) :: val
+    
  Set a floating point value for a spin_button
 
 <table>
@@ -2601,13 +3433,17 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> VAL </td><td>  c_double </td><td>  required </td><td>  The value to set.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This is usually accessed via the generic interface hl_gtk_spin_button_set_value
 
 #### hl_gtk_spin_button_set_int
 
       subroutine hl_gtk_spin_button_set_int(spin_button, val)
+    
+        type(c_ptr), intent(in) :: spin_button
+        integer(kind=c_int), intent(in) :: val
+    
  Set a floating point value for a spin_button
 
 <table>
@@ -2621,7 +3457,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> VAL </td><td>  c_int </td><td>  required </td><td>  The value to set.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  This is usually accessed via the generic interface hl_gtk_spin_button_set_value
 
@@ -2635,6 +3471,15 @@ is adequate for the vast majority of uses.
 
       function hl_gtk_combo_box_new(has_entry, changed, data, initial_choices, &
            & sensitive, tooltip) result(cbox)
+    
+        type(c_ptr) :: cbox
+        integer(kind=c_int), intent(in), optional :: has_entry
+        type(c_funptr), optional :: changed
+        type(c_ptr), intent(in), optional :: data
+        character(len=*), dimension(:), intent(in), optional :: initial_choices
+        integer(kind=c_int), intent(in), optional :: sensitive
+        character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
+    
  Creator for the combobox.
 
 <table>
@@ -2665,11 +3510,17 @@ is adequate for the vast majority of uses.
 </tr>
 <tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
  		held over the widget.
-</table>
+</td></tr></table>
 
 #### hl_gtk_combo_box_add_text
 
       subroutine hl_gtk_combo_box_add_text(cbox, text, index, at_start)
+    
+        type(c_ptr), intent(in) :: cbox
+        character(kind=c_char), dimension(*), optional :: text
+        integer(kind=c_int), intent(in), optional :: index
+        integer(kind=c_int), intent(in), optional :: at_start
+    
  Add a new choice to a combo box.
 
 <table>
@@ -2692,13 +3543,17 @@ is adequate for the vast majority of uses.
 <tr><td> AT_START </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE and INDEX is not given
  		then add the text at the start of the list.
 </td>
-</tr></table>
+</td></tr></tr></table>
 
  If neither INDEX nor AT_START is present the text is appended.
 
 #### hl_gtk_combo_box_delete
 
       subroutine hl_gtk_combo_box_delete(cbox, index)
+    
+        type(c_ptr), intent(in) :: cbox
+        integer(kind=c_int), intent(in) :: index
+    
  Delete a line from a combo box
 
 <table>
@@ -2711,11 +3566,17 @@ is adequate for the vast majority of uses.
 </td>
 </tr>
 <tr><td> INDEX </td><td>  c_int </td><td>  required </td><td>  The index of the choce to remove
-</table>
+</td></tr></table>
 
 #### hl_gtk_combo_box_get_active
 
       function hl_gtk_combo_box_get_active(cbox, text, ftext) result(index)
+    
+        integer(kind=c_int) :: index
+        type(c_ptr), intent(in) :: cbox
+        type(c_ptr), intent(out), optional :: text
+        character(len=*), intent(out), optional :: ftext
+    
  Get the selection from a combo box
 
 <table>
@@ -2732,4 +3593,4 @@ is adequate for the vast majority of uses.
 </td>
 </tr>
 <tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
-</table>
+</td></tr></table>
