@@ -9,7 +9,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
-* 06-03-2011: [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
+* 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
 * 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
 * 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
 * 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
@@ -102,6 +102,7 @@ Note also that the compilation time with gfortran under Windows is ten times lon
 * Some enums are still missing, like GdkPixdataType.
 * All enums are in the gtk module. It would be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
+* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK+. See the tests.f90 file.
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) page.
