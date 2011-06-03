@@ -1,6 +1,6 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. 
  
-gtk-fortran offers currently an interface to around 8800 GTK+ 2.24 and 8450 GTK+ 3.0 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations.
+gtk-fortran offers currently an interface to around 8800 GTK+ 2.24 and 8450 GTK+ 3.0 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. gtk-fortran is distributed under GNU GPL 3 license.
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages.
 
@@ -162,4 +162,4 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 * [Meld](http://meld.sourceforge.net/), a visual diff and merge tool.
-* [Linux Ubuntu](http://www.ubuntulinux.org/).
+* [Linux Ubuntu](http://www.ubuntulinux.org/), [Fedora](http://fedoraproject.org/)...
