@@ -156,7 +156,7 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
-* [Python programming language](http://www.python.org/).
+* Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
 * To test regular expressions:
     * [Kodos](http://kodos.sourceforge.net/features.html).
     * [regexxer](http://regexxer.sourceforge.net/).
