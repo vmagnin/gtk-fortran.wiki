@@ -110,8 +110,9 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 # Roadmap
 * The first phase (proof concept) is over.
 * Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
-* Future: instead of parsing the C header files with python & regular expressions, we should use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). The XML ".gir" files in /usr/share/gir-1.0/ could be parsed by a python script to generate a more complete binding. GTK, GDK, GdkPixbuf, Pango and Atk are supported, but not Cairo (cfwrapper.py would still be needed). See also [http://mkestner.blogspot.com/2011/02/signs-of-life.html](Mike Kestner's blog) on the gtk-sharp binding. After installing the gobject-introspection package under Ubuntu, we have the python file /usr/lib/gobject-introspection/giscanner/girparser.py which we could perhaps use to parse the gir files. 
-
+* Future: 
+    * Adding some plotting capabilities (see https://github.com/jerryd/gtk-fortran/issues/25).
+    * We could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). See https://github.com/jerryd/gtk-fortran/issues/27.
 
 # How can I help ?
 * We need people compiling and running the examples under various OS, architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
