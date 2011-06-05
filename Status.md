@@ -25,12 +25,11 @@ April 26, 2011
 
 
 #Tests under various systems
-All examples available at the indicated date have been tested using the test.sh or test.bat scripts.
+All examples available at the indicated date have been tested using CMake or the test.sh or test.bat scripts.
 
 ##Windows 7 - 32 bits
 gfortran 4.6.0 20110209, GTK+ 2.24.0, Glib 2.28.1
 
-* gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 * julia_pixbuf.f90: g_usleep is not available under windows ? Use SLEEP(1) instead (gfortran extension). But `strings libglib-2.0-0.dll|grep -C 5 sleep` find g_usleep...
 
 April 28, 2011. vmagnin
@@ -39,7 +38,6 @@ April 28, 2011. vmagnin
 ##Windows XP - 32 bits
 GNU Fortran (GCC) 4.7.0 20110419, GTK+ 2.24.0, Glib 2.28.1
 
-* gtkbuilder2.f90: see [[https://github.com/jerryd/gtk-fortran/issues/18]].
 * julia_pixbuf.f90: g_usleep is not available under windows ? Use SLEEP(1) instead (gfortran extension).
 * cairo-tests.f90: is crashing (without message) before drawing the Mandelbrot set.
 
@@ -53,13 +51,6 @@ GNU Fortran (GCC) 4.6.0 20110107
 
 April 29, 2011. vmagnin
 
-##Linux Fedora 15 - 32 bits
-GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
-
-* GNOME 3.0, GTK+ 3.0.9: gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
-
-May 8, 2011. vmagnin
-
 ##Linux Ubuntu 11.04 - 64 bits
 GCC 4.6.0 20110318
 
@@ -67,10 +58,17 @@ GCC 4.6.0 20110318
 
 May 15, 2011. bonanza
 
+##Linux Fedora 15 - 32 bits
+GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
+
+* GNOME 3.0, GTK+ 3.0.9: no problem. CMake is perfectly working.
+
+June 5, 2011. vmagnin
+
 ##Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64) on a MacBook Pro with a Core2Duo
 gtk 2.24.4 quartz version as well as gfortran 4.6 using macports.
 
-* gtkbuilder2.f90 and gtkbuilder.f90 are crashing. see [[https://github.com/jerryd/gtk-fortran/issues/18]].
+* gtkbuilder2.f90 and gtkbuilder.f90 were crashing. The problem is probably solved (see [[https://github.com/jerryd/gtk-fortran/issues/18]]).
 
 April 18, 2011. Paul F.
 
