@@ -2,7 +2,7 @@ Back to [[Home]]
 
 About [git](http://git-scm.com/), the fast version control system. A good online book:
 
-    * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
+* Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 
 Most useful commands:
 
