@@ -54,7 +54,7 @@ April 29, 2011. vmagnin
 ##Linux Ubuntu 11.04 - 64 bits
 GCC 4.6.0 20110318
 
-* GTK+ 3.0.8: 'menu_proxy_module_load' messages for: menu.f90, julia_pixbuf.f90, hl_menu.f90, hl_combo.f90, hl_choosers.f90 and bazaar.f90
+* GTK+ 3.0.8: 'menu_proxy_module_load' messages for: menu.f90, julia_pixbuf.f90, hl_menu.f90, hl_combo.f90, hl_choosers.f90 and bazaar.f90, which disappear after installation of [appmenu-gtk3 0.3.0](http://packages.ubuntu.com/oneiric/appmenu-gtk3)
 
 May 15, 2011. bonanza
 
