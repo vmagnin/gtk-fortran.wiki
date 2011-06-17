@@ -63,9 +63,6 @@ interfaces and on Gtk+ (currently it's being developed against version
 
 <h3>Including gtk_hl in your program</h3>
 
-N.B. Some of this may change as the low-level module definitions are
-finalized.
-
 
 To use the high level interface in your program, it is necessary to
 include the `gtk_hl` module in your code. Note that because this
@@ -79,6 +76,7 @@ shows the essential elements to make
 module handlers
   use gtk_hl
   use gtk, only: ...
+! Any other modules, e.g. gdk g ...
   implicit none
 contains
 .
@@ -199,10 +197,17 @@ after manipulating them.</dd>
   subroutine my_event_handler(widget, event, gdata) bind(c)
     type(c_ptr), value :: widget, event, gdata
 ```
-At present, the GtkFortran interface does not extract the event
-structures, and from the high level interface (to date) only the
-top-level window has a signal handler with an event structure.</dd>
+The event structure definitions are provided in the `gdk_events` module.
 </dl>
+
+
+## Drawing
+
+There is a separate high level drawing interface `gtk_draw_hl` that provides a bundled drawable widget with automatic expose event repair. To use this you need to have:
+```fortran
+    use gtk_draw_hl
+```
+in your program. If you want to do more than very basic event processing you will also need `gdk_events`.
 
 ## Routines
 
