@@ -7,13 +7,24 @@ This module provides a high-level drawing interface which automatically
 handles redrawing on exposure, and bundles the most likely events to
 be needed.
 
+Note:
+
+This module has undergone a major rewrite which has considerably
+streamlined the code. To the ordinary user, the most noticable difference
+is that the backing image is now a cairo image surface rather than a
+GDK pixbuf. When using PLplot, the "memcairo" device is not readily usable
+any more, however cumulative plotting (e.g. PLplot's strip charts) now
+works correctly.
+
 ### Routine List
 
 * hl_gtk_drawing_area_new; Create the drawing area.
+* hl_gtk_drawing_area_get_surface; Get the backing cairo surface
 * hl_gtk_drawing_area_expose_cb; Default callback for expose events.
-* hl_gtk_pixbuf_cairo_new; Create a cairo context attached to the pixbuf.
-* hl_gtk_pixbuf_cairo_destroy; Update the pixbuf and destroy the context.
-* is_big_endian; Utility function to determine endianness. (GTK2 only)
+* hl_gtk_drawing_area_destroy_cb; Default callback for destroy signal
+* hl_gtk_drawing_area_cairo_new; Create a cairo context attached to the
+backing surface.
+* hl_gtk_drawing_area_cairo_destroy; Destroy the context.
 
 #### hl_gtk_drawing_area_new
 
@@ -25,8 +36,9 @@ be needed.
        & data_scroll, motion_event, data_motion, realize, data_realize, &
        & configure_event, data_configure, key_press_event, data_key_press, &
        & key_release_event, data_key_release, enter_event, data_enter, &
-       & leave_event, data_leave, event_mask, event_exclude, auto_add_mask, &
-       & tooltip, has_alpha, use_pixbuf) result(plota)
+       & leave_event, data_leave, destroy, data_destroy, event_mask, &
+       & event_exclude, auto_add_mask, &
+       & tooltip, has_alpha) result(plota)
 
     type(c_ptr) :: plota
     type(c_ptr), intent(out), optional :: scroll
@@ -34,15 +46,15 @@ be needed.
     type(c_funptr), optional :: expose_event, button_press_event, &
          & button_release_event, scroll_event, key_press_event, &
          & key_release_event, motion_event, realize, configure_event,&
-         & enter_event, leave_event
+         & enter_event, leave_event, destroy
     type(c_ptr), intent(in), optional :: data_expose, data_button_press, &
          & data_button_release, data_scroll, data_motion, data_realize, &
          & data_configure, data_key_press, data_key_release, data_enter, &
-         & data_leave
+         & data_leave, data_destroy
     integer(kind=c_int), intent(in), optional :: event_mask, event_exclude
     integer(kind=c_int), intent(in), optional :: auto_add_mask
     character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
-    integer(kind=c_int), intent(in), optional :: has_alpha, use_pixbuf
+    integer(kind=c_int), intent(in), optional :: has_alpha
 
 ```
  A high-level drawing area
@@ -71,8 +83,8 @@ be needed.
 </tr>
 <tr><td> EXPOSE_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for expose-event signal
  		N.B. In GTK3 the signal is called "draw". If this is not given
- 		and a pixbuf backing is requested, then a default handler is
- 		provided which copies the pixbuf to the drawing area.
+ 		then a default handler is provided which copies the image
+ 		surface to the drawing area.
 
 </td>
 </tr>
@@ -169,6 +181,14 @@ be needed.
 
 </td>
 </tr>
+<tr><td> DESTROY </td><td>  c_funptr </td><td>  optional </td><td>  Callback when the widget is destroyed.
+
+</td>
+</tr>
+<tr><td> DATA_DESTROY </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the destroy callback.
+
+</td>
+</tr>
 <tr><td> EVENT_MASK </td><td>  c_int </td><td>  optional </td><td>  Mask for which events to pass.
 
 </td>
@@ -190,11 +210,6 @@ be needed.
 </tr>
 <tr><td> HAS_ALPHA </td><td>  boolean </td><td>  optional </td><td>  If a pixbuf is used, should it have
  		an alpha (transparency) channel (default=FALSE)
-
-</td>
-</tr>
-<tr><td> USE_PIXBUF </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to disable the backing
- 		store pixbuf
 </td>
 </tr></table>
 
@@ -205,11 +220,30 @@ be needed.
  to mask wheel events while allowing button presses to be processed.
  * It does not appear to be possible to remove events by unsetting bits
  in the event mask.
- * Adding a tooltip looks to implicitly enables some events.
- * If you want to get at the backing pixbuf explicitly, then use
- pixbuf = g_object_get_data(area, "backing-pixbuf").
+ * Adding a tooltip looks to implicitly enable some events.
  * An example where an explict EVENT_MASK and EVENT_EXCLUDE might be
  useful would be to enable motion events only if a button is down.
+
+#### hl_gtk_drawing_area_get_surface
+
+
+```fortran
+  function hl_gtk_drawing_area_get_surface(area) result(isurface)
+    type(c_ptr) :: isurface
+    type(c_ptr), intent(in) :: area
+
+```
+ Convenience routine to get the backing surface of a drawing area.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> AREA </td><td>  c_ptr </td><td>  required </td><td>  The drawing area whose surface is required.
+</td></tr></table>
+
 
 #### hl_gtk_drawing_area_expose_cb
 
@@ -222,8 +256,7 @@ be needed.
 
 ```
  Default callback for exposing a drawing area. For this to be connected
- a pixbuf must be requested, and no explicit expose callback should
- be specified.
+ no explicit expose callback should be specified.
 
 
 <table>
@@ -244,18 +277,16 @@ be needed.
 </td></tr></table>
 
 
-#### hl_gtk_pixbuf_cairo_new
+#### hl_gtk_drawing_area_destroy_cb
 
 
 ```fortran
-  function hl_gtk_pixbuf_cairo_new(area, key) result(cr)
-    type(c_ptr) :: cr
-    type(c_ptr), intent(in) :: area
-    type(cairo_user_data_key_t), intent(in), target :: key
+  subroutine hl_gtk_drawing_area_destroy_cb(area, data) bind(c)
+    type(c_ptr), value :: area, data
 
 ```
- Create a cairo context which will draw into the pixbuf
- Based on C code posted to GtkForums by "tadeboro".
+ Default callback for the destroy signal on the drawing area.
+ Just destroys the backing surface.
 
 
 <table>
@@ -263,31 +294,52 @@ be needed.
 
 </th>
 </tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to which we will draw.
+<tr><td> AREA </td><td>  c_ptr </td><td>  required </td><td>  The drawing area being destroyed.
 
 </td>
 </tr>
-<tr><td> KEY </td><td>  cairo_user_data_key_t </td><td>  required </td><td>  A key to identify the user
- 		data between this and hl_gtk_pixbuf_cairo_destroy.
- 
- After the drawing operations, you must call `hl_gtk_pixbuf_cairo_destroy`
- to update the pixbuf and destroy the cairo context.
+<tr><td> DATA </td><td>  c_ptr </td><td>  required </td><td>  User data for the callback (not used)
 </td></tr></table>
 
 
-#### hl_gtk_pixbuf_cairo_destroy
+#### hl_gtk_drawing_area_cairo_new
 
 
 ```fortran
-  subroutine hl_gtk_pixbuf_cairo_destroy(cr, key)
-
-    type(c_ptr), intent(inout) :: cr
-    type(cairo_user_data_key_t), intent(in), target :: key
+  function hl_gtk_drawing_area_cairo_new(area) result(cr)
+    type(c_ptr) :: cr
+    type(c_ptr), intent(in) :: area
 
 ```
- Update the pixbuf and destroy the cairo context
- Based on C code posted to GtkForums by "tadeboro".
+ Create a cairo context which will draw into the backing surface
 
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> AREA </td><td>  c_ptr </td><td>  required </td><td>  The drawing area to which we will draw.
+ 
+ After the drawing operations, you should call `gtk_widget_queue_draw`
+ to update the plot on the screen and `hl_gtk_pixbuf_cairo_destroy`
+ to destroy the cairo context.
+</td></tr></table>
+
+
+#### hl_gtk_drawing_area_cairo_destroy
+
+
+```fortran
+  subroutine hl_gtk_drawing_area_cairo_destroy(cr, destroy_surface)
+
+    type(c_ptr), intent(inout) :: cr
+    integer(kind=c_int), intent(in), optional :: destroy_surface
+
+```
+
+
+ Update the backing surface and destroy the cairo context
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -298,22 +350,13 @@ be needed.
 
 </td>
 </tr>
-<tr><td> KEY </td><td>  cairo_user_data_key_t </td><td>  required </td><td>  The key to find the pixbuf (just
- 		has to be the same variable as KEY in hl_gtk_pixbuf_cairo_new
+<tr><td> DESTROY_SURFACE </td><td>  boolean  </td><td>  optional </td><td>  Set to TRUE to destroy the
+ 		cairo_surface as well as the context. Normally the cairo
+ 		surface is destroyed by the destroy callback of the drawing
+ 		area, so does not need to be explicitly destroyed.
 </td>
 </tr></table>
 
  This is called following drawing operations to the context created by
- `hl_gtk_pixbuf_cairo_new`.
- Because GDK-2 does not have the gdk_pixbuf_get_from_surface function
- for GDK2 a manual pixel copy must be made.
-
-#### is_big_endian
-
-
-```fortran
-  function is_big_endian()
-    logical is_big_endian
-
-```
- Determine if the machine is big-endian or not. This routine is only present in the GTK+-2 version
+ `hl_gtk_drawing_area_cairo_new`. N.B. This does not update the window,
+ use gtk_widget_queue_draw to do that.
