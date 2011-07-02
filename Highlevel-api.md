@@ -523,6 +523,76 @@ The high-level interface provides convenience interfaces for:
 
 Convenience interfaces for regular buttons, checkboxes and radio menus.
 
+#### hl_gtk_button_new
+
+
+```fortran
+  function hl_gtk_button_new(label, clicked, data, tooltip, sensitive, &
+       & accel_key, accel_mods, accel_group, accel_flags) result(but)
+
+    type(c_ptr) :: but
+    character(kind=c_char), dimension(*), intent(in) :: label
+    type(c_funptr), optional :: clicked
+    type(c_ptr), optional :: data
+    character(kind=c_char), dimension(*), intent(in), optional :: tooltip
+    integer(kind=c_int), intent(in), optional :: sensitive
+    character(kind=c_char), dimension(*), optional, intent(in) :: accel_key
+    integer(kind=c_int), optional, intent(in) :: accel_mods, accel_flags
+    type(c_ptr), optional, intent(in) :: accel_group
+
+```
+ Higher-level button
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The label on the button
+
+</td>
+</tr>
+<tr><td> CLICKED </td><td>  c_funptr </td><td>  optional </td><td>  callback routine for the "clicked" signal
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the clicked callback
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  tooltip to be displayed when the pointer
+ 		is held over the button.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
+ 		be sensitive or not.
+
+</td>
+</tr>
+<tr><td> ACCEL_KEY </td><td>  string </td><td>  optional </td><td>  Set to the character value or code of a
+ 		key to use as an accelerator.
+
+</td>
+</tr>
+<tr><td> ACCEL_MODS </td><td>  c_int </td><td>  optional </td><td>  Set to the modifiers for the accelerator.
+ 		(If not given then GTK_CONTROL_MASK is assumed).
+
+</td>
+</tr>
+<tr><td> ACCEL_GROUP </td><td>  c_ptr </td><td>  optional </td><td>  The accelerator group to which the
+ 		accelerator is attached, must have been added to the top-level
+ 		window.
+
+</td>
+</tr>
+<tr><td> ACCEL_FLAGS </td><td>  c_int </td><td>  optional </td><td>  Flags for the accelerator, if not present
+ 		then GTK_ACCEL_VISIBLE, is used (to hide the accelerator,
+ 		use ACCEL_FLAGS=0).
+</td></tr></table>
+
+
 #### hl_gtk_check_button_new
 
 
@@ -2008,6 +2078,9 @@ on how to do it.
 
 ```fortran
   subroutine  hl_gtk_list1_set_selection(list, row)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in), optional :: row
+
 ```
  Set the selected row in a list (single row only)
 
@@ -2030,6 +2103,10 @@ on how to do it.
 
 ```fortran
   subroutine hl_gtk_list1_set_cell(list, row, svalue)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in) :: row
+    character(len=*), intent(in) :: svalue
+
 ```
  Set a cell in a single column list
 
@@ -2056,6 +2133,10 @@ on how to do it.
 
 ```fortran
   subroutine hl_gtk_list1_get_cell(list, row, svalue)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in) :: row
+    character(len=*), intent(out) :: svalue
+
 ```
  Set a cell in a single column list
 
@@ -2082,6 +2163,11 @@ on how to do it.
 
 ```fortran
   subroutine hl_gtk_list1_move_row(list, row1, row2, after)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in) :: row1
+    integer(kind=c_int), intent(in), optional :: row2
+    integer(kind=c_int), intent(in), optional :: after
+
 ```
  Move a row in a list to a new location
 
@@ -2114,6 +2200,9 @@ on how to do it.
 
 ```fortran
   subroutine hl_gtk_list1_swap_rows(list, row1, row2)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in) :: row1, row2
+
 ```
  Move a row in a list to a new location
 
@@ -2140,6 +2229,9 @@ on how to do it.
 
 ```fortran
   subroutine hl_gtk_list1_reorder(list, indices)
+    type(c_ptr), intent(in) :: list
+    integer(kind=c_int), intent(in), dimension(:), target :: indices
+
 ```
  Move a row in a list to a new location
 
@@ -2356,6 +2448,7 @@ on how to do it.
 ```fortran
   subroutine hl_gtk_tree_edit_cb(renderer, path, text, gdata) bind(c)
     type(c_ptr), value :: renderer, path, text, gdata
+
 ```
  Default callback for tree cell edited.
 
@@ -3123,21 +3216,10 @@ make a bar display "n of m" as well as the usual fraction.
     type(c_ptr) :: bar
     integer(kind=c_int) :: val, maxv
     integer(kind=c_int), optional :: string
+    character(len=*), intent(in), optional:: text
 ```
 
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
-    character(len=*), intent(in), optional:: text
-    real(kind=c_double) :: frac
-    character(len=50) :: sval
-
  Set the value of a progress bar (n of m)
-</td>
-</tr></table>
 
 
 <table>
@@ -4168,5 +4250,4 @@ is adequate for the vast majority of uses.
  		then GTK_ACCEL_VISIBLE, is used (to hide the accelerator,
  		use ACCEL_FLAGS=0).
 </td></tr></table>
-
 
