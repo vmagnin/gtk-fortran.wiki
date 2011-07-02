@@ -92,6 +92,14 @@ program my_gui_app
 .
 end program my_gui_app
 ```
+
+If you need to add drawing area(s) to your application, then you also need a 
+
+```fortran
+   use gtk_draw_hl
+```
+line in your program.
+
 <h3>Argument conventions</h3>
 Arguments are passed in the same forms as for the low-level
 interface. While it would in principle be possible to simplify the
@@ -215,4 +223,5 @@ The interfaces to the individual routines are listed on the [[Highlevel-API]] pa
 
 The supplemental routines and definitions are described in the [[Supplementary routines]] page.
 
-The high level drawing interface is described in the [[High level drawing api]] page
+The high level drawing interface is described in the [[High level drawing api]] page.
+**NOTE** There was a major change to the drawing API on 1 July 2011. This was to change the backing store from using a GdkPixbuf to a Cairo Image Surface, which facilitates updating plots rather than redrawing them.
