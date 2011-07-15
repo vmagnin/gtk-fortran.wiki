@@ -37,9 +37,9 @@ backing surface.
        & configure_event, data_configure, key_press_event, data_key_press, &
        & key_release_event, data_key_release, enter_event, data_enter, &
        & leave_event, data_leave, destroy, data_destroy, event_mask, &
-       & event_exclude, auto_add_mask, &
-       & tooltip, has_alpha) result(plota)
-
+       & event_exclude, auto_add_mask, tooltip, has_alpha, focus_out_event, &
+       & data_focus_out, focus_in_event, data_focus_in) result(plota)
+ 
     type(c_ptr) :: plota
     type(c_ptr), intent(out), optional :: scroll
     integer(kind=c_int), intent(in), optional, dimension(2) :: size, ssize
@@ -55,6 +55,8 @@ backing surface.
     integer(kind=c_int), intent(in), optional :: auto_add_mask
     character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
     integer(kind=c_int), intent(in), optional :: has_alpha
+    type(c_funptr), optional :: focus_out_event, focus_in_event
+    type(c_ptr), optional :: data_focus_out, data_focus_in
 
 ```
  A high-level drawing area
@@ -211,7 +213,28 @@ backing surface.
 <tr><td> HAS_ALPHA </td><td>  boolean </td><td>  optional </td><td>  If a pixbuf is used, should it have
  		an alpha (transparency) channel (default=FALSE)
 </td>
-</tr></table>
+</tr>
+<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
+ 		callback
+
+</td>
+</tr>
+<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
+ 		callback
+</td>
+</table>
 
  Odd notes on mask interactions and other things.
 
