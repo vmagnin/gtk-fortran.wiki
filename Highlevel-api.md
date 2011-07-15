@@ -100,6 +100,7 @@ group in a menu
 ### Containers
 
 The high-level interface provides convenience interfaces for:
+
 * Window, the gtk top-level window.
 * Box, Horizontal and vertical boxes to pack widgets. This was added because the
   gtk_box_pack_start_defaults procedure is removed from GTK3.x
