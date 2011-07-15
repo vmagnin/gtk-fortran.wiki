@@ -80,11 +80,15 @@ group in a menu
 * hl_gtk_slider_get_value; Get the value of a slider (FP)
 * hl_gtk_slider_set_flt; Set a floating point slider
 * hl_gtk_slider_set_int; Set an integer slider
+* hl_gtk_slider_set_range; Set the limits of a slider (float)
+* hl_gtk_slider_set_range_int; Set the limits of a slider (integer)
 * hl_gtk_spin_button_flt_new; Floating point spin button
 * hl_gtk_spin_button_int_new; Integer slider
 * hl_gtk_spin_button_get_value; Get a spin box value
 * hl_gtk_spin_button_set_flt; Set a floating point spin box
 * hl_gtk_spin_button_set_int; Set an integer spin box
+* hl_gtk_spin_button_set_range; Set the limits of a spin box (float)
+* hl_gtk_spin_button_set_range_int; Set the limits of a spin box (integer)
 * hl_gtk_combo_box_new; Combo box
 * hl_gtk_combo_box_add_text; Add an item to combo box
 * hl_gtk_combo_box_delete; Delete item
@@ -770,7 +774,8 @@ BUFFER argument to the constructor.
 ```fortran
   function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
        & sensitive, changed, data_changed, delete_text, data_delete_text, &
-       & insert_text, data_insert_text) result(entry)
+       & insert_text, data_insert_text, focus_out_event, data_focus_out, &
+       & focus_in_event, data_focus_in) result(entry)
 
     type(c_ptr) :: entry
     integer, intent(in), optional :: len
@@ -779,8 +784,10 @@ BUFFER argument to the constructor.
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip, value
     integer(kind=c_int), intent(in), optional :: sensitive
-    type(c_funptr), optional :: changed, delete_text, insert_text
-    type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text
+    type(c_funptr), optional :: changed, delete_text, insert_text, &
+         & focus_out_event, focus_in_event
+    type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text, &
+         & data_focus_out, data_focus_in
 
 ```
  Higher level text entry box
@@ -847,6 +854,25 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the insert_text
             callback
+</td></tr><tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
+ 		callback
+
+</td>
+</tr>
+<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
+ 		callback
 </td></tr></table>
 
 
@@ -889,7 +915,8 @@ BUFFER argument to the constructor.
 ```fortran
   function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
        & insert_text, data_insert_text, delete_range, data_delete_range, &
-       & initial_text, sensitive, tooltip, ssize, buffer) result(view)
+       & initial_text, sensitive, tooltip, ssize, buffer, focus_out_event, &
+       & data_focus_out, focus_in_event, data_focus_in) result(view)
 
     type(c_ptr) :: view
     type(c_ptr), intent(out), optional :: scroll
@@ -901,6 +928,8 @@ BUFFER argument to the constructor.
     character(kind=c_char), dimension(*), optional :: tooltip
     integer(kind=c_int), dimension(:), optional :: ssize
     type(c_ptr), intent(out), optional :: buffer
+    type(c_funptr), optional :: focus_out_event, focus_in_event
+    type(c_ptr), optional :: data_focus_out, data_focus_in
 
 ```
  A multiline text edit widget
@@ -968,6 +997,26 @@ BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer
+</td>
+</tr><tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
+ 		callback
+
+</td>
+</tr>
+<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
+ 		callback
 </td>
 </tr></table>
 
@@ -3824,6 +3873,76 @@ interfaces are very similar, which is why they are grouped together here.
 
  This is usually accessed via the generic interface hl_gtk_slider_set_value
 
+#### hl_gtk_slider_set_range
+
+
+```fortran
+  subroutine hl_gtk_slider_set_range(slider, lower, upper)
+    type(c_ptr), intent(in) :: slider
+    real(kind=c_double), intent(in), optional :: lower, upper
+
+```
+ Adjust the bounds of a slider
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to modify
+
+</td>
+</tr>
+<tr><td> LOWER </td><td>  c_double </td><td>  optional </td><td>  The new lower bound
+
+</td>
+</tr>
+<tr><td> UPPER </td><td>  c_double </td><td>  optional </td><td>  The new uppper bound
+</td>
+</tr></table>
+
+
+**Note** overloading requires that the interface be distinguishable by its
+ required arguments, and it seems less annoying to have to convert to
+ doubles or use a separate call than to specify an unchanged bound.
+
+
+#### hl_gtk_slider_set_range_int
+
+
+```fortran
+  subroutine hl_gtk_slider_set_range_int(slider, lower, upper)
+    type(c_ptr), intent(in) :: slider
+    integer(kind=c_int), intent(in), optional :: lower, upper
+
+```
+ Adjust the bounds of a slider, integer values
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to modify
+
+</td>
+</tr>
+<tr><td> LOWER </td><td>  c_int </td><td>  optional </td><td>  The new lower bound
+
+</td>
+</tr>
+<tr><td> UPPER </td><td>  c_int </td><td>  optional </td><td>  The new uppper bound
+</td>
+</tr></table>
+
+
+**Note** overloading requires that the interface be distinguishable by its
+ required arguments, and it seems less annoying to use a separate
+ call than to specify an unchanged bound.
+
+
 #### hl_gtk_spin_button_flt_new
 
 
@@ -4040,6 +4159,75 @@ interfaces are very similar, which is why they are grouped together here.
 </tr></table>
 
  This is usually accessed via the generic interface hl_gtk_spin_button_set_value
+
+#### hl_gtk_spin_button_set_range
+
+
+```fortran
+  subroutine hl_gtk_spin_button_set_range(spin_button, lower, upper)
+    type(c_ptr), intent(in) :: spin_button
+    real(kind=c_double), intent(in), optional :: lower, upper
+
+```
+ Adjust the bounds of a spin box
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to modify
+
+</td>
+</tr>
+<tr><td> LOWER </td><td>  c_double </td><td>  optional </td><td>  The new lower bound
+
+</td>
+</tr>
+<tr><td> UPPER </td><td>  c_double </td><td>  optional </td><td>  The new uppper bound
+</td>
+</tr></table>
+
+
+ **Note** Overloading requires that the interface be distinguishable by its
+ required arguments, and it seems less annoying to have to convert to
+ doubles or use a separate call than to specify an unchanged bound.
+
+
+#### hl_gtk_spin_button_set_range_int
+
+
+```fortran
+  subroutine hl_gtk_spin_button_set_range_int(spin_button, lower, upper)
+    type(c_ptr), intent(in) :: spin_button
+    integer(kind=c_int), intent(in), optional :: lower, upper
+
+```
+ Adjust the bounds of a spin box, integer values
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> SLIDER </td><td>  c_ptr </td><td>  required </td><td>  The slider to modify
+
+</td>
+</tr>
+<tr><td> LOWER </td><td>  c_int </td><td>  optional </td><td>  The new lower bound
+
+</td>
+</tr>
+<tr><td> UPPER </td><td>  c_int </td><td>  optional </td><td>  The new uppper bound
+</td>
+</tr></table>
+
+ **Note** Overloading requires that the interface be distinguishable by its
+ required arguments, and it seems less annoying to use a separate
+ call than to specify an unchanged bound.
+
 
 ### ComboBox
 
