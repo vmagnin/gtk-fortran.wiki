@@ -3255,7 +3255,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar
+ hl_gtk_progress_bar_set
 
 #### hl_gtk_progress_bar_set_ii
 
@@ -3298,7 +3298,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar
+ hl_gtk_progress_bar_set
 
 ### Dialogue
 
