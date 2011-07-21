@@ -49,7 +49,7 @@ GNU Fortran (GCC) 4.6.0 20110107
 * GTK+ 2.24.4: no problem.
 * GTK+ 3.0.8: 'menu_proxy_module_load' messages for some programs. But this message is known to disappear in GNOME 3.0 (GTK+ 3 is not fully integrated in Ubuntu 11.04 desktop). See also [[Gtk3]].
 
-April 29, 2011. vmagnin
+July 21, 2011. vmagnin
 
 ##Linux Ubuntu 11.04 - 64 bits
 GCC 4.6.0 20110318
