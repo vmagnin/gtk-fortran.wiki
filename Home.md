@@ -11,6 +11,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
+* 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0.
 * 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
 * 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
 * 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
@@ -33,24 +34,25 @@ To download all the project files, click on _Source_ (top left), then just below
 
 gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
-The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.1.
+The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.2.
 
 ## Linux
-If you use the GNU Fortran compiler, you need gfortran 4.6.0 or higher. After [downloading the install file](http://gfortran.org/download/i686/), you can install it by typing something like:
-```bash
-sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
-```
-
-The path to the compiler is then ```/usr/local/bin/gfortran```
+If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it.
 
 You also need the GTK+ development files:
 ```bash
 sudo apt-get install libgtk2.0-dev
 ```
 
+If your distribution comes with a lower gfortran version, you can [download the install file](http://gfortran.org/download/i686/), and install it by typing something like:
+```bash
+sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
+```
+
+The path to the compiler is then ```/usr/local/bin/gfortran```
+
 Notes:
 
-* You can also use Fedora 15 which is one of the first distributions to come natively with gfortran 4.6.0 and GTK+ 3.0.9.
 * depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
 * gtk-fortran has also been tested with the compilers:
     * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
