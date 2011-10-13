@@ -1,26 +1,26 @@
 This page presents the current gtk-fortran status.
 
 #Wrapper statistics
-##GTK+ 2.24.4
-April 26, 2011
+##GTK+ 2.24.6
+October 13, 2011
 
-* nb_files scanned = 538
-* nb_generated_interfaces = 8803
-* nb_type_errors = 197
-* nb_errors (others) = 315
-* nb_lines treated = 23781
+* nb_files scanned = 554
+* nb_generated_interfaces = 8972
+* nb_type_errors = 196
+* nb_errors (others) = 314
+* nb_lines treated = 24267
 * nb_variadic functions = 85
 
 See also the list of [[Tested functions]]
 
-##GTK+ 3.0.8
-April 26, 2011
+##GTK+ 3.2.0
+October 13, 2011
 
-* nb_files scanned = 545
-* nb_generated_interfaces = 8466
-* nb_type_errors = 187
-* nb_errors (others) = 261
-* nb_lines treated = 21913
+* nb_files scanned = 569
+* nb_generated_interfaces = 8717
+* nb_type_errors = 186
+* nb_errors (others) = 260
+* nb_lines treated = 22509
 * nb_variadic functions = 86
 
 
@@ -85,3 +85,26 @@ May 11, 2011. James T
 * Gtk 3.0.8: No problems
 
 May 8, 2011. James T
+
+#Old statistics
+##GTK+ 2.24.4
+April 26, 2011
+
+* nb_files scanned = 538
+* nb_generated_interfaces = 8803
+* nb_type_errors = 197
+* nb_errors (others) = 315
+* nb_lines treated = 23781
+* nb_variadic functions = 85
+
+See also the list of [[Tested functions]]
+
+##GTK+ 3.0.8
+April 26, 2011
+
+* nb_files scanned = 545
+* nb_generated_interfaces = 8466
+* nb_type_errors = 187
+* nb_errors (others) = 261
+* nb_lines treated = 21913
+* nb_variadic functions = 86
