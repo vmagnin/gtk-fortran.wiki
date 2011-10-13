@@ -31,11 +31,9 @@ gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (
 The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.2.
 
 ## Linux
-If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it.
-
-You also need to install the GTK+ development files (Ubuntu example):
+If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it. You also need to install the GTK+ development files (Ubuntu example):
 ```bash
-sudo apt-get install libgtk2.0-dev
+sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 
 If your distribution comes with a lower gfortran version, you can [download the install file](http://gfortran.org/download/i686/), and install it by typing something like:
