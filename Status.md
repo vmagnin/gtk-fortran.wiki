@@ -51,12 +51,13 @@ GNU Fortran (GCC) 4.6.0 20110107
 
 July 21, 2011. vmagnin
 
-##Linux Ubuntu 11.04 - 64 bits
-GCC 4.6.0 20110318
+##Linux Ubuntu 11.10 - 64 bits
+GCC 4.6.1
 
-* GTK+ 3.0.8: 'menu_proxy_module_load' messages for: menu.f90, julia_pixbuf.f90, hl_menu.f90, hl_combo.f90, hl_choosers.f90 and bazaar.f90, which disappear after installation of [appmenu-gtk3 0.3.0](http://packages.ubuntu.com/oneiric/appmenu-gtk3)
+* GTK+ 2.24.6: no problem.
+* GTK+ 3.2.0: no problem.
 
-June 14, 2011. bonanza
+October 13, 2011. vmagnin
 
 ##Linux Fedora 15 - 32 bits
 GNU Fortran (GCC) 4.6.0 20110428 (Red Hat 4.6.0-6)
