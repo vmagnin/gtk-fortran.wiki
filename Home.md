@@ -2,7 +2,7 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. 
  
-gtk-fortran offers currently an interface to around 8800 GTK+ 2.24 and 8450 GTK+ 3.0 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. gtk-fortran is distributed under GNU GPL 3 license.
+gtk-fortran offers currently an interface to more than 8700 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. gtk-fortran is distributed under GNU GPL 3 license.
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
@@ -11,19 +11,13 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
-* 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0.
+* 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0. The repository has been updated.
 * 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
 * 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
 * 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
 * 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
 * 04-19-2011: Added Wiki page documenting `gtk-sup.f90` [[Supplementary routines]]
 * 04-19-2011: gtk-fortran is now listed on the [GTK+ Language Bindings](http://www.gtk.org/language-bindings.html) page.
-* 04-18-2011: Added File Choosers to `src/gtk-hl.f90`, and demo to `examples`.
-* 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90 which needs GTK+ 2.24.
-* 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
-* 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
-* 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
-* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
 
 [[Older news]]
 
@@ -39,7 +33,7 @@ The usemodules.py python script can be useful to find which GTK+ functions are u
 ## Linux
 If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it.
 
-You also need the GTK+ development files:
+You also need to install the GTK+ development files (Ubuntu example):
 ```bash
 sudo apt-get install libgtk2.0-dev
 ```
@@ -115,6 +109,7 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 * The first phase (proof concept) is over.
 * Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
 * Future: 
+    * Planning a 0.1 release ?
     * Adding some plotting capabilities (see https://github.com/jerryd/gtk-fortran/issues/25).
     * We could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). See https://github.com/jerryd/gtk-fortran/issues/27.
 
@@ -144,9 +139,9 @@ The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
 * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk/stable/index.html)
-* GTK+ 3.0: 
+* GTK+ 3: 
     * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
-    * [GTK+ 3.0 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+    * [GTK+ 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
 * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
 * [GTK+ Programming Forum](http://www.gtkforums.com/).
 * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
