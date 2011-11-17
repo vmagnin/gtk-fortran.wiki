@@ -36,7 +36,8 @@ If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent dis
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 
-If your distribution comes with a lower gfortran version, you can [download the install file](http://gfortran.org/download/i686/), and install it by typing something like:
+If your distribution comes with a lower gfortran version, you can [download the install file](http://gfortran.org/download/i686/) or [the 64-bit version](http://gfortran.com/download/x86_64/), 
+and install it by typing something like:
 ```bash
 sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
 ```
