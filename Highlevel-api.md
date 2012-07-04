@@ -1,113 +1,28 @@
 ## GtkFortran High Level API
 
 
-### Routine list
+### High Level GTK Fortran interfaces
 
-Currently included
 
-* hl_gtk_window_new; A top-level window.
-* hl_gtk_box_new; A packing box
-* hl_gtk_box_pack; Pack widget into a box
-* hl_gtk_table_new; Make a new table widget
-* hl_gtk_table_attach; Put a widget into the table
-* hl_gtk_table_expand; Add row or columns to a table
-* hl_gtk_notebook_new; Create a new notebook widget
-* hl_gtk_notebook_add_page; Add a page to a noteboook widget
-* hl_gtk_button_new; A simple button
-* hl_gtk_check_button_new; A check button
-* hl_gtk_radio_button_new; A radio button with group.
-* hl_gtk_radio_group_get_select; Which member of a radio group
-     is selected.
-* hl_gtk_radio_group_set_select; Select a member of a radio group.
-* hl_gtk_entry_new; A 1-line text box
-* hl_gtk_text_view_new; Multiline text view/edit
-* hl_gtk_text_view_insert; Insert text to text view
-* hl_gtk_text_view_delete; Delete text from text view
-* hl_gtk_text_view_get_text; Get text from text view
-* hl_gtk_text_view_get_cursor; Get text view cursor location
-* hl_gtk_text_view_get_selection; Get text view selection
-* hl_gtk_text_view_get_modified; Get modified status
-* hl_gtk_text_view_set_modified; Set/clear modified status
-* hl_gtk_text_view_get_info; Miscellaneous information
-* hl_gtk_listn_new; Create a multi-column list
-* hl_gtk_listn_ins; Insert a row to a multi column list
-* hl_gtk_listn_rem; Delete a row from a multi column list
-* hl_gtk_listn_get_selections; Get the selected row(s) in a multi-column
-list
-* hl_gtk_listn_set_selection; Set the selected row in a multi column list
-* hl_gtk_listn_set_cell; Set the value of a cell in a multi column list
-* hl_gtk_listn_get_cell; Get the contents of a cell in a multi-column list
-* hl_gtk_listn_move_row; Move a row to a new location
-* hl_gtk_listn_swap_rows; Exchange 2 rows
-* hl_gtk_listn_reorder; New order of rows.
-* hl_gtk_listn_get_n_rows; How many rows?
-* hl_gtk_listn_set_cell_data_func; Set a rendering function for a list
-* hl_gtk_list1_new; A single column list with indexing
-* hl_gtk_list1_get_selections; Get the selected row(s) from a list.
-* hl_gtk_list1_set_selection; Set the selected row in a single column list
-* hl_gtk_list1_ins; Insert a row into a list
-* hl_gtk_list1_rem; Delete a row from a list, or clear the list.
-* hl_gtk_list1_set_cell; Wrapper for above for a single column list.
-* hl_gtk_list1_get_cell; Wrapper for above for a single column list.
-* hl_gtk_list1_move_row; Move a row to a new location
-* hl_gtk_list1_swap_rows; Exchange 2 rows
-* hl_gtk_list1_reorder; New order of rows.
-* hl_gtk_list1_get_n_rows; How many rows?
-* hl_gtk_list1_set_cell_data_func; Set a rendering function for a list
-* hl_gtk_tree_new; Create a tree view
-* hl_gtk_tree_ins; Insert a row to a tree view
-* hl_gtk_tree_abs_iter; Find the iter for a given "absolute" row
-* hl_gtk_tree_row_iter; Find the iter for a given row
-* hl_gtk_tree_rem; Delete a row from a tree view
-* hl_gtk_tree_get_selections; Get the selected rows of a tree view
-* hl_gtk_tree_set_cell; Set a cell in a tree view
-* hl_gtk_tree_get_cell; Get the value of a cell in a tree view
-* hl_gtk_tree_set_cell_data_func; Set a rendering function for a tree
-* hl_gtk_menu_new; Create a menubar.
-* hl_gtk_menu_submenu_new; Add a submenu to a menu
-* hl_gtk_menu_item_new; Add a button to a menu
-* hl_gtk_check_menu_item_new: A checkable item in a menu
-* hl_gtk_radio_menu_item_new: A radio checkable item in a menu
-* hl_gtk_radio_menu_group_set_select: Select an item in a radio
-group in a menu
-* hl_gtk_progress_bar_new; A progress bar.
-* hl_gtk_progress_bar_set; Set the value of a progress bar.
-* hl_gtk_message_dialog_show; Show a message dialogue
-* hl_gtk_file_chooser_button_new; Simple file chooser button
-* hl_gtk_file_chooser_show; Run a more advanced file chooser
-* hl_gtk_slider_flt_new; Floating point slider
-* hl_gtk_slider_int_new; Integer slider
-* hl_gtk_slider_get_value; Get the value of a slider (FP)
-* hl_gtk_slider_set_flt; Set a floating point slider
-* hl_gtk_slider_set_int; Set an integer slider
-* hl_gtk_slider_set_range; Set the limits of a slider (float)
-* hl_gtk_slider_set_range_int; Set the limits of a slider (integer)
-* hl_gtk_spin_button_flt_new; Floating point spin button
-* hl_gtk_spin_button_int_new; Integer slider
-* hl_gtk_spin_button_get_value; Get a spin box value
-* hl_gtk_spin_button_set_flt; Set a floating point spin box
-* hl_gtk_spin_button_set_int; Set an integer spin box
-* hl_gtk_spin_button_set_range; Set the limits of a spin box (float)
-* hl_gtk_spin_button_set_range_int; Set the limits of a spin box (integer)
-* hl_gtk_combo_box_new; Combo box
-* hl_gtk_combo_box_add_text; Add an item to combo box
-* hl_gtk_combo_box_delete; Delete item
-* hl_gtk_combo_box_get_active; Get selected element
-* hl_gtk_chooser_resp_cb; Internal signal handler
-* hl_gtk_chooser_filt_cb; Internal signal handler
-* hl_gtk_widget_add_accelerator; Add an accelerator to a widget
+A collection of procedures to implement higher level creators for
+the gtk-fortran widgets. Some settings and operations are also
+provided for the more intricate widgets.
+
+Many ideas in this module were taken from the pilib gtk<->fortran
+interface.
 
 ### Containers
 
 The high-level interface provides convenience interfaces for:
-
 * Window, the gtk top-level window.
-* Box, Horizontal and vertical boxes to pack widgets. This was added because the
-  gtk_box_pack_start_defaults procedure is removed from GTK3.x
+* Box, Horizontal and vertical boxes to pack widgets. This was added
+  because the gtk_box_pack_start_defaults procedure is removed from GTK3.x
 * Table, a grid layout of widgets
-  Note that the wierd convention where rows comes before columns in sizing
-  tables, but X before Y in adding widgets follows the convention of GTK proper.
+  Note that the weird convention where rows comes before columns in sizing
+  tables, but X before Y in adding widgets follows the convention of
+  GTK proper.
 * Notebook, a tabbed container to pack widgets
+* ScrolledWindow, a scrolled window into which to place another widget.
 
 #### hl_gtk_window_new
 
@@ -184,11 +99,13 @@ The high-level interface provides convenience interfaces for:
 
 </td>
 </tr>
-<tr><td> ABOVE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay on top of others.
+<tr><td> ABOVE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay on top of
+ 		others.
 
 </td>
 </tr>
-<tr><td> BELOW </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay below others.
+<tr><td> BELOW </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make the window stay below
+ 		others.
 
 </td>
 </tr>
@@ -289,12 +206,14 @@ The high-level interface provides convenience interfaces for:
 
 ```fortran
   function hl_gtk_table_new(nrows, ncols, homogeneous, row_spacing, &
-       & col_spacing) result(table)
+       & col_spacing, row_homogeneous, col_homogeneous) result(table)
 
     type(c_ptr) :: table
-    integer(kind=c_int), intent(in) :: nrows, ncols
+    integer(kind=c_int), intent(in), optional :: nrows, ncols
     integer(kind=c_int), intent(in), optional :: homogeneous
     integer(kind=c_int), intent(in), optional :: row_spacing, col_spacing
+    integer(kind=c_int), intent(in), optional :: row_homogeneous,&
+         & col_homogeneous
 
 ```
  Utility interface to create a table container
@@ -305,15 +224,25 @@ The high-level interface provides convenience interfaces for:
 
 </th>
 </tr>
-<tr><td> NROWS </td><td>  c_int </td><td>  required </td><td>  The initial number of rows.
+<tr><td> NROWS </td><td>  c_int </td><td>  optional </td><td>  The initial number of rows.
 
 </td>
 </tr>
-<tr><td> NCOLS </td><td>  c_int </td><td>  required </td><td>  The initial number of columns.
+<tr><td> NCOLS </td><td>  c_int </td><td>  optional </td><td>  The initial number of columns.
 
 </td>
 </tr>
 <tr><td> HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the cells all have the
+ 	same size.
+
+</td>
+</tr>
+<tr><td> ROW_HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the rows all have the
+ 	same size.
+
+</td>
+</tr>
+<tr><td> COL_HOMOGENEOUS </td><td>  boolean </td><td>  optional </td><td>  Whether the columns all have the
  	same size.
 
 </td>
@@ -323,8 +252,16 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr>
 <tr><td> COL_SPACING </td><td>  c_int </td><td>  optional </td><td>  Spacing between columns.
-</td></tr></table>
+</td>
+</tr></table>
 
+ Note
+ This is implemented as a GtkTable for Gtk+2.x and as a GtkGrid for 3.x
+ For 2.x, the ROW and COL_HOMOGENEOUS settings are treated as HOMOGENOUS
+ except that if both are given and their values differ then homogenous is
+ not set.
+ For 3.x the ROW and COL settings take precedence over the common setting.
+ The NROWS and NCOLS arguments are ignored for Gtk+ 3.x
 
 #### hl_gtk_table_attach
 
@@ -386,8 +323,10 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr>
 <tr><td> YOPTS </td><td>  c_int </td><td>  optional </td><td>  Y fill/expand options.
-</td></tr></table>
+</td>
+</tr></table>
 
+ N.B. GTK_SHRINK in the options is ignored in Gtk+ 3.x
 
 #### hl_gtk_table_expand
 
@@ -421,19 +360,22 @@ The high-level interface provides convenience interfaces for:
 
  To set an absolute size, use gtk_table_resize
  directly. Negative NX and/or NY will reduce the table.
+ For Gtk+3.x this is a do-nothing routine.
 
 #### hl_gtk_notebook_new
 
 
 ```fortran
   function hl_gtk_notebook_new(show_tabs, tab_position, popup, &
-       & scrollable, group) result(nbook)
+       & scrollable, group, switch_page, data) result(nbook)
 
     type(c_ptr) :: nbook
     integer(kind=c_int), intent(in), optional :: show_tabs
     integer(kind=c_int), intent(in), optional :: tab_position
     integer(kind=c_int), intent(in), optional :: popup, scrollable
     character(kind=c_char), intent(in), optional, dimension(*), target :: group
+    type(c_funptr), optional :: switch_page
+    type(c_ptr), intent(in), optional :: data
 
 ```
  Convenience function to create a notebook (tabbed) container
@@ -465,6 +407,20 @@ The high-level interface provides convenience interfaces for:
 <tr><td> GROUP </td><td>  string </td><td>  optional </td><td>  A group name for the notebook (needed if you
  		want to drag tabs from one book to another). N.B. For GTK+2,
  		this probably has to be a variable to work.
+
+</td>
+</tr>
+<tr><td> SWITCH_PAGE </td><td>  c_funptr </td><td>  optional </td><td>  A callback to be called when the page
+ 		selection is changed (signal switch-page). Note that this
+
+</td>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+ 		index of that page and the user data.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass the the switch-page callback.
 </td></tr></table>
 
 
@@ -524,6 +480,90 @@ The high-level interface provides convenience interfaces for:
 
  Returns the location at which the tab was added or -1 for failure.
 
+#### hl_gtk_scrolled_window_new
+
+
+```fortran
+  function hl_gtk_scrolled_window_new(hpolicy, vpolicy, &
+       & hsize, vsize, hadjustment, vadjustment) result(win)
+
+    type(c_ptr) :: win
+    integer(kind=c_int), intent(in), optional :: hpolicy, vpolicy
+    integer(kind=c_int), intent(in), optional :: hsize, vsize
+    type(c_ptr), intent(in), optional :: hadjustment, vadjustment
+
+```
+ Create a scrolled window, with convenient settings.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> HPOLICY </td><td>  c_int </td><td>  optional </td><td>  Whether to show the horizontal scrollbar
+ 		default- GTK_POLICY_AUTOMATIC, allowed- any GTK_POLICY_TYPE
+
+</td>
+</tr>
+<tr><td> VPOLICY </td><td>  c_int </td><td>  optional </td><td>  Whether to show the vertical scrollbar
+ 		default- GTK_POLICY_AUTOMATIC, allowed- any GTK_POLICY_TYPE
+
+</td>
+</tr>
+<tr><td> HSIZE </td><td>  c_int </td><td>  optional </td><td>  The size of the window in the horizontal
+ 		direction. 
+
+</td>
+</tr>
+<tr><td> VSIZE </td><td>  c_int </td><td>  optional </td><td>  The size of the window in the vertical
+ 		direction.
+
+</td>
+</tr>
+<tr><td> HADJUSTMENT </td><td>  c_ptr </td><td>  optional </td><td>  An adjustment widget to use in place
+ 		of the automatically generated scrollbar in the horizontal
+ 		direction.
+
+</td>
+</tr>
+<tr><td> VADJUSTMENT </td><td>  c_ptr </td><td>  optional </td><td>  An adjustment widget to use in place
+ 		of the automatically generated scrollbar in the vertical
+ 		direction.
+</td></tr></table>
+
+
+#### hl_gtk_scrolled_window_add
+
+
+```fortran
+  subroutine hl_gtk_scrolled_window_add(win, child, viewport)
+    type(c_ptr), intent(in) :: win, child
+    integer(kind=c_int), intent(in), optional :: viewport
+
+```
+ Add a widget to a scrolled window.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIN </td><td>  c_ptr </td><td>  required </td><td>  The scrolled window.
+
+</td>
+</tr>
+<tr><td> CHILD </td><td>  c_ptr </td><td>  required </td><td>  The widget to insert.
+
+</td>
+</tr>
+<tr><td> VIEWPORT </td><td>  c_int </td><td>  optional </td><td>  Set this to true if the child widget
+ 		requires a viewport between it and the scrolled window.
+ 		Unfortunately I can't see a way to determine automatically
+ 		whether this is needed.
+</td></tr></table>
+
 ### Buttons
 
 Convenience interfaces for regular buttons, checkboxes and radio menus.
@@ -533,7 +573,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 
 ```fortran
   function hl_gtk_button_new(label, clicked, data, tooltip, sensitive, &
-       & accel_key, accel_mods, accel_group, accel_flags) result(but)
+       & accel_key, accel_mods, accel_group, accel_flags, is_markup) result(but)
 
     type(c_ptr) :: but
     character(kind=c_char), dimension(*), intent(in) :: label
@@ -544,6 +584,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
     character(kind=c_char), dimension(*), optional, intent(in) :: accel_key
     integer(kind=c_int), optional, intent(in) :: accel_mods, accel_flags
     type(c_ptr), optional, intent(in) :: accel_group
+    integer(kind=c_int), optional, intent(in) :: is_markup
 
 ```
  Higher-level button
@@ -595,6 +636,42 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 <tr><td> ACCEL_FLAGS </td><td>  c_int </td><td>  optional </td><td>  Flags for the accelerator, if not present
  		then GTK_ACCEL_VISIBLE, is used (to hide the accelerator,
  		use ACCEL_FLAGS=0).
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
+</td></tr></table>
+
+
+#### hl_gtk_button_set_label
+
+
+```fortran
+  subroutine hl_gtk_button_set_label(button, label, is_markup)
+    type(c_ptr), intent(in) :: button
+    character(kind=c_char), dimension(*), intent(in) :: label
+    integer(kind=c_int), intent(in), optional :: is_markup
+
+```
+ Set the label of a button, including using markup.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> BUTTON </td><td>  c_ptr </td><td>  required </td><td>  The button to modify.
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The new label for the button.
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		pango markup.
 </td></tr></table>
 
 
@@ -603,7 +680,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 
 ```fortran
   function hl_gtk_check_button_new(label, toggled, data, tooltip, &
-       & initial_state, sensitive) result(but)
+       & initial_state, sensitive, is_markup) result(but)
 
     type(c_ptr) :: but
     character(kind=c_char), dimension(*), intent(in) :: label
@@ -611,7 +688,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
     integer(kind=c_int), intent(in), optional :: initial_state
-    integer(kind=c_int), intent(in), optional :: sensitive
+    integer(kind=c_int), intent(in), optional :: sensitive, is_markup
 
 ```
  Higher level check box.
@@ -645,6 +722,11 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
 
@@ -653,7 +735,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 
 ```fortran
   function hl_gtk_radio_button_new(group, label, toggled, data, tooltip, &
-       & sensitive) result(but)
+       & sensitive, is_markup) result(but)
 
     type(c_ptr) :: but
     type(c_ptr), intent(inout) :: group
@@ -661,7 +743,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
     type(c_funptr), optional :: toggled
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
-    integer(kind=c_int), intent(in), optional :: sensitive
+    integer(kind=c_int), intent(in), optional :: sensitive, is_markup
 
 ```
  Radio button
@@ -675,7 +757,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 <tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group to which the button belongs.
  		This is an INOUT argument so it must be a variable
  		of type(c_ptr). To start a new group (menu) initialize
- 		the variable to NULL, to add a new button use the value
+ 		the variable to C_NULL_PTR, to add a new button use the value
  		returned from the last call to hl_gtk_radio_button_new. This
  		is the variable which you use to do things like setting the
  		selection.
@@ -701,6 +783,11 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget should initially
  		be sensitive or not.
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
 
@@ -755,19 +842,47 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </td></tr></table>
 
 
+#### hl_gtk_button_set_label_markup
+
+
+```fortran
+  subroutine hl_gtk_button_set_label_markup(but, label)
+    type(c_ptr) :: but
+    character(kind=c_char), dimension(*), intent(in) :: label
+
+```
+ Set a markup label on a button
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> BUT </td><td>  c_ptr </td><td>  required </td><td>  The button to relabel
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The string (with Pango markup) to apply.
+</td>
+</tr></table>
+
+ Normally if the label does not need Pango markup, then
+ gtk_button_set_label can be used.
+
 ### Text Entry
 
 Convenience functions for both single and multiple line text boxes.
 
 The single line is just wrappers for the GtkEntry widget.
 
-The multi line editor is based around the GtkTextView widget family. The HL interface hides
-the text buffer from the user, except in some callbacks where the signal
-is attached to the buffer not the view.
+The multi line editor is based around the GtkTextView widget family.
+The HL interface hides the text buffer from the user, except in some
+callbacks where the signal is attached to the buffer not the view.
 
 If you do need to access the text buffer directly it can be obtained with
-the gtk_text_view_get_buffer function, or it can be returned via the optional
-BUFFER argument to the constructor.
+the gtk_text_view_get_buffer function, or it can be returned via the
+optional BUFFER argument to the constructor.
 
 #### hl_gtk_entry_new
 
@@ -775,20 +890,19 @@ BUFFER argument to the constructor.
 ```fortran
   function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
        & sensitive, changed, data_changed, delete_text, data_delete_text, &
-       & insert_text, data_insert_text, focus_out_event, data_focus_out, &
-       & focus_in_event, data_focus_in) result(entry)
+       & insert_text, data_insert_text, focus_in_event, focus_out_event, &
+       & data_focus_in, data_focus_out) result(entry)
 
     type(c_ptr) :: entry
     integer, intent(in), optional :: len
     integer(c_int), intent(in), optional :: editable
-    type(c_funptr), optional :: activate
+    type(c_funptr), optional :: activate, focus_in_event, focus_out_event
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip, value
     integer(kind=c_int), intent(in), optional :: sensitive
-    type(c_funptr), optional :: changed, delete_text, insert_text, &
-         & focus_out_event, focus_in_event
-    type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text, &
-         & data_focus_out, data_focus_in
+    type(c_funptr), optional :: changed, delete_text, insert_text
+    type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text
+    type(c_ptr), optional :: data_focus_in, data_focus_out
 
 ```
  Higher level text entry box
@@ -855,7 +969,10 @@ BUFFER argument to the constructor.
 </tr>
 <tr><td> DATA_INSERT_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the insert_text
             callback
-</td></tr><tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+
+</td>
+</tr>
+<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
  		signal, this is a GDK event rather than a GTK signal, so the
  		call back is a function of 3 arguments returning gboolean.
 
@@ -916,21 +1033,22 @@ BUFFER argument to the constructor.
 ```fortran
   function hl_gtk_text_view_new(scroll, editable, changed, data_changed, &
        & insert_text, data_insert_text, delete_range, data_delete_range, &
-       & initial_text, sensitive, tooltip, ssize, buffer, focus_out_event, &
-       & data_focus_out, focus_in_event, data_focus_in) result(view)
+       & initial_text, sensitive, tooltip, ssize, buffer, focus_in_event, &
+       & focus_out_event, data_focus_in, data_focus_out) result(view)
 
     type(c_ptr) :: view
     type(c_ptr), intent(out), optional :: scroll
     integer(kind=c_int), intent(in), optional :: editable
     type(c_funptr), optional :: changed, insert_text, delete_range
     type(c_ptr), optional :: data_changed, data_insert_text, data_delete_range
-    character(len=*), dimension(:), intent(in), optional :: initial_text
+    character(kind=c_char, len=*), dimension(:), intent(in), &
+         & optional :: initial_text
     integer(kind=c_int), intent(in), optional :: sensitive
     character(kind=c_char), dimension(*), optional :: tooltip
     integer(kind=c_int), dimension(:), optional :: ssize
     type(c_ptr), intent(out), optional :: buffer
-    type(c_funptr), optional :: focus_out_event, focus_in_event
-    type(c_ptr), optional :: data_focus_out, data_focus_in
+    type(c_funptr), optional :: focus_in_event, focus_out_event
+    type(c_ptr), optional :: data_focus_in, data_focus_out
 
 ```
  A multiline text edit widget
@@ -942,9 +1060,10 @@ BUFFER argument to the constructor.
 </th>
 </tr>
 <tr><td> SCROLL </td><td>  c_ptr </td><td>  optional </td><td>  A scrolled window in which the text editor
- 		is placed. If it is present, then it must be used used for packing the
- 		widget into your application. If it is not used, then scroll bars
- 		will not be added if the text goes beyond the edge of the box.
+ 		is placed. If it is present, then it must be used used for
+ 		packing the widget into your application. If it is not used,
+ 		then scroll bars will not be added if the text goes beyond
+ 		the edge of the box.
 
 </td>
 </tr>
@@ -975,7 +1094,8 @@ BUFFER argument to the constructor.
 
 </td>
 </tr>
-<tr><td> DATA_DELETE_RANGE </td><td>  c_ptr </td><td>  optional </td><td>  User data for the delete-range callback.
+<tr><td> DATA_DELETE_RANGE </td><td>  c_ptr </td><td>  optional </td><td>  User data for the delete-range
+ 		callback.
 
 </td>
 </tr>
@@ -998,8 +1118,10 @@ BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> BUFFER </td><td>  c_ptr </td><td>  optional </td><td>  Variable to return the buffer pointer
+
 </td>
-</tr><tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+</tr>
+<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
  		signal, this is a GDK event rather than a GTK signal, so the
  		call back is a function of 3 arguments returning gboolean.
 
@@ -1367,15 +1489,14 @@ BUFFER argument to the constructor.
 
 These functions attempt to hide some of the complexity of the GtkTreeView
 system of widgets and object, while still allowing the main functionality
-to be accessed. Only "text" displays are supported.
+to be accessed. Only "text" displays (this includes numeric values) are
+supported.
 
-There are three types.
-1. listn; A multi-column flat list. At present, there
-is no support for determining selected columns, or for editing the cell
-contents, because to date I've not been able to decipher the documentation
-on how to do it.
-2. list1; A single-column flat list, that allows only string values. (This is
-   now implemented nbby calls to the corresponding listn routines).
+There are three types of list and tree supported.
+1. listn; A multi-column flat list.
+2. list1; A single-column flat list, that allows only string values.
+   (This is now implemented by calls to the corresponding listn routines).
+   Editability is not available for list1.
 3. tree; A tree view (similar to listn but with child rows).
 
 #### hl_gtk_listn_new
@@ -1495,7 +1616,8 @@ on how to do it.
 <tr><td> EDITED </td><td>  f_funptr </td><td>  optional </td><td>  An alternative callback for the "edited"
  		signal on edited cells. N.B. Only a single callback can be set
  		if different actions are needed for different columns,
- 		you must use the column number inside the callback.
+ 		you must use the column number inside the callback. See
+ 		hl_gtk_listn_edit_cb for how to access the column numbers.
 
 </td>
 </tr>
@@ -1659,8 +1781,8 @@ on how to do it.
 
 </td>
 </tr>
-<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or < 0 is clear
- selection)
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or less than 0 is
+ 		 clear selection)
 </td></tr></table>
 
 
@@ -1940,11 +2062,8 @@ on how to do it.
 </td>
 </tr>
 <tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
-
-</td>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
- 		details). Omit or set to FNULL to remove a function.
+ 		to do the rendering (see GtkTreeCellDataFunc, for
+ 		details). Omit or set to C_NULL_FUNPTR to remove a function.
 
 </td>
 </tr>
@@ -2144,7 +2263,8 @@ on how to do it.
 
 </td>
 </tr>
-<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or < 0 is clear selection)
+<tr><td> ROW </td><td>  c_int </td><td>  optional </td><td>  The row to select (absent or .lt. 0
+ 		is clear selection)
 </td></tr></table>
 
 
@@ -2348,11 +2468,8 @@ on how to do it.
 </td>
 </tr>
 <tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
-
-</td>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
- 		details). Omit or set to FNULL to remove a function.
+ 		to do the rendering (see GtkTreeCellDataFunc, for
+ 		details). Omit or set to C_NULL_FUNPTR to remove a function.
 
 </td>
 </tr>
@@ -2599,8 +2716,8 @@ on how to do it.
 
 </td>
 </tr>
-<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
- 		ignored
+<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is given then TREE is
+ 		ignored)
 </td>
 </tr></table>
 
@@ -2639,8 +2756,8 @@ on how to do it.
 
 </td>
 </tr>
-<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is givem then TREE is
- 		ignored
+<tr><td> MODEL </td><td>  c_ptr </td><td>  optional </td><td>  The tree model (if this is given then TREE is
+ 		ignored)
 </td></tr></table>
 
 
@@ -2893,11 +3010,8 @@ on how to do it.
 </td>
 </tr>
 <tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
-
-</td>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
- 		details). Omit or set to FNULL to remove a function.
+ 		to do the rendering (see GtkTreeCellDataFunc, for
+ 		details). Omit or set to C_NULL_FUNPTR to remove a function.
 
 </td>
 </tr>
@@ -2907,7 +3021,6 @@ on how to do it.
 </tr>
 <tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
 </td></tr></table>
-
 
 ### Pulldown Menu
 
@@ -2940,13 +3053,15 @@ Implements the GtkMenuBar menu system.
 
 
 ```fortran
-  function hl_gtk_menu_submenu_new(menu, label, tooltip, pos) result(submenu)
+  function hl_gtk_menu_submenu_new(menu, label, tooltip, pos, is_markup) &
+       & result(submenu)
 
     type(c_ptr) :: submenu
     type(c_ptr) :: menu
     character(kind=c_char), dimension(*), intent(in) :: label
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
-    integer(kind=c_int), optional :: pos
+    integer(kind=c_int), intent(in), optional :: pos
+    integer(kind=c_int), intent(in), optional :: is_markup
 
 ```
  Make a submenu node
@@ -2971,6 +3086,11 @@ Implements the GtkMenuBar menu system.
 </tr>
 <tr><td> POS </td><td>  integer </td><td>  optional </td><td>  The position at which to insert the item
  		(omit to append)
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
 
@@ -2980,7 +3100,7 @@ Implements the GtkMenuBar menu system.
 ```fortran
   function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, &
        & pos, tearoff, sensitive, accel_key, accel_mods, accel_group, &
-       & accel_flags) result(item)
+       & accel_flags, is_markup) result(item)
 
     type(c_ptr) ::  item
     type(c_ptr) :: menu
@@ -2988,12 +3108,13 @@ Implements the GtkMenuBar menu system.
     type(c_funptr), optional :: activate
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
-    integer(kind=c_int), optional :: pos
-    integer(kind=c_int), optional :: tearoff, sensitive
+    integer(kind=c_int), intent(in), optional :: pos
+    integer(kind=c_int), intent(in), optional :: tearoff, sensitive
     character(kind=c_char), dimension(*), optional, intent(in) :: accel_key
     integer(kind=c_int), optional, intent(in) :: accel_mods, accel_flags
     type(c_ptr), optional, intent(in) :: accel_group
-    
+    integer(kind=c_int), intent(in), optional :: is_markup
+
 ```
  Make a menu item or separator
 
@@ -3058,6 +3179,11 @@ Implements the GtkMenuBar menu system.
 <tr><td> ACCEL_FLAGS </td><td>  c_int </td><td>  optional </td><td>  Flags for the accelerator, if not present
  		then GTK_ACCEL_VISIBLE, is used (to hide the accelerator,
  		use ACCEL_FLAGS=0).
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
 
@@ -3066,7 +3192,7 @@ Implements the GtkMenuBar menu system.
 
 ```fortran
   function hl_gtk_check_menu_item_new(menu, label, toggled, data, &
-       & tooltip, pos, initial_state, sensitive)  result(item)
+       & tooltip, pos, initial_state, sensitive, is_markup)  result(item)
 
     type(c_ptr) ::  item
     type(c_ptr) :: menu
@@ -3074,9 +3200,9 @@ Implements the GtkMenuBar menu system.
     type(c_funptr), optional :: toggled
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
-    integer(kind=c_int), optional :: pos
-    integer(kind=c_int), optional :: initial_state
-    integer(kind=c_int), optional :: sensitive
+    integer(kind=c_int), optional, intent(in) :: pos
+    integer(kind=c_int), optional, intent(in) :: initial_state
+    integer(kind=c_int), optional, intent(in) :: sensitive, is_markup
 
 ```
  Make a menu item or separator
@@ -3119,6 +3245,11 @@ Implements the GtkMenuBar menu system.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
  		insensitive state.
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
 
@@ -3127,16 +3258,17 @@ Implements the GtkMenuBar menu system.
 
 ```fortran
   function hl_gtk_radio_menu_item_new(group, menu, label, toggled, data, &
-       & tooltip, pos, sensitive)  result(item)
+       & tooltip, pos, sensitive, is_markup)  result(item)
 
-    type(c_ptr) ::  group, item
-    type(c_ptr) :: menu
+    type(c_ptr) :: item
+    type(c_ptr), intent(inout) ::  group
+    type(c_ptr), intent(in) :: menu
     character(kind=c_char), dimension(*), intent(in) :: label
     type(c_funptr), optional :: toggled
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
-    integer(kind=c_int), optional :: pos
-    integer(kind=c_int), optional :: sensitive
+    integer(kind=c_int), optional, intent(in) :: pos
+    integer(kind=c_int), optional, intent(in) :: sensitive, is_markup
 
 ```
  Make a menu item or separator
@@ -3147,7 +3279,7 @@ Implements the GtkMenuBar menu system.
 
 </th>
 </tr>
-<tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group for the radio item (NULL for a
+<tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group for the radio item (C_NULL_PTR for a
  		new group).
 
 </td>
@@ -3180,10 +3312,68 @@ Implements the GtkMenuBar menu system.
 </tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
  		insensitive state.
+
+</td>
+</tr>
+<tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
+ 		Pango markup.
 </td></tr></table>
 
+
+#### hl_gtk_radio_menu_group_set_select
+
+
+```fortran
+  subroutine hl_gtk_radio_menu_group_set_select(group, index)
+    type(c_ptr), intent(in) :: group
+    integer(kind=c_int), intent(in) :: index
+
+```
+ Set the indexth button of a radio menu group
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> GROUP </td><td>  c_ptr </td><td>  required </td><td>  The group of the last button added to
+ 		the radio menu
+
+</td>
+</tr>
+<tr><td> INDEX </td><td>  integer </td><td>  required </td><td>  The index of the button to set
+ 		(starting from the first as 0).
 </td></tr></table>
 
+
+#### hl_gtk_menu_item_set_label_markup
+
+
+```fortran
+  subroutine hl_gtk_menu_item_set_label_markup(item, label)
+    type(c_ptr) :: item
+    character(kind=c_char), dimension(*), intent(in) :: label
+
+```
+ Set a markup label on a menu item
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ITEM </td><td>  c_ptr </td><td>  required </td><td>  The menu item to relabel
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The string (with Pango markup) to apply.
+</td>
+</tr></table>
+
+ Normally if the label does not need Pango markup, then
+ gtk_menu_item_set_label can be used.
 
 ### Progress Bar
 
@@ -3255,7 +3445,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar_set
+ hl_gtk_progress_bar
 
 #### hl_gtk_progress_bar_set_ii
 
@@ -3266,10 +3456,21 @@ make a bar display "n of m" as well as the usual fraction.
     type(c_ptr) :: bar
     integer(kind=c_int) :: val, maxv
     integer(kind=c_int), optional :: string
-    character(len=*), intent(in), optional:: text
 ```
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+    character(len=*), intent(in), optional:: text
+    real(kind=c_double) :: frac
+    character(len=50) :: sval
+
  Set the value of a progress bar (n of m)
+</td>
+</tr></table>
 
 
 <table>
@@ -3298,333 +3499,8 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar_set
+ hl_gtk_progress_bar
 
-### Dialogue
-
-The message dialogue provided is here because, the built-in message
-dialogue GtkMessageDialog cannot be created without calling variadic
-functions which are not compatible with Fortran, therefore this is
-based around the plain GtkDialog family.
-
-#### hl_gtk_message_dialog_show
-
-
-```fortran
-  function hl_gtk_message_dialog_show(message, button_set, title, type, &
-       & parent) result(resp)
-
-    integer(kind=c_int) :: resp
-    character(len=*), dimension(:), intent(in) :: message
-    integer(kind=c_int), intent(in) :: button_set
-    character(kind=c_char), dimension(*), intent(in), optional :: title
-    integer(kind=c_int), intent(in), optional :: type
-    type(c_ptr), intent(in), optional :: parent
-
-```
- A DIY version of the message dialogue, needed because both creators
- for the built in one are variadic and so not callable from Fortran.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> MESSAGE </td><td>  string(n) </td><td>  required </td><td>  The message to display. Since this is
- 		a string array, the CNULL terminations are provided internally
-
-</td>
-</tr>
-<tr><td> BUTTON_SET </td><td>  integer </td><td>  required </td><td>  The set of buttons to display
-
-</td>
-</tr>
-<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
-
-</td>
-</tr>
-<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  Message type (a GTK_MESSAGE_ value)
-
-</td>
-</tr>
-<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent for the dialogue.
-</td>
-</tr></table>
-
- The return value is the response code, not the widget.
-
-### File Choosers
-
-hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
-and its GtkFileChooser options in a convenient package.
-
-hl_gtk_file_chooser_show implements a more general chooser dialogue
-via the file_chooser_widget (file_choose_dialog only has variadic
-constructors).
-
-Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
-(e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
-the presence or absence of a '/' character. Each filter is a
-comma-separated list, which may contain any mixture of patterns and mime
-types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
-the filter specification is used as the name.
-
-#### hl_gtk_file_chooser_button_new
-
-
-```fortran
-  function hl_gtk_file_chooser_button_new(directory, title, &
-       & width, show_hidden, &
-       & initial_folder, initial_file, filter, filter_name, file_set, &
-       & data, sensitive, tooltip) result(cbutton)
-
-    type(c_ptr) :: cbutton
-    integer(kind=c_int), intent(in), optional :: directory
-    character(kind=c_char), dimension(*), optional, intent(in) :: title
-    integer(kind=c_int), intent(in), optional :: width
-    integer(kind=c_int), intent(in), optional :: show_hidden
-    character(kind=c_char), dimension(*), optional, intent(in) :: initial_folder, initial_file
-    character(len=*), dimension(:), intent(in), optional :: filter
-    character(len=*), dimension(:), optional, intent(in) :: filter_name
-    type(c_funptr), optional :: file_set
-    type(c_ptr), optional :: data
-    integer(kind=c_int), intent(in), optional :: sensitive
-    character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
-
-```
- Bundled file chooser button
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories rather
- 		than files.
-
-</td>
-</tr>
-<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  A title for the button.
-
-</td>
-</tr>
-<tr><td> WIDTH </td><td>  c_int </td><td>  optional </td><td>  A maximum number of characters to show.
-
-</td>
-</tr>
-<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to display hidden files.
-
-</td>
-</tr>
-<tr><td> INITIAL_FOLDER </td><td>  string </td><td>  optional </td><td>  Use to start the search other than
- 		in the current directory.
-
-</td>
-</tr>
-<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  An initial file selection.
-
-</td>
-</tr>
-<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>  An initial list of filename patterns to
- 		allow. Each filter is a comma-separated list.
-
-</td>
-</tr>
-<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters.
-
-</td>
-</tr>
-<tr><td> FILE_SET </td><td>  f_funptr </td><td>  optional </td><td>  The callback routine for the "file-set"
- 		signal.
-
-</td>
-</tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the file_Set callback.
-
-</td>
-</tr>
-<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
- 		insensitive state.
-
-</td>
-</tr>
-<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
- 		held over the widget.
-</td></tr></table>
-
-
-#### hl_gtk_file_chooser_show
-
-
-```fortran
-  function hl_gtk_file_chooser_show(files, cdir, directory, create, &
-       & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
-       & initial_dir, initial_file, filter, filter_name, parent, all, &
-       & wsize, edit_filters) result(isel)
-
-    integer(kind=c_int) :: isel
-    character(len=*), dimension(:), intent(out), allocatable :: files
-    character(len=*), intent(out), optional :: cdir
-    integer(kind=c_int), intent(in), optional :: directory, create, multiple
-    integer(kind=c_int), intent(in), optional :: allow_uri, show_hidden
-    integer(kind=c_int), intent(in), optional :: confirm_overwrite
-    character(kind=c_char), dimension(*), intent(in), optional :: title, initial_dir, initial_file
-    character(len=*), dimension(:), intent(in), optional :: filter
-    character(len=*), dimension(:), intent(in), optional :: filter_name
-    type(c_ptr), intent(in), optional :: parent
-    integer(kind=c_int), intent(in), optional :: all
-    integer(kind=c_int), intent(in), dimension(2), optional :: wsize
-    integer(kind=c_int), intent(in), optional :: edit_filters
-
-```
- Create and show a file chooser widget.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> FILES </td><td>  string() </td><td>  required </td><td>  The file or files selected.
-
-</td>
-</tr>
-<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
-
-</td>
-</tr>
-<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
- 		instead of files.
-
-</td>
-</tr>
-<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
-
-</td>
-</tr>
-<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
- 		multiple files.
-
-</td>
-</tr>
-<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
-
-</td>
-</tr>
-<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
-
-</td>
-</tr>
-<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
- 		confirmation of an overwrite (only used if CREATE
- 		is TRUE).
-
-</td>
-</tr>
-<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
-
-</td>
-</tr>
-<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
- 		of the current directory.
-
-</td>
-</tr>
-<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
-
-</td>
-</tr>
-<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
- 		may either be patterns or mime types. Each filter is a
- 		comma-separated list of patterns
-
-</td>
-</tr>
-<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
-
-</td>
-</tr>
-<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
-
-</td>
-</tr>
-<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
-
-</td>
-</tr>
-<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
-
-</td>
-</tr>
-<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
- 		to add extra filters.
-</td>
-</tr></table>
-
- Returns TRUE if one or more files was selected, FALSE otherwise.
-
-#### hl_gtk_chooser_resp_cb
-
-
-```fortran
-  subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
-
-    type(c_ptr), value :: dialog
-    integer(c_int), value :: response
-    type(c_ptr), value :: gdata
-
-```
- Callback for the "response" signal of the chooser
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DIALOG </td><td>  c_ptr </td><td>  required </td><td>  The dialog sending the response
-
-</td>
-</tr>
-<tr><td> RESPONSE </td><td>  c_int </td><td>  required </td><td>  The response code.
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
-</td>
-</tr></table>
-
- The application developer should never need to use this routine directly.
-
-#### hl_gtk_chooser_filt_cb
-
-
-```fortran
-  subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
-
-    type(c_ptr), value :: widget
-    type(c_ptr), value :: gdata
-
-```
- Callback for the new filter entry.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget sending the signal
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
-</td>
-</tr></table>
-
- The application developer should never need to use this routine directly.
 
 ### Sliders and Spin buttons
 
@@ -3903,11 +3779,10 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
-
-**Note** overloading requires that the interface be distinguishable by its
+ **Note** This routine is not a generic interface as
+ overloading requires that the interface be distinguishable by its
  required arguments, and it seems less annoying to have to convert to
  doubles or use a separate call than to specify an unchanged bound.
-
 
 #### hl_gtk_slider_set_range_int
 
@@ -3938,18 +3813,18 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
-
-**Note** overloading requires that the interface be distinguishable by its
+ **Note** This routine is not a generic interface as
+ overloading requires that the interface be distinguishable by its
  required arguments, and it seems less annoying to use a separate
  call than to specify an unchanged bound.
-
 
 #### hl_gtk_spin_button_flt_new
 
 
 ```fortran
   function hl_gtk_spin_button_flt_new(vmin, vmax, step, initial_value, &
-       & value_changed, data, digits, sensitive, tooltip, wrap) &
+       & value_changed, data, digits, sensitive, tooltip, wrap, &
+       & focus_in_event, focus_out_event, data_focus_in, data_focus_out) &
        & result(spin_button)
 
     type(c_ptr) :: spin_button
@@ -3961,6 +3836,8 @@ interfaces are very similar, which is why they are grouped together here.
     integer(kind=c_int), optional, intent(in) :: sensitive
     character(len=*), intent(in), optional:: tooltip ! NB the C-type confuses generic interfaces.
     integer(kind=c_int), intent(in), optional :: wrap
+    type(c_funptr), optional :: focus_in_event, focus_out_event
+    type(c_ptr), optional :: data_focus_in, data_focus_out
 
 ```
  Floating point version of a spin_button
@@ -4011,6 +3888,28 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
  		exceeded
+
+</td>
+</tr>
+<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
+ 		callback
+
+</td>
+</tr>
+<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
+ 		callback
 </td>
 </tr></table>
 
@@ -4022,7 +3921,9 @@ interfaces are very similar, which is why they are grouped together here.
 
 ```fortran
   function hl_gtk_spin_button_int_new(imin, imax, initial_value, &
-       & value_changed, data, sensitive, tooltip, wrap) result(spin_button)
+       & value_changed, data, sensitive, tooltip, wrap, &
+       & focus_in_event, focus_out_event, data_focus_in, data_focus_out) &
+       & result(spin_button)
 
     type(c_ptr) :: spin_button
     integer(kind=c_int), intent(in) :: imin, imax
@@ -4032,9 +3933,11 @@ interfaces are very similar, which is why they are grouped together here.
     integer(kind=c_int), optional, intent(in) :: sensitive
     character(len=*), intent(in), optional:: tooltip ! NB the C-type confuses generic interfaces.
     integer(kind=c_int), intent(in), optional :: wrap
+    type(c_funptr), optional :: focus_in_event, focus_out_event
+    type(c_ptr), optional :: data_focus_in, data_focus_out
 
 ```
- Floating point version of a spin_button
+ Integer version of a spin_button
 
 
 <table>
@@ -4074,6 +3977,28 @@ interfaces are very similar, which is why they are grouped together here.
 </tr>
 <tr><td> WRAP </td><td>  boolean </td><td>  optional </td><td>  If set to TRUE then wrap around if limit is
  		exceeded
+
+</td>
+</tr>
+<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
+ 		callback
+
+</td>
+</tr>
+<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
+ 		signal, this is a GDK event rather than a GTK signal, so the
+ 		call back is a function of 3 arguments returning gboolean.
+
+</td>
+</tr>
+<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
+ 		callback
 </td>
 </tr></table>
 
@@ -4159,7 +4084,8 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
- This is usually accessed via the generic interface hl_gtk_spin_button_set_value
+ This is usually accessed via the generic interface
+ hl_gtk_spin_button_set_value
 
 #### hl_gtk_spin_button_set_range
 
@@ -4190,11 +4116,10 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
-
- **Note** Overloading requires that the interface be distinguishable by its
+ **Note** This routine is not a generic interface as
+ overloading requires that the interface be distinguishable by its
  required arguments, and it seems less annoying to have to convert to
  doubles or use a separate call than to specify an unchanged bound.
-
 
 #### hl_gtk_spin_button_set_range_int
 
@@ -4225,10 +4150,10 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
- **Note** Overloading requires that the interface be distinguishable by its
+ **Note** This routine is not a generic interface as
+ overloading requires that the interface be distinguishable by its
  required arguments, and it seems less annoying to use a separate
  call than to specify an unchanged bound.
-
 
 ### ComboBox
 
@@ -4387,6 +4312,401 @@ is adequate for the vast majority of uses.
 <tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
 </td></tr></table>
 
+
+### Dialogue
+
+The message dialogue provided is here because, the built-in message
+dialogue GtkMessageDialog cannot be created without calling variadic
+functions which are not compatible with Fortran, therefore this is
+based around the plain GtkDialog family.
+
+#### hl_gtk_message_dialog_show
+
+
+```fortran
+  function hl_gtk_message_dialog_show(message, button_set, title, type, &
+       & parent) result(resp)
+
+    integer(kind=c_int) :: resp
+    character(len=*), dimension(:), intent(in) :: message
+    integer(kind=c_int), intent(in) :: button_set
+    character(kind=c_char), dimension(*), intent(in), optional :: title
+    integer(kind=c_int), intent(in), optional :: type
+    type(c_ptr), intent(in), optional :: parent
+
+```
+ A DIY version of the message dialogue, needed because both creators
+ for the built in one are variadic and so not callable from Fortran.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> MESSAGE </td><td>  string(n) </td><td>  required </td><td>  The message to display. Since this is
+ 		a string array, the C_NULL_CHAR terminations are provided
+ 		internally
+
+</td>
+</tr>
+<tr><td> BUTTON_SET </td><td>  integer </td><td>  required </td><td>  The set of buttons to display
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  Message type (a GTK_MESSAGE_ value)
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent for the dialogue.
+</td>
+</tr></table>
+
+ The return value is the response code, not the widget.
+
+### File Choosers
+
+hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
+and its GtkFileChooser options in a convenient package.
+
+hl_gtk_file_chooser_show implements a more general chooser dialogue
+via the file_chooser_widget (file_choose_dialog only has variadic
+constructors).
+
+Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
+(e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
+the presence or absence of a '/' character. Each filter is a
+comma-separated list, which may contain any mixture of patterns and mime
+types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
+the filter specification is used as the name.
+
+#### hl_gtk_file_chooser_button_new
+
+
+```fortran
+  function hl_gtk_file_chooser_button_new(directory, title, &
+       & width, show_hidden, initial_dir, current, &
+       & initial_folder, initial_file, filter, filter_name, file_set, &
+       & data, sensitive, tooltip) result(cbutton)
+
+    type(c_ptr) :: cbutton
+    integer(kind=c_int), intent(in), optional :: directory
+    character(kind=c_char), dimension(*), optional, intent(in) :: title
+    integer(kind=c_int), intent(in), optional :: width
+    integer(kind=c_int), intent(in), optional :: show_hidden, current
+    character(kind=c_char), dimension(*), optional, intent(in) :: &
+         & initial_folder, initial_file, initial_dir
+    character(len=*), dimension(:), intent(in), optional :: filter
+    character(len=*), dimension(:), optional, intent(in) :: filter_name
+    type(c_funptr), optional :: file_set
+    type(c_ptr), optional :: data
+    integer(kind=c_int), intent(in), optional :: sensitive
+    character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
+
+```
+ Bundled file chooser button
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories rather
+ 		than files.
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  A title for the button.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  c_int </td><td>  optional </td><td>  A maximum number of characters to show.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to display hidden files.
+
+</td>
+</tr>
+<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Use to start the search other than
+ 		in the current directory. (INITIAL_FOLDER is a deprecated
+ 		alias).
+
+</td>
+</tr>
+<tr><td> CURRENT </td><td>  boolean </td><td>  optional </td><td>  Use to force start in current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  An initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>  An initial list of filename patterns to
+ 		allow. Each filter is a comma-separated list.
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters.
+
+</td>
+</tr>
+<tr><td> FILE_SET </td><td>  f_funptr </td><td>  optional </td><td>  The callback routine for the "file-set"
+ 		signal.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the file_Set callback.
+
+</td>
+</tr>
+<tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
+ 		insensitive state.
+
+</td>
+</tr>
+<tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
+ 		held over the widget.
+</td></tr></table>
+
+
+#### hl_gtk_file_chooser_show
+
+
+```fortran
+  function hl_gtk_file_chooser_show(files, cdir, directory, create, &
+       & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
+       & initial_dir, current, initial_file, filter, filter_name, parent, &
+       & all, wsize, edit_filters) result(isel)
+
+    integer(kind=c_int) :: isel
+    character(len=*), dimension(:), intent(out), allocatable :: files
+    character(len=*), intent(out), optional :: cdir
+    integer(kind=c_int), intent(in), optional :: directory, create, multiple
+    integer(kind=c_int), intent(in), optional :: allow_uri, show_hidden
+    integer(kind=c_int), intent(in), optional :: confirm_overwrite
+    character(kind=c_char), dimension(*), intent(in), optional :: title, initial_dir, initial_file
+    integer(kind=c_int), intent(in), optional :: current
+    character(len=*), dimension(:), intent(in), optional :: filter
+    character(len=*), dimension(:), intent(in), optional :: filter_name
+    type(c_ptr), intent(in), optional :: parent
+    integer(kind=c_int), intent(in), optional :: all
+    integer(kind=c_int), intent(in), dimension(2), optional :: wsize
+    integer(kind=c_int), intent(in), optional :: edit_filters
+
+```
+ Create and show a file chooser widget.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> FILES </td><td>  string() </td><td>  required </td><td>  The file or files selected.
+
+</td>
+</tr>
+<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
+
+</td>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
+ 		instead of files.
+
+</td>
+</tr>
+<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
+ 		multiple files.
+
+</td>
+</tr>
+<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
+
+</td>
+</tr>
+<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
+ 		confirmation of an overwrite (only used if CREATE
+ 		is TRUE).
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
+ 		of the current directory.
+
+</td>
+</tr>
+<tr><td> CURRENT </td><td>  boolean </td><td>  optional </td><td>  Use to force start in current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
+ 		may either be patterns or mime types. Each filter is a
+ 		comma-separated list of patterns
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
+
+</td>
+</tr>
+<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
+
+</td>
+</tr>
+<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
+
+</td>
+</tr>
+<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to proves an entry window
+ 		to add extra filters.
+</td>
+</tr></table>
+
+ Returns TRUE if one or more files was selected, FALSE otherwise.
+
+#### hl_gtk_chooser_resp_cb
+
+
+```fortran
+  subroutine hl_gtk_chooser_resp_cb(dialog, response, gdata) bind(c)
+
+    type(c_ptr), value :: dialog
+    integer(c_int), value :: response
+    type(c_ptr), value :: gdata
+
+```
+ Callback for the "response" signal of the chooser
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DIALOG </td><td>  c_ptr </td><td>  required </td><td>  The dialog sending the response
+
+</td>
+</tr>
+<tr><td> RESPONSE </td><td>  c_int </td><td>  required </td><td>  The response code.
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
+
+#### hl_gtk_chooser_filt_cb
+
+
+```fortran
+  subroutine hl_gtk_chooser_filt_cb(widget, gdata) bind(c)
+
+    type(c_ptr), value :: widget
+    type(c_ptr), value :: gdata
+
+```
+ Callback for the new filter entry.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget sending the signal
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data used to return a select/cancel value
+</td>
+</tr></table>
+
+ The application developer should never need to use this routine directly.
+
+
+### Misc utility functions
+
+Assorted functions and subroutines that don't fit anywhere else.
+
+#### hl_gtk_bin_set_label_markup
+
+
+```fortran
+  subroutine hl_gtk_bin_set_label_markup(widget, label)
+    type(c_ptr) :: widget
+    character(kind=c_char), dimension(*), intent(in) :: label
+
+```
+ Add a markup label to a button or menu item.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget to update.
+
+</td>
+</tr>
+<tr><td> LABEL </td><td>  string </td><td>  required </td><td>  The new label string.
+</td></tr></table>
+
+
+#### hl_gtk_separator_new
+
+
+```fortran
+  function hl_gtk_separator_new(vertical) result(spacer)
+    type(c_ptr) :: spacer
+    integer(kind=c_int), intent(in), optional :: vertical
+
+```
+ A Version-independent separator.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> HORIZONTAL </td><td>  boolean  </td><td>  optional  </td><td>  Set to TRUE to make
+ 		a vertical separator.
+</td></tr></table>
+
+
+### Accelerator
+
+A convenience function to add an accelerator to a widget (button or
+menu item). 
 
 #### hl_gtk_widget_add_accelerator
 
