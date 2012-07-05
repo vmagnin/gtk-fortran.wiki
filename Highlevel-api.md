@@ -3449,28 +3449,16 @@ make a bar display "n of m" as well as the usual fraction.
 
 #### hl_gtk_progress_bar_set_ii
 
-
 ```fortran
   subroutine hl_gtk_progress_bar_set_ii(bar, val, maxv, string, text)
 
     type(c_ptr) :: bar
     integer(kind=c_int) :: val, maxv
     integer(kind=c_int), optional :: string
-```
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
     character(len=*), intent(in), optional:: text
-    real(kind=c_double) :: frac
-    character(len=50) :: sval
 
+```
  Set the value of a progress bar (n of m)
-</td>
-</tr></table>
 
 
 <table>
@@ -3499,8 +3487,7 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar
-
+ hl_gtk_progress_bar_set
 
 ### Sliders and Spin buttons
 
