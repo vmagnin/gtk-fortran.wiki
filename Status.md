@@ -12,8 +12,15 @@ July 27, 2012
 * nb_variadic functions = 88
 
 
-##GTK+ 3.4.2
-coming soon...
+##GTK+ 3.4.2, GLib 2.32.3
+July 27, 2012
+
+* nb_files scanned = 600
+* nb_generated_interfaces = 8708
+* nb_type_errors = 774
+* nb_errors (others) = 275
+* nb_lines treated = 23909
+* nb_variadic functions = 89
 
 
 ##GTK+ 2.24.6
