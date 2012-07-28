@@ -6,8 +6,15 @@ This page presents the current gtk-fortran status.
 coming soon...
 
 ##GTK+ 3.4.2
+July 27, 2012
 
-coming soon...
+* nb_files scanned = 571
+* nb_generated_interfaces = 9119
+* nb_type_errors = 383
+* nb_errors (others) = 325
+* nb_lines treated = 24980
+* nb_variadic functions = 88
+
 
 ##GTK+ 2.24.6
 October 13, 2011
