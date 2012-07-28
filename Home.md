@@ -19,7 +19,7 @@ More [[Screenshots]].
 * 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
 * 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
 * 04-19-2011: Added Wiki page documenting `gtk-sup.f90` [[Supplementary routines]]
-* 04-19-2011: gtk-fortran is now listed on the [GTK+ Language Bindings](http://www.gtk.org/language-bindings.html) page.
+* 04-19-2011: gtk-fortran is now listed on the [GTK+ Language Bindings](http://www.gtk.org/language-bindings.php) page.
 
 [[Older news]]
 
