@@ -19,12 +19,29 @@ For most Linux distributions, plplot is distributed as a number of packages (the
 
 The `cmake` scripts for gtk-fortran include a search for plplot's libraries and Fortran module files. If these are found, then the interface module and the examples will be build (Unless you explicitly prevent it by adding the `-D EXCLUDE_PLPLOT=Y` option to `cmake`.
 
-The examples and module have mainly been tested using plplot version 5.9.9, but it is possible to get them to work with 5.9.7 by uncommenting the commented-out definitions in `plplot_extra.f90`. Version 5.9.5 (which is the version in Ubuntu 11.10) lacks a number of features needed to use the external cairo driver effectively.
+The examples and module have mainly been tested using plplot version 5.9.9. Version 5.9.5 (which is the version in Ubuntu 11.10) lacks a number of features needed to use the external cairo driver effectively.
+
 ### The interface module.
 
 Correctly configuring plplot's external cairo driver requires the use of the low-level `pl_cmd` routine to connect the cairo context to the driver. This routine is not available to the Fortran95 binding of plplot (at least in part because it requires Fortran 2003's c-binding capabilities, and also until gtk-fortran no-one had used cairo surfaces and contexts explicitly from Fortran). 
 
 The module `plplot_extra` provides an interface to the `pl_cmd` routine and also mnemonic definitions of the command codes.
+
+### Plplot 5.9.7
+
+In plplot 5.9.7 a number of definitions are missing from the Fortran modules which prevent some of the examples from building. In this case the following lines in plplot_extra.f90 should be uncommented:
+````fortran
+  integer, parameter :: DRAW_LINEX = 1
+  integer, parameter :: DRAW_LINEY = 2
+  integer, parameter :: DRAW_LINEXY = 3
+  integer, parameter :: MAG_COLOR = 4
+  integer, parameter :: BASE_CONT = 8
+  integer, parameter :: TOP_CONT = 16
+  integer, parameter :: SURF_CONT = 32
+  integer, parameter :: DRAW_SIDES = 64
+  integer, parameter :: FACETED = 128
+  integer, parameter :: MESH = 256
+````
 
 ## The examples
 
@@ -37,11 +54,12 @@ Four examples from the plplot examples page have been adapted to work within gtk
 
 ## Elements of a plplot + gtk-fortran program
 
-In the following section we will break down the first plplot example.
+In the following section we will highlight the key features of the first plplot example.
 
 ### Globals
 
 These variables are shared by all of the other modules and the main program.
+
 ````fortran
 module common_ex1
   use iso_c_binding      ! Enable the c-binding routines & constants.
@@ -68,9 +86,11 @@ module common_ex1
 end module common_ex1
 ````
 
+For convenience all the gtk and system `use` statements are in this module. 
+
 ### Main program
 
-The main program creates the interface and does the initial draw of the plots.
+The main program creates the interface and does the initial drawing of the plots.
 
 ````fortran
 program cairo_plplot_ex1
@@ -124,3 +144,88 @@ program cairo_plplot_ex1
   print *, "All done"
 end program cairo_plplot_ex1
 ````
+
+### The plotting code
+
+Here we will only discuss how to set up the plplot to access the gtk-fortran drawing surface. A discussion of how to make plots using plplot is beyond the scope of this document. The actual plotting code is take straight from the Fortran 95 version of [example 1 on the plplot examples page](http://plplot.sourceforge.net/examples.php?demo=01&lbind=F95).
+
+````fortran
+module plplot_code_ex1
+  use plplot, PI => PL_PI
+  use common_ex1
+
+  implicit none
+
+  real(plflt) :: xscale, yscale, xoff, yoff
+
+contains
+  subroutine x01f95(area)
+    ! The area argument is the gtk drawing area created by hl_gtk_drawing_area_new
+    type(c_ptr), intent(in) :: area
+
+    ! cc is a cairo context connected with the drawing area.
+    type(c_ptr) :: cc
+
+    character(len=80) :: version
+    character(len=20) :: geometry
+    integer :: digmax
+
+    ! Define colour map 0 to match the "GRAFFER" colour table in
+    ! place of the PLPLOT default.
+    integer, parameter, dimension(16) :: rval = (/255, 0, 255, &
+         & 0, 0, 0, 255, 255, 255, 127, 0, 0, 127, 255, 85, 170/),&
+         & gval = (/ 255, 0, 0, 255, 0, 255, 0, 255, 127, 255, 255, 127,&
+         & 0, 0, 85, 170/), &
+         & bval = (/ 255, 0, 0, 0, 255, 255, 255, 0, 0, 0, 127, 255, 255,&
+         & 127, 85, 170/)
+
+    !  Process command-line arguments
+    call plparseopts(PL_PARSE_FULL)
+
+    !  Print plplot version
+    call plgver(version)
+    write (*,'(a,a)') 'PLplot library version: ', trim(version)
+
+    ! Get a cairo context from the drawing area.
+
+    cc = hl_gtk_drawing_area_cairo_new(area)
+
+    !  Initialize plplot colour tables and driver
+    call plscmap0(rval, gval, bval)
+    call plsdev("extcairo")
+
+    ! By default the "extcairo" driver does not reset the background
+    ! This is equivalent to the command line option "-drvopt set_background=1"
+    call plsetopt("drvopt", "set_background=1")  
+
+    ! The "extcairo" device doesn't read the size from the context.
+    write(geometry, "(I0,'x',I0)") width, height
+    call plsetopt("geometry",  geometry)
+ 
+    !  Divide page into 2x2 plots
+    call plstar(2,2)
+
+    ! Tell the "extcairo" driver where the context is located. This must be
+    ! done AFTER the plstar or plinit call.
+
+    call pl_cmd(PLESC_DEVINIT, cc)
+
+    ! Actual plotting code
+    .
+    .
+    .
+
+    !  Don't forget to call PLEND to finish off, and then delete the
+    !  cairo context.
+
+    call plend()
+    call hl_gtk_drawing_area_cairo_destroy(cc)
+
+  end subroutine x01f95
+````
+The crucial points here are:
+* Getting a cairo context for the cairo surface used by the drawing area (`hl_gtk_drawing_area_cairo_new`).
+* The selection of the `extcairo` driver. This is the only driver that can be used to write to a gtk_drawing_area (actually there is a kludgy way to do it using the `mem` driver and pixbufs but it is messy and not compatible with the refresh management of the high-level drawing area).
+* Setting the driver options with `plsetopt`, most notably the geometry. Rather than using globals for the geometry, it would also be possible to use `cairo_get_target` to get the cairo context's drawing surface and then `cairo_image_surface_get_width` and `cairo_image_surface_get_height`, or `gtk_widget_get_allocated_width` and `gtk_widget_get_allocated_height` to find the geometry.
+* The call to `pl_cmd` this must come **after** the call to `plinit` or `plstar`. This call connects the driver's output to the cairo context.
+* Destroying the cairo context after drawing.
