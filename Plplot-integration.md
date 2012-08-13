@@ -229,3 +229,43 @@ The crucial points here are:
 * Setting the driver options with `plsetopt`, most notably the geometry. Rather than using globals for the geometry, it would also be possible to use `cairo_get_target` to get the cairo context's drawing surface and then `cairo_image_surface_get_width` and `cairo_image_surface_get_height`, or `gtk_widget_get_allocated_width` and `gtk_widget_get_allocated_height` to find the geometry.
 * The call to `pl_cmd` this must come **after** the call to `plinit` or `plstar`. This call connects the driver's output to the cairo context.
 * Destroying the cairo context after drawing.
+
+### Callbacks
+
+The callback routines (also sometimes called event handlers or signal handlers) specify actions to be taken when GTK+ signals or GDK events are emitted by widgets.
+
+````fortran
+module handlers_ex1
+
+  use common_Ex1
+
+  implicit none
+
+contains
+  function delete_cb (widget, event, gdata) result(ret)  bind(c)
+    integer(c_int)    :: ret
+    type(c_ptr), value :: widget, event, gdata
+
+    call gtk_widget_destroy(window)
+    call gtk_main_quit ()
+    ret = FALSE
+  end function delete_cb
+
+  subroutine quit_cb(widget, gdata) bind(c)
+    type(c_ptr), value :: widget, gdata
+
+    call gtk_widget_destroy(window)
+    call gtk_main_quit ()
+  end subroutine quit_cb
+
+end module handlers_ex1
+````
+
+This is pretty much as simple as it gets. There are 2 callbacks one for the `delete-event` event from the main window (caused by clicking the window-manager delete/close button on the main window) and one for the `clicked` signal from the `Quit` button. (In fact we could use the `destroy` signal rather than the delete event which would allow both methods of exiting to share a callback).
+
+The key points to note here:
+* All callbacks must be declared with the `bind(c)` property so that they can be correctly called by GTK+.
+* Most (all?) callback arguments are C-pointers passed by value.
+* Signal callbacks are subroutines with two arguments, the first is the widget emitting the signal and the second is user data. Some signals do have extra arguments--see the `examples` directory for some such cases.
+* Event callbacks are functions and have at least three arguments, the second being the event structure. The function should normally return `FALSE`. 
+* If you do not provide at least a handler for the `destroy` signal or the `delete-event` event then killing the window via the window manager will cause the window to disappear but the program will not exit. 
