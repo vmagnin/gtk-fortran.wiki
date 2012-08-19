@@ -12,6 +12,11 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
+* 08-19-2012: Reorganize branches such that:
+ * master is for gtk+2.24 and glib 2.32 (Ubuntu Precise)
+ * gtk3 is for gtk+3.4 and glib 2.32 (Ubuntu Precise)
+ * gtk2-old is for gtk+2.24 and glib 2.28.
+ * gtk3-old is for gtk+3.2 and glib 2.30.
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
 * 07-28-2012: a new branch gtk2_24_glib2_32 has been created (deprecated functions have been deleted in GLib 2.32). gtk-fortran has been compiled and tested with Ubuntu 12.04 which is coming with gfortran 4.6.3, GTK+ 2.24.10 and GLib 2.32.3. The GTK+ 3.4.2 version is now under testing in the test branch.
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
