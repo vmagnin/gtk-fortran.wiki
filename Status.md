@@ -183,7 +183,7 @@ This section summarizes what works with available packages on various distros.
 <tr>
   <td>Mageia</td><td>Current</td><td>Current</td><td>Yes</td>
 </tr><tr>
-  <td>SimplyMepis</td><td>Current</td><td> Current</td><td>No/b</td>
+  <td>SimplyMepis</td><td>Current</td><td> Current</td><td>No/2</td>
 </tr><tr>
   <td>OpenMamba</td><td>No/5</td><td>No/5</td><td>N/a</td>
 </tr>
