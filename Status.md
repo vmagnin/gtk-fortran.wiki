@@ -154,4 +154,70 @@ October 13, 2011
 * nb_lines treated = 22509
 * nb_variadic functions = 86
 
+## Various distros out of the box
+
+This section summarizes what works with available packages on various distros. 
+
+<table>
+<tr>
+  <th>Distro</th><th>Gtk2</th><th>Gtk3</th><th>Plplot</th>
+</tr><tr>
+  <td>Kubuntu 12.04</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>Pardus-anka</td><td>Old</td><td>No/1</td><td>No/2</td>
+</tr>
+<tr>
+  <td>Fedora 17</td><td>Current</td><td>Current</td><td> Yes</td>
+</tr><tr>
+  <td>  PC BSD 9</td><td> Old/4</td><td>Old/4</td><td>No/3</td>
+</tr><tr>
+  <td>Bodhi 2.0</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr>
+<tr>
+  <td>Mint</td><td>  Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>Siduction</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>Sabayon</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr>
+<tr>
+  <td>Mageia</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>SimplyMepis</td><td>Current</td><td> Current</td><td>No/b</td>
+</tr><tr>
+  <td>OpenMamba</td><td>No/5</td><td>No/5</td><td>N/a</td>
+</tr>
+<tr>
+  <td>Kororaa</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>Xubuntu 11.11</td><td>Old</td><td>Old</td><td>No/6</td>
+</tr><tr>
+  <td>Manjaro</td><td>Current</td><td>Current</td><td>Yes/7</td>
+</tr><tr>
+  <td>Pardus 2011.3rc</td><td>Current</td><td>Current</td><td>Yes</td>
+</tr><tr>
+  <td>Pear</td><td>Current</td><td>Current</td><td>Yes
+</tr>
+<tr>
+  <td>  Zenwalk</td><td>No/5</td><td>No/5</td><td>N/A</td>
+</tr><tr>
+  <td>FrugalWare</td><td>Current</td><td>Current/8</td><td>No/9</td>
+</tr><tr>
+  <td>TinyCore</td><td>Current</td><td>No/1</td><td>No/3</td></tr>
+</tr>
+</table>
+
+### Notes:
+
+"Current" means `master` or `gtk3` branch for gtk+2.24 or gtk+3.4.0 and glib 2.32. "Old" means `gtk2-old` or `gtk3-old` (gtk+2.24/glib 2.28 or gtk+3.2.0/glib 2.30).
+
+1. No Gtk3 packages
+2. Broken plplot packages (Not built with current gfortran compiler).
+3. No Fortran support in plplot.
+4. Some issues with gtkbuilder
+5. Gcc 4.5 or earlier 
+6. Plplot too old.
+7. Requires plplot to be installed from AUR.
+8. Issues with gtk+3 configuration.
+9. No plplot packages apparent.
 
