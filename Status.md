@@ -204,6 +204,8 @@ This section summarizes what works with available packages on various distros.
   <td>FrugalWare</td><td>Current</td><td>Current/8</td><td>No/9</td>
 </tr><tr>
   <td>TinyCore</td><td>Current</td><td>No/1</td><td>No/3</td></tr>
+</tr><tr>
+<td>Debian Sid, PPC</td><td>Current/10</td><td>Current/10</td><td>Yes</td>
 </tr>
 </table>
 
@@ -220,4 +222,4 @@ This section summarizes what works with available packages on various distros.
 7. Requires plplot to be installed from AUR.
 8. Issues with gtk+3 configuration.
 9. No plplot packages apparent.
-
+10. Some sign errors for signed/unsigned chars.
