@@ -7,7 +7,7 @@ programmer. The two main drivers of this have been: the widget routines
 in IDL (Interactive Data Language [[http://www.ittvis.com/]]) which allow the development
 of complex GUIs with a much simpler interface than that in plain
 GTK; and the Pilib
-project ([[http://pilib.beta-centauri.de/index.php/Main_Page]])
+project (web site now defunct)
 which was an earlier attempt to build a widget toolkit for Fortran but
 which is now essentially defunct.
 
@@ -17,7 +17,7 @@ constructed in fewer lines of code. The majority of the routines
 provided are constructors, however when setting or getting values
 involves multiple calls, then such routines are also provided.
 
-Not all the possible widgets are covered, nor are all the possible options. However most things likely to be needed for setting up and monitoring progress in a scientific program are covered. At present no drawing widgets or tools are provided, this *may* be added as a separate module at a later date.
+Not all the possible widgets are covered, nor are all the possible options. However most things likely to be needed for setting up and monitoring progress in a scientific program are covered.
 
 The following simple example shows the comparison between the standard
 interface and the high-level interface in setting up an ``Apply'' button
@@ -59,7 +59,7 @@ pass large numbers of unnecessary dummy values.
 <h3>Requirements</h3>
 The `gtk_hl` interface depends on the low-level Gtk-Fortran
 interfaces and on Gtk+ (currently it's being developed against version
-2.22 and 3.08). While there may be differences between the low-level calls between Gtk+ versions 2 and 3, these should be papered-over by the high level interface.
+2.24 and 3.4). While there may be differences between the low-level calls between Gtk+ versions 2 and 3, these should be papered-over by the high level interface.
 
 <h3>Including gtk_hl in your program</h3>
 
@@ -70,7 +70,7 @@ already includes `gtk_sup` and
 `iso_c_binding` you do not need to include them explicitly,
 doing so will only slow down compilation. The example below
 shows the essential elements to make
-`gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code. The `usemodules.py` routine may help here, or it may be easier just to try compiling and linking and add the missing definitions as the compiler finds them (depends on the size of the code).
+`gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code. The `gtk-2-fortran-modscan` or `gtk-3-fortran-modscan` command can be used to scan the code, or it may be easier just to try compiling and linking and add the missing definitions as the compiler finds them (depends on the size of the code).
 
 ```fortran
 module handlers
@@ -122,11 +122,11 @@ interface.
   the `target` attribute, and then passed to the routine as
   `c_loc(variable)`.</dd>
 <dt>Integers</dt><dd> Integer variables are declared as
-  `integer(kind=c_int)`. Passing by value or reference is
+  `integer(kind=c_int)` for `gint`, `integer(kind=c_long)` for `glong` or `integer(kind=c_short)` for `gshort`. Passing by value or reference is
   handled by the low-level interface and Fortran's C interoperability
-  system. There are a small number of cases where an explicit 16 or 64-bit integer is
-  needed, in these cases the `c_int16_t` or
-  `c_int64_t` types should be used.</dd>
+  system. There are a small number of cases where an explicit 8, 16 or 64-bit integer is
+  needed, in these cases the `c_int8_t`, `c_int16_t` or
+  `c_int64_t` kinds should be used.</dd>
 <dt>Reals</dt><dd> Real variables are declared as
   either `real(kind=c_double)` for `gdouble` arguments or `real(kind=c_float)` for `gfloat`. Other issues are as for integers.</dd>
 <dt>Booleans</dt><dd> The boolean type used by Gtk (`gboolean`) is
@@ -148,6 +148,7 @@ interface.
   interface-matching rules, but it will confuse the selection of
   overloaded names (at least in `gfortran`), for this reason character arguments to
 overloaded routines are declared in the "Fortran" way. Character arrays, are declared internally in the _Fortran_ way, and the high-level interface routines handle the conversions.</dd>
+<dt>Characters</dt><dd>Character (`gchar` or `guchar`) arguments are not seen by C in at all the same way as strings. And although a scalar character constant of variable of length 1 is passed in a way that C understands, a substring expression of length 1 is not. For this reason and also because of some changes in the handling of character `gvalue` types in glib 2.32, all character arguments are treated as 8 bit integers so to pass the character `'a'` to a gtk+ routine you should pass `ichar('a',c_int8_t)`.
 <dt>Routines</dt><dd> If a function or subroutine is to be passed as an
   argument (e.g. a signal callback routine) then it must be defined
   with the `bind(c)` attribute, and it is passed as
@@ -216,6 +217,8 @@ There is a separate high level drawing interface `gtk_draw_hl` that provides a b
     use gtk_draw_hl
 ```
 in your program. If you want to do more than very basic event processing you will also need `gdk_events`.
+
+If the [`plplot`](http://plplot.sourceforge.net/index.php) libraries are installed with Fortran95 support, then an integration module is provided to allow them to draw to a gtk drawing surface. [[Plplot integration]].
 
 ## Routines
 
