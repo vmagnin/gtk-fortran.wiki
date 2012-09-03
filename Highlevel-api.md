@@ -1,16 +1,5 @@
 ## GtkFortran High Level API
 
-
-### High Level GTK Fortran interfaces
-
-
-A collection of procedures to implement higher level creators for
-the gtk-fortran widgets. Some settings and operations are also
-provided for the more intricate widgets.
-
-Many ideas in this module were taken from the pilib gtk<->fortran
-interface.
-
 ### Containers
 
 The high-level interface provides convenience interfaces for:
@@ -30,7 +19,8 @@ The high-level interface provides convenience interfaces for:
 ```fortran
   function hl_gtk_window_new(title, destroy, delete_event, data_destroy, &
        & data_delete_event, border, wsize, sensitive, resizable, decorated, &
-       & deletable, above, below, parent, accel_group) result(win)
+       & deletable, above, below, parent, accel_group, icon, icon_file,&
+       & icon_name) result(win)
 
     type(c_ptr) :: win
     character(kind=c_char), dimension(*), intent(in), optional :: title
@@ -42,6 +32,9 @@ The high-level interface provides convenience interfaces for:
     integer(kind=c_int), intent(in), optional :: deletable, above, below
     type(c_ptr), intent(in), optional :: parent
     type(c_ptr), intent(out), optional :: accel_group
+    type(c_ptr), intent(in), optional :: icon
+    character(kind=c_char), dimension(*), intent(in), optional :: icon_name, &
+         & icon_file
 
 ```
  Higher-level interface to make a gtk_window
@@ -115,8 +108,25 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> ACCEL_GROUP </td><td>  c_ptr </td><td>  optional </td><td>  An accelerator group, used to add
  		accelerators to widgets within the window.
-</td></tr></table>
 
+</td>
+</tr>
+<tr><td> ICON </td><td>  c_ptr </td><td>  optional  </td><td>  A GdkPixbuf containing the icon for the window.
+
+</td>
+</tr>
+<tr><td> ICON_FILE </td><td>  String  </td><td>  optional  </td><td>  A file from which to read the icon for
+ 		the window.
+
+</td>
+</tr>
+<tr><td> ICON_NAME </td><td>  String  </td><td>  optional  </td><td>  The name of a standard icon to use for
+ 		the window.
+</td>
+</tr></table>
+
+ Only one way of setting the icon should be given, if more than one
+ is specified the priority is ICON, ICON_FILE, ICON_NAME.
 
 #### hl_gtk_box_new
 
@@ -564,6 +574,8 @@ The high-level interface provides convenience interfaces for:
  		whether this is needed.
 </td></tr></table>
 
+
+
 ### Buttons
 
 Convenience interfaces for regular buttons, checkboxes and radio menus.
@@ -680,7 +692,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 
 ```fortran
   function hl_gtk_check_button_new(label, toggled, data, tooltip, &
-       & initial_state, sensitive, is_markup) result(but)
+       & initial_state, sensitive, is_markup, toggle) result(but)
 
     type(c_ptr) :: but
     character(kind=c_char), dimension(*), intent(in) :: label
@@ -688,7 +700,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
     integer(kind=c_int), intent(in), optional :: initial_state
-    integer(kind=c_int), intent(in), optional :: sensitive, is_markup
+    integer(kind=c_int), intent(in), optional :: sensitive, is_markup, toggle
 
 ```
  Higher level check box.
@@ -727,6 +739,11 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
 </tr>
 <tr><td> IS_MARKUP </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the label contains
  		Pango markup.
+
+</td>
+</tr>
+<tr><td> TOGGLE </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE to make a toggle button
+ 		rather than a check button.
 </td></tr></table>
 
 
@@ -870,6 +887,7 @@ Convenience interfaces for regular buttons, checkboxes and radio menus.
  Normally if the label does not need Pango markup, then
  gtk_button_set_label can be used.
 
+
 ### Text Entry
 
 Convenience functions for both single and multiple line text boxes.
@@ -891,7 +909,7 @@ optional BUFFER argument to the constructor.
   function hl_gtk_entry_new(len, editable, activate, data, tooltip, value, &
        & sensitive, changed, data_changed, delete_text, data_delete_text, &
        & insert_text, data_insert_text, focus_in_event, focus_out_event, &
-       & data_focus_in, data_focus_out) result(entry)
+       & data_focus_in, data_focus_out, size) result(entry)
 
     type(c_ptr) :: entry
     integer, intent(in), optional :: len
@@ -903,6 +921,7 @@ optional BUFFER argument to the constructor.
     type(c_funptr), optional :: changed, delete_text, insert_text
     type(c_ptr), optional :: data_changed, data_delete_text, data_insert_text
     type(c_ptr), optional :: data_focus_in, data_focus_out
+    integer(kind=c_int), intent(in), optional :: size
 
 ```
  Higher level text entry box
@@ -991,6 +1010,12 @@ optional BUFFER argument to the constructor.
 </tr>
 <tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
  		callback
+
+</td>
+</tr>
+<tr><td> SIZE </td><td>  integer  </td><td>  optional  </td><td>  The X-size request for the widget. Y is set
+ 		to default (-1). Note that Gtk may make the widget bigger than
+ 		this if expand/fill options in the packing require it.
 </td></tr></table>
 
 
@@ -1485,6 +1510,7 @@ optional BUFFER argument to the constructor.
 </td></tr></table>
 
 
+
 ### Lists and Trees
 
 These functions attempt to hide some of the complexity of the GtkTreeView
@@ -1504,8 +1530,13 @@ There are three types of list and tree supported.
 
 ```fortran
   function hl_gtk_listn_new(scroll, ncols, types, changed, data, multiple,&
-       & width, titles, height, swidth, align, ixpad, iypad, sensitive, &
-       & tooltip, sortable, editable, colnos, edited, data_edited) result(list)
+       & width, titles, height, swidth, align, ixpad, iypad, renderers, &
+       & sensitive, tooltip, sortable, editable, colnos, edited, &
+       & data_edited, edited_text, data_edited_text, toggled,&
+       & data_toggled, edited_spin, data_edited_spin, &
+       & edited_combo, data_edited_combo, changed_combo, data_changed_combo,&
+       & toggled_radio, data_toggled_radio,  &
+       & hscroll_policy, vscroll_policy) result(list)
 
     type(c_ptr) :: list
     type(c_ptr), intent(out) :: scroll
@@ -1515,16 +1546,20 @@ There are three types of list and tree supported.
     type(c_ptr), intent(in), optional :: data
     integer(kind=c_int), intent(in), optional :: multiple
     integer(kind=c_int), intent(in), optional, dimension(:) :: width
-    character(len=*), dimension(:), intent(in), optional :: titles
+    character(len=*), dimension(:), intent(in), optional :: titles, renderers
     integer(kind=c_int), intent(in), optional :: height, swidth
     real(kind=c_float), intent(in), optional, dimension(:) :: align
     integer(kind=c_int), intent(in), optional, dimension(:) :: ixpad, iypad
     integer(kind=c_int), intent(in), optional :: sensitive
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
     integer(kind=c_int), intent(in), optional, dimension(:) :: sortable, editable
+    type(c_funptr), optional :: edited, edited_text, toggled, edited_spin, &
+         & edited_combo, changed_combo, toggled_radio
+    type(c_ptr), optional, intent(in) :: data_edited, data_edited_text, &
+         & data_toggled, data_edited_spin, data_edited_combo, &
+         & data_changed_combo, data_toggled_radio
     integer(kind=c_int), dimension(:), allocatable, intent(out), optional, target :: colnos
-    type(c_funptr), optional :: edited
-    type(c_ptr), optional, intent(in) :: data_edited
+    integer(kind=c_int), intent(in), optional :: hscroll_policy, vscroll_policy
 
 ```
  Make a multi column list
@@ -1590,6 +1625,10 @@ There are three types of list and tree supported.
 
 </td>
 </tr>
+<tr><td> RENDERERS </td><td>  f_string() </td><td>  optional </td><td>  List of renderer types.
+
+</td>
+</tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
 
 </td>
@@ -1607,63 +1646,111 @@ There are three types of list and tree supported.
 
 </td>
 </tr>
-<tr><td> COLNOS </td><td>  c_int() </td><td>  optional </td><td>  An array of column numbers for the editing
- 		callback to use, must be an argument to prevent automatic
- 		deallocation, must be present if EDITABLE is present.
-
-</td>
-</tr>
-<tr><td> EDITED </td><td>  f_funptr </td><td>  optional </td><td>  An alternative callback for the "edited"
+<tr><td> EDITED </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for the "edited"
  		signal on edited cells. N.B. Only a single callback can be set
  		if different actions are needed for different columns,
  		you must use the column number inside the callback. See
  		hl_gtk_listn_edit_cb for how to access the column numbers.
+ 		Used for all "text" dereived renderers unless overridden
+ 		by specific callbacks.
 
 </td>
 </tr>
 <tr><td> DATA_EDITED </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited callback.
+
+</td>
+</tr>
+<tr><td> EDITED_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		text renderers (not applied to derived renderers).
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_text
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> EDITED_SPIN </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		spin button.
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_SPIN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_spin
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> EDITED_COMBO </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		the "edited" signal from a combo cell
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_COMBO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_combo
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> TOGGLED </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for the "toggled"
+ 		signal from toggle renderers.
+
+</td>
+</tr>
+<tr><td> DATA_TOGGLED </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the toggled callback.
+
+</td>
+</tr>
+<tr><td> TOGGLED_RADIO </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for the
+ 		"toggled" signal from radio toggle renderers.
+
+</td>
+</tr>
+<tr><td> DATA_TOGGLED_RADIO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the toggled callback
+ 		for radio toggle renderers
+
+</td>
+</tr>
+<tr><td> CHANGED_COMBO </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "changed" signal from
+ 		a combo cell. This is not actually all that useful as the
+ 		edited signal will be emitted as soon as focus leaves the combo.
+
+</td>
+</tr>
+<tr><td> DATA_CHANGED_COMBO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the changed callback.
+
+</td>
+</tr>
+<tr><td> HSCROLL_POLICY </td><td>  int </td><td>  optional </td><td>  Horizontal scrolling policy for the
+ 		containing scroll window (default AUTOMATIC). 
+
+</td>
+</tr>
+<tr><td> VSCROLL_POLICY </td><td>  int </td><td>  optional </td><td>  Vertical scrolling policy for the
+ 		containing scroll window (default AUTOMATIC). 
 </td>
 </tr></table>
 
  At least one of the array arguments or NCOLS must be given.
  If TYPES is not given, then strings are assumed.
 
-#### hl_gtk_listn_edit_cb
+ The following types of renderer are implemented.
 
-
-```fortran
-  subroutine hl_gtk_listn_edit_cb(renderer, path, text, gdata) bind(c)
-    type(c_ptr), value :: renderer, path, text, gdata
-```
- Default callback for list cell edited.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
-
-</td>
-</tr>
-<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
-
-</td>
-</tr>
-<tr><td> TEXT </td><td>  c_ptr </td><td>  required </td><td>  The text to insert
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
-</td>
-</tr></table>
-
- The column number is passed via the "column-number" gobject data value.
- The treeview containing the cell is passed via the "view" gobject
- data value.
- The row number is passed as a string in the PATH argument.
- This routine is not normally called by the application developer.
+ * "text" (hl_gtk_cell_text) A standard text box (can also have
+ 		numeric types.)
+ * "toggle" (hl_gtk_cell_toggle) A toggle button (always
+ 		G_TYPE_BOOLEAN).
+ * "radio" (hl_gtk_cell_radio) A toggle button with radio button
+ 		renderering. As far as I can see it is the programmer's
+ 		responsibility to deal with the exclusivity--there does not
+ 		appear to be an equivalent of the group for normal
+ 		radio buttons.
+ * "combo" (hl_gtk_cell_combo) A combo box--the default model supports
+ 		strings only but user-defined models are possible.
+ * "spin" (hl_gtk_cell_spin) A spin button. Always of type G_TYPE_DOUBLE.
+ * "pixbuf" (hl_gtk_cell_pixbuf) A gdk_pixbuf. Always of type
+ 		gdk_pixbuf_get_type()
+ * "progress" (hl_gtk_cell_progress) A progress bar. Always of type
+ 		G_TYPE_INT, not editable.
+ * The spinner type is not (yet) implemented.
 
 #### hl_gtk_listn_ins
 
@@ -1791,7 +1878,8 @@ There are three types of list and tree supported.
 
 ```fortran
   subroutine hl_gtk_listn_set_cell(list, row, col, &
-       & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+       & svalue, fvalue, dvalue, ivalue, lvalue, l64value, logvalue, &
+       & i8value, pbvalue)
 
     type(c_ptr), intent(in) :: list
     integer(kind=c_int), intent(in) :: row, col
@@ -1801,6 +1889,9 @@ There are three types of list and tree supported.
     integer(kind=c_int), intent(in), optional :: ivalue
     integer(kind=c_long), intent(in), optional :: lvalue
     integer(kind=c_int64_t), intent(in), optional :: l64value
+    logical, intent(in), optional :: logvalue
+    integer(kind=c_int8_t), intent(in), optional :: i8value
+    type(c_ptr), intent(in), optional :: pbvalue
 
 ```
  Set the value of a cell.
@@ -1844,6 +1935,18 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
+
+</td>
+</tr>
+<tr><td> LOGVALUE </td><td>  logical </td><td>  optional </td><td>  A logical value for the cell.
+
+</td>
+</tr>
+<tr><td> I8VALUE </td><td>  int8_t </td><td>  optional </td><td>  An 8-bit integer value for the cell.
+
+</td>
+</tr>
+<tr><td> PBVALUE </td><td>  c_ptr </td><td>  optional </td><td>  A pixbuf pointer value for the cell.
 </td>
 </tr></table>
 
@@ -1854,7 +1957,8 @@ There are three types of list and tree supported.
 
 ```fortran
   subroutine hl_gtk_listn_get_cell(list, row, col, &
-    & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+       & svalue, fvalue, dvalue, ivalue, lvalue, l64value, logvalue, &
+       & i8value, pbvalue)
 
     type(c_ptr), intent(in) :: list
     integer(kind=c_int), intent(in) :: row, col
@@ -1864,6 +1968,9 @@ There are three types of list and tree supported.
     integer(kind=c_int), intent(out), optional :: ivalue
     integer(kind=c_long), intent(out), optional :: lvalue
     integer(kind=c_int64_t), intent(out), optional :: l64value
+    logical, intent(out), optional :: logvalue
+    integer(kind=c_int8_t), intent(out), optional :: i8value
+    type(c_ptr), intent(out), optional :: pbvalue
 
 ```
  Retrieve the value of a cell.
@@ -1907,6 +2014,18 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
+
+</td>
+</tr>
+<tr><td> LOGVALUE </td><td>  logical  </td><td>  optional </td><td>  A logical value from the cell.
+
+</td>
+</tr>
+<tr><td> I8VALUE </td><td>  int8_t </td><td>  optional </td><td>  An 8-bit integer value from the cell.
+
+</td>
+</tr>
+<tr><td> PBVALUE </td><td>  c_ptr </td><td>  optional </td><td>  A pixbuf pointer from the cell.
 </td>
 </tr></table>
 
@@ -2028,50 +2147,6 @@ There are three types of list and tree supported.
 </th>
 </tr>
 <tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  the list to query
-</td></tr></table>
-
-
-#### hl_gtk_listn_set_cell_data_func
-
-
-```fortran
-  subroutine hl_gtk_listn_set_cell_data_func(list, colno, func, &
-       & data, destroy_notify)
-
-    type(c_ptr), intent(in) :: list
-    integer(kind=c_int), intent(in) :: colno
-    type(c_funptr), optional :: func
-    type(c_ptr), optional :: data
-    type(c_funptr), optional :: destroy_notify
-
-```
- Add a custom rendering function to a column of a list
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to which to apply the rendering function
-
-</td>
-</tr>
-<tr><td> COLNO </td><td>  c_int </td><td>  required </td><td>  The column index to which to apply it.
-
-</td>
-</tr>
-<tr><td> FUNC </td><td>  c_funptr </td><td>  optional </td><td>  The function (actually subroutine)
- 		to do the rendering (see GtkTreeCellDataFunc, for
- 		details). Omit or set to C_NULL_FUNPTR to remove a function.
-
-</td>
-</tr>
-<tr><td> DATA </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the function.
-
-</td>
-</tr>
-<tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
 </td></tr></table>
 
 
@@ -2486,8 +2561,13 @@ There are three types of list and tree supported.
 
 ```fortran
   function hl_gtk_tree_new(scroll, ncols, types, changed, data, multiple,&
-       & width, titles, height, swidth, align, ixpad, iypad, sensitive, &
-       & tooltip, sortable, editable, colnos, edited, data_edited) result(tree)
+       & width, titles, height, swidth, align, ixpad, iypad, renderers, &
+       & sensitive, tooltip, sortable, editable, colnos, edited, data_edited, &
+       & edited_text, data_edited_text, toggled, data_toggled, &
+       & edited_spin, data_edited_spin, &
+       & edited_combo, data_edited_combo, changed_combo, data_changed_combo, &
+       & toggled_radio, data_toggled_radio,  &
+       & hscroll_policy, vscroll_policy) result(tree)
 
     type(c_ptr) :: tree
     type(c_ptr), intent(out) :: scroll
@@ -2497,7 +2577,7 @@ There are three types of list and tree supported.
     type(c_ptr), intent(in), optional :: data
     integer(kind=c_int), intent(in), optional :: multiple
     integer(kind=c_int), intent(in), optional, dimension(:) :: width
-    character(len=*), dimension(:), intent(in), optional :: titles
+    character(len=*), dimension(:), intent(in), optional :: titles, renderers
     integer(kind=c_int), intent(in), optional :: height, swidth
     real(kind=c_float), intent(in), optional, dimension(:) :: align
     integer(kind=c_int), intent(in), optional, dimension(:) :: ixpad, iypad
@@ -2505,8 +2585,12 @@ There are three types of list and tree supported.
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
     integer(kind=c_int), intent(in), optional, dimension(:) :: sortable, editable
     integer(kind=c_int), dimension(:), allocatable, intent(out), optional, target :: colnos
-    type(c_funptr), optional :: edited
-    type(c_ptr), optional, intent(in) :: data_edited
+    type(c_funptr), optional :: edited, edited_text, toggled, edited_spin, &
+         & edited_combo, changed_combo, toggled_radio
+    type(c_ptr), optional, intent(in) :: data_edited, data_edited_text,&
+         & data_toggled, data_edited_spin, data_edited_combo, &
+         & data_changed_combo, data_toggled_radio
+    integer(kind=c_int), intent(in), optional :: hscroll_policy, vscroll_policy
 
 ```
  Make a tree view
@@ -2572,6 +2656,10 @@ There are three types of list and tree supported.
 
 </td>
 </tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+
+</td>
+</tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Whether the widget is intially sensitive.
 
 </td>
@@ -2589,12 +2677,6 @@ There are three types of list and tree supported.
 
 </td>
 </tr>
-<tr><td> COLNOS </td><td>  c_int() </td><td>  optional </td><td>  An array of column numbers for the editing
- 		callback to use, must be an argument to prevent automatic
- 		deallocation, must be present if EDITABLE is present.
-
-</td>
-</tr>
 <tr><td> EDITED </td><td>  f_funptr </td><td>  optional </td><td>  An alternative callback for the "edited"
  		signal on edited cells. N.B. Only a single callback can be set
  		if different actions are needed for different columns,
@@ -2603,50 +2685,82 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> DATA_EDITED </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited callback.
+
+</td>
+</tr>
+<tr><td> EDITED_TEXT </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		text renderers (not applied to derived renderers).
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_TEXT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_text
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> EDITED_SPIN </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		spin button.
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_SPIN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_spin
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> EDITED_COMBO </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for
+ 		the "edited" signal from a combo cell
+
+</td>
+</tr>
+<tr><td> DATA_EDITED_COMBO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the edited_combo
+ 		 callback.
+
+</td>
+</tr>
+<tr><td> TOGGLED </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for the "toggled"
+ 		signal from toggle renderers.
+
+</td>
+</tr>
+<tr><td> DATA_TOGGLED </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the toggled callback.
+
+</td>
+</tr>
+<tr><td> TOGGLED_RADIO </td><td>  c_funptr </td><td>  optional </td><td>  An alternative callback for the
+ 		"toggled" signal from radio toggle renderers.
+
+</td>
+</tr>
+<tr><td> DATA_TOGGLED_RADIO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the toggled callback
+ 		for radio toggle renderers
+
+</td>
+</tr>
+<tr><td> CHANGED_COMBO </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "changed" signal from
+ 		a combo cell. This is not actually all that useful as the
+ 		edited signal will be emitted as soon as focus leaves the combo.
+
+</td>
+</tr>
+<tr><td> DATA_CHANGED_COMBO </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the changed callback.
+
+</td>
+</tr>
+<tr><td> HSCROLL_POLICY </td><td>  int </td><td>  optional </td><td>  Horizontal scrolling policy for the
+ 		containing scroll window (default AUTOMATIC). 
+
+</td>
+</tr>
+<tr><td> VSCROLL_POLICY </td><td>  int </td><td>  optional </td><td>  Vertical scrolling policy for the
+ 		containing scroll window (default AUTOMATIC). 
 </td>
 </tr></table>
 
  At least one of the array arguments or NCOLS must be given.
  If TYPES is not given, then strings are assumed.
 
-#### hl_gtk_tree_edit_cb
-
-
-```fortran
-  subroutine hl_gtk_tree_edit_cb(renderer, path, text, gdata) bind(c)
-    type(c_ptr), value :: renderer, path, text, gdata
-
-```
- Default callback for tree cell edited.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
-
-</td>
-</tr>
-<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
-
-</td>
-</tr>
-<tr><td> TEXT </td><td>  c_ptr </td><td>  required </td><td>  The text to insert
-
-</td>
-</tr>
-<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, not used.
-</td>
-</tr></table>
-
- The column number is passed via the "column-number" gobject data value.
- The treeview containing the cell is passed via the "view" gobject
- data value.
- The row number is passed as a string in the PATH argument.
-
- This routine is not normally called by the application developer.
+ For renderer types see HL_GTK_LISTN_NEW.
 
 #### hl_gtk_tree_ins
 
@@ -2848,7 +2962,8 @@ There are three types of list and tree supported.
 
 ```fortran
   subroutine hl_gtk_tree_set_cell(tree, row, col, absrow, &
-       & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+       & svalue, fvalue, dvalue, ivalue, lvalue, l64value, &
+       & logvalue, i8value, pbvalue)
 
     type(c_ptr), intent(in) :: tree
     integer(kind=c_int), intent(in), optional :: absrow, col
@@ -2859,6 +2974,9 @@ There are three types of list and tree supported.
     integer(kind=c_int), intent(in), optional :: ivalue
     integer(kind=c_long), intent(in), optional :: lvalue
     integer(kind=c_int64_t), intent(in), optional :: l64value
+    logical, intent(in), optional :: logvalue
+    integer(kind=c_int8_t), intent(in), optional :: i8value
+    type(c_ptr), intent(in), optional :: pbvalue
 
 ```
  Set the value of a cell.
@@ -2907,6 +3025,18 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value for the cell.
+
+</td>
+</tr>
+<tr><td> LOGVALUE </td><td>  logical </td><td>  optional </td><td>  A logical value for the cell.
+
+</td>
+</tr>
+<tr><td> I8VALUE </td><td>  int8_t </td><td>  optional </td><td>  An 8-bit integer value for the cell.
+
+</td>
+</tr>
+<tr><td> PBVALUE </td><td>  c_ptr </td><td>  optional </td><td>  A pixbuf pointer value for the cell.
 </td>
 </tr></table>
 
@@ -2917,7 +3047,8 @@ There are three types of list and tree supported.
 
 ```fortran
   subroutine hl_gtk_tree_get_cell(tree, row, col, absrow, &
-       & svalue, fvalue, dvalue, ivalue, lvalue, l64value)
+       & svalue, fvalue, dvalue, ivalue, lvalue, l64value, logvalue, &
+       & i8value, pbvalue)
 
     type(c_ptr), intent(in) :: tree
     integer(kind=c_int), intent(in), optional :: absrow, col
@@ -2928,6 +3059,9 @@ There are three types of list and tree supported.
     integer(kind=c_int), intent(out), optional :: ivalue
     integer(kind=c_long), intent(out), optional :: lvalue
     integer(kind=c_int64_t), intent(out), optional :: l64value
+    logical, intent(out), optional :: logvalue
+    integer(kind=c_int8_t), intent(out), optional :: i8value
+    type(c_ptr), intent(out), optional :: pbvalue
 
 ```
  Retrieve the value of a cell.
@@ -2947,7 +3081,7 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> COL </td><td>  c_int </td><td>  optional </td><td>  The column of the cell. (Only optional to
- 		allow format similar to the LISTs).
+ 		allow format similar to the LISTs i.e. tree, row, column).
 
 </td>
 </tr>
@@ -2977,17 +3111,316 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> L64VALUE </td><td>  c_int64_t </td><td>  optional </td><td>  A 64-bit integer value from the cell.
+
+</td>
+</tr>
+<tr><td> LOGVALUE </td><td>  logical  </td><td>  optional </td><td>  A logical value from the cell.
+
+</td>
+</tr>
+<tr><td> I8VALUE </td><td>  int8_t </td><td>  optional </td><td>  An 8-bit integer value from the cell.
+
+</td>
+</tr>
+<tr><td> PBVALUE </td><td>  c_ptr </td><td>  optional </td><td>  A pixbuf pointer from the cell.
 </td>
 </tr></table>
 
  Note that a similar conversion system to the set_cell routine
  except that strings can only be returned to SVALUE.
 
-#### hl_gtk_tree_set_cell_data_func
+#### hl_gtk_listn_combo_set_select
 
 
 ```fortran
-  subroutine hl_gtk_tree_set_cell_data_func(list, colno, func, &
+  subroutine hl_gtk_listn_combo_set_select(view, row, colno, selection)
+    type(c_ptr), intent(in) :: view
+    integer(kind=c_int), intent(in) :: row, colno, selection
+
+```
+ Set the selected item in a combo cell renderer.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The list view containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  int </td><td>  required </td><td>  The row number of the cell
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  int </td><td>  required </td><td>  The column number with the cell
+
+</td>
+</tr>
+<tr><td> SELECTION </td><td>  int </td><td>  required </td><td>  The element of the combo to set.
+</td></tr></table>
+
+
+#### hl_gtk_tree_combo_set_select
+
+
+```fortran
+  subroutine hl_gtk_tree_combo_set_select(view, row, colno, absrow, selection)
+    type(c_ptr), intent(in) :: view
+    integer(kind=c_int), dimension(:), intent(in), optional :: row
+    integer(kind=c_int), intent(in), optional ::  colno, absrow, selection
+
+```
+ Set the selected item in a combo cell renderer.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The list view containing the cell.
+
+</td>
+</tr>
+<tr><td> ROW </td><td>  int() </td><td>  optional </td><td>  The row number of the cell
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  int </td><td>  optional </td><td>  The column number with the cell (Only optional to
+ 		allow format similar to the LISTs).
+
+</td>
+</tr>
+<tr><td> ABSROW </td><td>  c_int </td><td>  optional </td><td>  The row, treating the tree as a flat list.
+
+</td>
+</tr>
+<tr><td> SELECTION </td><td>  int </td><td>  required </td><td>  The element of the combo to set.
+</td></tr></table>
+
+
+#### hl_gtk_listn_edit_cb
+
+
+```fortran
+  subroutine hl_gtk_listn_edit_cb(renderer, path, text, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, text, gdata
+```
+ Default callback for list cell edited.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  c_ptr </td><td>  required </td><td>  The text to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+ This routine is not normally called by the application developer.
+
+#### hl_gtk_listn_toggle_cb
+
+
+```fortran
+  subroutine hl_gtk_listn_toggle_cb(renderer, path, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, gdata
+
+```
+ Default call back for a toggle button in a list
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+ This routine is not normally called by the application developer.
+
+#### hl_gtk_listn_rtoggle_cb
+
+
+```fortran
+  subroutine hl_gtk_listn_rtoggle_cb(renderer, path, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, gdata
+
+```
+ Default callback for a toggle button in a list
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+ This routine is not normally called by the application developer.
+
+#### hl_gtk_tree_edit_cb
+
+
+```fortran
+  subroutine hl_gtk_tree_edit_cb(renderer, path, text, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, text, gdata
+
+```
+ Default callback for tree cell edited.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> TEXT </td><td>  c_ptr </td><td>  required </td><td>  The text to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+
+ This routine is not normally called by the application developer.
+
+#### hl_gtk_tree_toggle_cb
+
+
+```fortran
+  subroutine hl_gtk_tree_toggle_cb(renderer, path, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, gdata
+
+```
+ Default call back for a toggle button in a tree
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+ This routine is not normally called by the application developer.
+
+#### hl_gtk_tree_rtoggle_cb
+
+
+```fortran
+  subroutine hl_gtk_tree_rtoggle_cb(renderer, path, gdata) bind(c)
+    type(c_ptr), value :: renderer, path, gdata
+
+```
+ Default call back for a toggle button in a tree with the radio
+ option set.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer which sent the signal
+
+</td>
+</tr>
+<tr><td> PATH </td><td>  c_ptr </td><td>  required </td><td>  The path at which to insert
+
+</td>
+</tr>
+<tr><td> GDATA </td><td>  c_ptr </td><td>  required </td><td>  User data, Not used.
+</td>
+</tr></table>
+
+ The column number is passed via the "column-number" gobject data value.
+ The treeview containing the cell is passed via the "view" gobject
+ data value.
+ The row number is passed as a string in the PATH argument.
+ This routine is not normally called by the application developer.
+ The routine clears the settings on all buttons at the same level as
+ the button that was pressed.
+
+#### hl_gtk_list_tree_set_cell_data_func
+
+
+```fortran
+  subroutine hl_gtk_list_tree_set_cell_data_func(list, colno, func, &
        & data, destroy_notify)
 
     type(c_ptr), intent(in) :: list
@@ -2997,7 +3430,7 @@ There are three types of list and tree supported.
     type(c_funptr), optional :: destroy_notify
 
 ```
- Add a custom rendering function to a column of a tree
+ Add a custom rendering function to a column of a list or tree
 
 
 <table>
@@ -3006,6 +3439,10 @@ There are three types of list and tree supported.
 </th>
 </tr>
 <tr><td> LIST </td><td>  c_ptr </td><td>  required </td><td>  The list to which to apply the rendering function
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  c_int </td><td>  required </td><td>  The column index to which to apply it.
 
 </td>
 </tr>
@@ -3020,7 +3457,311 @@ There are three types of list and tree supported.
 </td>
 </tr>
 <tr><td> DESTROY_NOTIFY </td><td>  c_funptr </td><td>  optional </td><td>  A destroy notify subroutine.
+</td>
+</tr></table>
+
+ This routine is always accessed by one of the interfaces,
+ hl_gtk_tree_set_cell_data_func or hl_gtk_listn_set_cell_data_func.
+
+#### hl_gtk_list_tree_add_column
+
+
+```fortran
+  subroutine hl_gtk_list_tree_add_column(icol, view, is_list, type, &
+       & editable, ixpad, iypad, align, titles, sortable, width,&
+       & renderers, edited, data_edited, edited_text, data_edited_text, &
+       & toggled, data_toggled, edited_spin, data_edited_spin, edited_combo, &
+       & data_edited_combo, changed_combo, data_changed_combo, toggled_radio, &
+       & data_toggled_radio)
+    integer, intent(in) :: icol
+    type(c_ptr), intent(in) :: view
+    logical, intent(in) :: is_list
+    integer(kind=type_kind), intent(in) :: type
+    integer(kind=c_int), dimension(:), optional, intent(in) :: editable, &
+         & ixpad, iypad, sortable, width
+    real(kind=c_float), intent(in), optional, dimension(:) :: align
+    character(len=*), dimension(:), intent(in), optional :: titles, renderers
+    type(c_funptr), optional :: edited, edited_text, toggled, edited_spin, &
+         & edited_combo, changed_combo, toggled_radio
+    type(c_ptr), optional, intent(in) :: data_edited, data_edited_text, &
+         & data_toggled, data_edited_spin, data_edited_combo, &
+         & data_changed_combo, data_toggled_radio
+
+```
+ Add a column to a list or tree view. (private)
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ICOL </td><td>  int </td><td>  required </td><td>  The column number
+
+</td>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The list or tree view to modify
+
+</td>
+</tr>
+<tr><td> IS_LIST </td><td>  logical </td><td>  required </td><td>  .true. for a list, .false. for a tree.
+</td>
+</tr></table>
+
+ The optional arguments are identical to the corresponding arguments in
+ hl_gtk_listn_new and hl_gtk_tree_new.
+
+ This routine is not called by the application developer, but exists to
+ reduce code duplication.
+
+#### hl_gtk_list_tree_set_gvalue
+
+
+```fortran
+  subroutine hl_gtk_list_tree_set_gvalue(val, ctype, svalue, fvalue, dvalue, &
+       & ivalue, lvalue, l64value, logvalue, i8value, pbvalue)
+    type(c_ptr), intent(inout) :: val
+    integer(kind=type_kind) :: ctype
+    character(len=*), intent(in), optional :: svalue
+    real(kind=c_float), intent(in), optional :: fvalue
+    real(kind=c_double), intent(in), optional :: dvalue
+    integer(kind=c_int), intent(in), optional :: ivalue
+    integer(kind=c_long), intent(in), optional :: lvalue
+    integer(kind=c_int64_t), intent(in), optional :: l64value
+    logical, intent(in), optional :: logvalue
+    integer(kind=c_int8_t), intent(in), optional :: i8value
+    type(c_ptr), intent(in), optional :: pbvalue
+
+```
+ Set a gvalue to the appropriate type and value to set a list or
+ tree cell. (private)
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VAL </td><td>  c_ptr </td><td>  required </td><td>  The C address of the gvalue.
+
+</td>
+</tr>
+<tr><td> CTYPE </td><td>  int(kind_type)  </td><td>  required </td><td>  The type of the cell.
+</td>
+</tr></table>
+
+ The optional arguments are the same as for the set_cell routines.
+
+#### hl_gtk_list_tree_get_gvalue
+
+
+```fortran
+  subroutine hl_gtk_list_tree_get_gvalue(val, ctype, &
+       & svalue, fvalue, dvalue, ivalue, lvalue, l64value, logvalue, &
+       & i8value, pbvalue)
+    type(c_ptr), intent(in) :: val
+    integer(kind=type_kind), intent(in) :: ctype
+    character(len=*), intent(out), optional :: svalue
+    real(kind=c_float), intent(out), optional :: fvalue
+    real(kind=c_double), intent(out), optional :: dvalue
+    integer(kind=c_int), intent(out), optional :: ivalue
+    integer(kind=c_long), intent(out), optional :: lvalue
+    integer(kind=c_int64_t), intent(out), optional :: l64value
+    logical, intent(out), optional :: logvalue
+    integer(kind=c_int8_t), intent(out), optional :: i8value
+    type(c_ptr), intent(out), optional :: pbvalue
+
+```
+ Get the contents of a Gvalue (private)
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VAL </td><td>  c_ptr </td><td>  required </td><td>  The GValue
+
+</td>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
+</td>
+</tr></table>
+
+ The output arguments are identical to the get_cell routines.
+
+#### hl_gtk_list_tree_type_adjust
+
+
+```fortran
+  subroutine hl_gtk_list_tree_type_adjust(types, renderers)
+    integer(kind=type_kind), dimension(:), intent(inout) :: types
+    character(len=*), dimension(:), intent(in) :: renderers
+
+```
+ Ensure that the types are appropriate to the renderers.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TYPES </td><td>  type_kind </td><td>  required </td><td>  The list of types (updated as needed)
+
+</td>
+</tr>
+<tr><td> RENDERERS </td><td>  f_string() </td><td>  required </td><td>  The list of renderers.
 </td></tr></table>
+
+
+#### hl_gtk_list_tree_config_spin
+
+
+```fortran
+  subroutine hl_gtk_list_tree_config_spin(view, colno, vmin, vmax, &
+       & step, bigstep, value, digits, rate)
+    type(c_ptr), intent(in) :: view
+    integer(kind=c_int), intent(in) :: colno
+    real(kind=c_double), intent(in), optional :: vmin, vmax, step, &
+         & bigstep, value
+    integer(kind=c_int), intent(in), optional :: digits
+    real(kind=c_double), intent(in), optional :: rate
+
+```
+ Set up a spin button in a list or tree.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The treeview containing the spin button.
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  int </td><td>  required </td><td>  The column with the spin button.
+
+</td>
+</tr>
+<tr><td> MIN </td><td>  double </td><td>  optional </td><td>  The minimum value for the spin button
+
+</td>
+</tr>
+<tr><td> MAX </td><td>  double </td><td>  optional </td><td>  The maximum value for the spin button.
+
+</td>
+</tr>
+<tr><td> STEP </td><td>  double </td><td>  optional </td><td>  The step size for the spin button.
+
+</td>
+</tr>
+<tr><td> BIGSTEP </td><td>  double </td><td>  optional </td><td>  The "jump" size for the spin button (not
+ 		actually very useful).
+
+</td>
+</tr>
+<tr><td> VALUE </td><td>  double </td><td>  optional </td><td>  The value for the spin button.
+
+</td>
+</tr>
+<tr><td> DIGITS </td><td>  int </td><td>  optional </td><td>  How many digits to show.
+
+</td>
+</tr>
+<tr><td> RATE </td><td>  double </td><td>  optional </td><td>  The climb rate.
+</td>
+</tr></table>
+
+ This routine is always called through the interfaces,
+ hl_gtk_listn_config_spin or  hl_gtk_tree_config_spin
+
+#### hl_gtk_list_tree_combo_model_attach
+
+
+```fortran
+  subroutine hl_gtk_list_tree_combo_model_attach(renderer, cmodel, colno)
+    type(c_ptr), intent(in) :: renderer
+    type(c_ptr), intent(in), optional :: cmodel
+    integer(kind=c_int), optional, intent(in) :: colno
+
+```
+ Create a tree model suitable for a GtkCellRendererCombo and attach
+ it to the renderer.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> RENDERER </td><td>  c_ptr </td><td>  required </td><td>  The renderer to which the model
+ 		will be attached.
+
+</td>
+</tr>
+<tr><td> CMODEL </td><td>  c_ptr </td><td>  optional </td><td>  A custom model for the combobox
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  int </td><td>  optional </td><td>  Which column of the custom model contains
+ 		the text.
+ 
+ This routine is automatically called by the list/tree constructor if needed.
+ To explicitly set a different model, use one of its aliases
+ hl_gtk_listn_combo_set_model or hl_gtk_tree_combo_set_model.
+ The default model is a 1-column list with the strings (indices can
+ be obtained from the PATH argument in the edited hander.
+</td></tr></table>
+
+
+#### hl_gtk_list_tree_combo_model_config
+
+
+```fortran
+  subroutine  hl_gtk_list_tree_combo_model_config(view, colno, vals, &
+       & append, has_entry)
+    type(c_ptr), intent(in) :: view
+    integer(kind=c_int), intent(in) :: colno
+    character(len=*), intent(in), dimension(:), optional :: vals
+    integer(kind=c_int), intent(in), optional :: append, has_entry
+
+```
+ Set the strings in the combo model.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> VIEW </td><td>  c_ptr </td><td>  required </td><td>  The tree view that contains the combo
+ 		cell renderer.
+
+</td>
+</tr>
+<tr><td> COLNO </td><td>  c_int </td><td>  required </td><td>  The column number of the combo renderer.
+
+</td>
+</tr>
+<tr><td> VALS </td><td>  f_string() </td><td>  required </td><td>  The strings for the combo box.
+
+</td>
+</tr>
+<tr><td> APPEND </td><td>  c_int </td><td>  optional </td><td>  Set to TRUE to add the strings to those
+ 		already present, otherwise the strings are replaced.
+
+</td>
+</tr>
+<tr><td> HAS_ENTRY </td><td>  c_int </td><td>  optional </td><td>  Set to TRUE to add an entry field to
+ 		the combo. Set to FALSE to remove an entry field.
+</td>
+</tr></table>
+
+ This routine is always accessed by its aliases hl_gtk_tree_config_combo
+ or hl_gtk_listn_config_combo
+
 
 ### Pulldown Menu
 
@@ -3375,6 +4116,7 @@ Implements the GtkMenuBar menu system.
  Normally if the label does not need Pango markup, then
  gtk_menu_item_set_label can be used.
 
+
 ### Progress Bar
 
 Implements the GtkProgressBar widget. Includes the facility to
@@ -3445,9 +4187,10 @@ make a bar display "n of m" as well as the usual fraction.
 </tr></table>
 
  This routine is normally accessed via the generic interface
- hl_gtk_progress_bar
+ hl_gtk_progress_bar_set
 
 #### hl_gtk_progress_bar_set_ii
+
 
 ```fortran
   subroutine hl_gtk_progress_bar_set_ii(bar, val, maxv, string, text)
@@ -3488,6 +4231,7 @@ make a bar display "n of m" as well as the usual fraction.
 
  This routine is normally accessed via the generic interface
  hl_gtk_progress_bar_set
+
 
 ### Sliders and Spin buttons
 
@@ -4142,6 +4886,7 @@ interfaces are very similar, which is why they are grouped together here.
  required arguments, and it seems less annoying to use a separate
  call than to specify an unchanged bound.
 
+
 ### ComboBox
 
 This interface implements the GtkComboBoxText widget for making a chooser.
@@ -4300,6 +5045,7 @@ is adequate for the vast majority of uses.
 </td></tr></table>
 
 
+
 ### Dialogue
 
 The message dialogue provided is here because, the built-in message
@@ -4354,6 +5100,7 @@ based around the plain GtkDialog family.
 </tr></table>
 
  The return value is the response code, not the widget.
+
 
 ### File Choosers
 
@@ -4639,6 +5386,134 @@ the filter specification is used as the name.
  The application developer should never need to use this routine directly.
 
 
+
+### Infobar
+
+Convenience interface for the GtkInfoBar widget.
+This is created because the rouine for adding multiple buttons is
+variadic, and setting the message involves several levels of indirection.
+
+#### hl_gtk_info_bar_new
+
+
+```fortran
+  function hl_gtk_info_bar_new(buttons, ids, response, data_response, close, &
+       & data_close, auto_show, type, default, horizontal, buttons_below) &
+       & result(infobar)
+    type(c_ptr) :: infobar
+    character(len=*,kind=c_char), dimension(:), intent(in), optional :: buttons
+    integer(kind=c_int), dimension(:), intent(in), optional :: ids
+    type(c_funptr), optional :: response, close
+    type(c_ptr), intent(in), optional :: data_response, data_close
+    integer(kind=c_int), intent(in), optional :: auto_show, type, default
+    integer(kind=c_int), intent(in), optional :: horizontal, buttons_below
+
+```
+ Create a new info bar.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> BUTTONS </td><td>  f_string() </td><td>  optional </td><td>  The buttons to add to the 
+
+</td>
+</tr>
+<tr><td> IDS </td><td>  c_int() </td><td>  optional </td><td>  The response IDs for the buttons. If buttons are
+ 		specified and no IDS are given, then the button index is used.
+
+</td>
+</tr>
+<tr><td> RESPONSE </td><td>  c_funptr </td><td>  optional </td><td>  The handler for a button pressed (has
+ 		an extra argument which is the button ID.
+
+</td>
+</tr>
+<tr><td> DATA_RESPONSE </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the response handler.
+
+</td>
+</tr>
+<tr><td> CLOSE </td><td>  c_funptr </td><td>  optional </td><td>  The handler for closing the bar by a
+ 		key action.
+
+</td>
+</tr>
+<tr><td> DATA_CLOSE </td><td>  c_ptr </td><td>  optional </td><td>  User data to pass to the close handler.
+
+</td>
+</tr>
+<tr><td> AUTO_SHOW </td><td>  boolean </td><td>  optional </td><td>  Whether the info bar should be displayed
+ 		when its parent is shown by gtk_widget_show_all. Default=FALSE.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  The initial message type.
+
+</td>
+</tr>
+<tr><td> DEFAULT </td><td>  c_int </td><td>  optional </td><td>  Set the initial default response ID.
+
+</td>
+</tr>
+<tr><td> HORIZONTAL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to lay the buttons in a
+ 		row rather than a column.
+
+</td>
+</tr>
+<tr><td> BUTTONS_BELOW </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to place the buttons
+ 		below the message rather than to the right.
+</td></tr></table>
+
+
+#### hl_gtk_info_bar_message
+
+
+```fortran
+  subroutine hl_gtk_info_bar_message(infobar, message, type, default, &
+       & ids, state)
+    type(c_ptr), intent(in) :: infobar
+    character(kind=c_char), dimension(*), intent(in) :: message
+    integer(kind=c_int), intent(in), optional :: type, default
+    integer(kind=c_int), intent(in), optional, dimension(:) :: ids, state
+
+```
+ Show a message in an infobar
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> INFOBAR </td><td>  c_ptr </td><td>  required </td><td>  The infobar to update.
+
+</td>
+</tr>
+<tr><td> MESSAGE </td><td>  c_str </td><td>  required </td><td>  The message to display.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  The severity level of the message.
+
+</td>
+</tr>
+<tr><td> DEFAULT </td><td>  c_int </td><td>  optional </td><td>  Set the default response ID.
+
+</td>
+</tr>
+<tr><td> IDS </td><td>  c_int() </td><td>  optional </td><td>  Response IDs whose sensituvity will be set.
+
+</td>
+</tr>
+<tr><td> STATE </td><td>  boolean() </td><td>  optional </td><td>  Sensitivity states of the IDS.
+</td>
+</tr></table>
+
+ To set buttons to be sensitive or not, you must give BOTH ids
+ and state, and they must be the same length.
+
 ### Misc utility functions
 
 Assorted functions and subroutines that don't fit anywhere else.
@@ -4688,6 +5563,8 @@ Assorted functions and subroutines that don't fit anywhere else.
 <tr><td> HORIZONTAL </td><td>  boolean  </td><td>  optional  </td><td>  Set to TRUE to make
  		a vertical separator.
 </td></tr></table>
+
+
 
 
 ### Accelerator
@@ -4747,3 +5624,588 @@ menu item).
  		use ACCEL_FLAGS=0).
 </td></tr></table>
 
+
+### GDK_PIXBUF_HL
+
+Some routines to facilitate the use of GDK pixbufs from Fortran.
+Allows the use of short-int images to avoid the issues that may result
+from Fortran's 8-bit integers being signed while GdkPixbuf pixels are
+unsigned.
+
+#### hl_gdk_pixbuf_new_empty
+
+
+```fortran
+  function hl_gdk_pixbuf_new_empty(width, height, alpha, bits) &
+       & result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int), intent(in) :: width, height
+    integer(kind=c_int), intent(in), optional :: alpha, bits
+
+```
+ Create a new empty pixbuf of the given size
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  required </td><td>  The width in pixels of the pixbuf
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  required </td><td>  The height in pixels of the pixbuf
+
+</td>
+</tr>
+<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Whether to include an alpha channel
+ 		(default=FALSE)
+
+</td>
+</tr>
+<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  The nuber of bits per sample (default=8).
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_file
+
+
+```fortran
+  function hl_gdk_pixbuf_new_file(file, width, height, aspect, &
+       & error) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    character(len=*), intent(in) :: file
+    integer(kind=c_int), optional, intent(in) :: width, height, aspect
+    character(len=*), optional, intent(out) :: error
+
+```
+ Read an image file into a new pixbuf
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> FILE </td><td>  string </td><td>  required </td><td>  The file to read
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  The desired width for the pixbuf
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  The desired height for the pixbuf
+
+</td>
+</tr>
+<tr><td> ASPECT </td><td>  boolean </td><td>  optional </td><td>  If sizing is given then set to TRUE
+ 		to preserve the aspect ratio, or FALSE not to. If both
+ 		dimensions are given, then the default is FALSE, if one is
+ 		given, the default is TRUE.
+
+</td>
+</tr>
+<tr><td> ERROR </td><td>  gerror </td><td>  optional </td><td>  The error code & message.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data8
+
+
+```fortran
+  function hl_gdk_pixbuf_new_data8(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an RGB(A) array of values.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data8g
+
+
+```fortran
+  function hl_gdk_pixbuf_new_data8g(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an GS array of values.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data16
+
+
+```fortran
+  function hl_gdk_pixbuf_new_data16(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an RGB(A) array of values.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data16g
+
+
+```fortran
+  function hl_gdk_pixbuf_new_data16g(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_short), dimension(:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an RGB(A) array of values. This version
+ uses 2-byte integers to avoid the signing issues of the c_int8_t type.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  short </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_get_pixels8
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_pixels8(pixbuf, pixels)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), allocatable, intent(out) :: pixels
+
+```
+ Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
+ array
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Will contain the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_get_pixels
+ interface. Implemented as a subroutine to allow this.
+
+#### hl_gdk_pixbuf_get_pixels16
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_pixels16(pixbuf, pixels)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), allocatable, intent(out) :: pixels
+
+```
+ Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
+ array. This version returns as a short array to evade the signing issues
+ of 8-bit integers in Fortran
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Will contain the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_get_pixels
+ interface. Implemented as a subroutine to allow this.
+
+#### hl_gdk_pixbuf_set_pixels8
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels8(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixuf from a Fortran array.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface.
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels8g
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels8g(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixuf from a Fortran array (greyscale).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface.
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels16
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels16(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixuf from a Fortran array (16-bit).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface. 
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels16g
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels16g(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixuf from a Fortran array (16-bit, greyscale).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface. 
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_info
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_info(pixbuf, nchannels, bits, alpha, &
+       & height, width, rowstride)
+
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int), optional, intent(out) :: nchannels, bits, alpha, &
+         & height, width, rowstride
+
+```
+ Return information about an existing pixbuf.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to be queried.
+
+</td>
+</tr>
+<tr><td> NCHANNELS </td><td>  int </td><td>  optional </td><td>  How many channels does the pixbuf have?
+
+</td>
+</tr>
+<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  How many bits per pixel?
+
+</td>
+</tr>
+<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Does the pixbuf have an alpha channel?
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  How many rows in the image.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  How many columns in the image.
+
+</td>
+</tr>
+<tr><td> ROWSTRIDE </td><td>  int </td><td>  optional </td><td>  How many bytes between the start of
+ 		successive rows.
+</td></tr></table>
+
+</td></tr></table>
+
+
+#### hl_gdk_pixbuf_get_formats
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_formats(names, writable, description, &
+       & scalable, license)
+
+    character(len=*), intent(out), dimension(:), allocatable :: names
+    logical, intent(out), dimension(:), allocatable, optional :: writable, &
+         & scalable
+    character(len=*), intent(out), dimension(:), allocatable, &
+         & optional :: license
+    character(len=*), intent(out), dimension(:), allocatable, &
+         & optional :: description
+
+```
+ Get information about the available file formats for reading/writing
+ pixbufs.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NAMES </td><td>  f_string() </td><td>  required </td><td>  The names found
+
+</td>
+</tr>
+<tr><td> WRITABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are writable.
+
+</td>
+</tr>
+<tr><td> DESCRIPTION </td><td>  f_string() </td><td>  optional </td><td>  Descriptions of the formats.
+
+</td>
+</tr>
+<tr><td> SCALABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are scalable.
+
+</td>
+</tr>
+<tr><td> LICENSE </td><td>  f_string() </td><td>  optional </td><td>  The licence of the format module.
+</td></tr></table>
+
+
+#### hl_gdk_pixbuf_format_info
+
+
+```fortran
+  function hl_gdk_pixbuf_format_info(name, mime_types, extensions, &
+       & writable, scalable, description, license) result(found)
+
+    logical :: found
+    character(len=*), intent(in) :: name
+    character(len=*), intent(out), optional, allocatable, &
+         & dimension(:) :: mime_types, extensions
+    logical, intent(out), optional :: writable, scalable
+    character(len=*), intent(out), optional :: description, license
+
+```
+ Get information about a specific file type.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NAME </td><td>  string </td><td>  required </td><td>  The file type to query.
+
+</td>
+</tr>
+<tr><td> MIME_TYPE </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of mime-types
+		associated with this file type.
+
+</td>
+</tr>
+<tr><td> EXTENSIONS </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of file
+		extensions normally used for this type.
+
+</td>
+</tr>
+<tr><td> WRITABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is writable.
+
+</td>
+</tr>
+<tr><td> SCALABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is scalable.
+
+</td>
+</tr>
+<tr><td> DESCRIPTION </td><td>  f_string </td><td>  optional </td><td>  A description of the file type.
+
+</td>
+</tr>
+<tr><td> LICENSE </td><td>  f_string </td><td>  optional </td><td>  The license of the module for the
+		file type.
+</td>
+</tr></table>
+
+ Returns .true. if the type is found, .false. if it is not.
+
+#### hl_gdk_pixbuf_format_find
+
+
+```fortran
+  function hl_gdk_pixbuf_format_find(mime_type, extension) result(name)
+    character(len=hl_gdk_pixbuf_type_len) :: name
+    character(len=*), intent(in), optional :: mime_type, extension
+
+```
+ Find the format type appropriate to a mime_type or a
+ filename extension.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> MIME_TYPE </td><td>  f_string </td><td>  optional </td><td>  The mime-type to match.
+
+</td>
+</tr>
+<tr><td> EXTENSION </td><td>  f_string </td><td>  optional </td><td>  The file extension to match.
+</td>
+</tr></table>
+
+ If no match is found then an empty string is returned.
+ Mime_type has precedence over extension.

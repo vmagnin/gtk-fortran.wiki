@@ -22,8 +22,11 @@ works correctly.
 * hl_gtk_drawing_area_get_surface; Get the backing cairo surface
 * hl_gtk_drawing_area_expose_cb; Default callback for expose events.
 * hl_gtk_drawing_area_destroy_cb; Default callback for destroy signal
+* hl_gtk_drawing_area_resize_cb; Default callback for size-allocate signal
 * hl_gtk_drawing_area_cairo_new; Create a cairo context attached to the
 backing surface.
+* hl_gtk_drawing_area_resize: Resize the drawing area and the backing
+surface
 * hl_gtk_drawing_area_cairo_destroy; Destroy the context.
 
 #### hl_gtk_drawing_area_new
@@ -37,26 +40,24 @@ backing surface.
        & configure_event, data_configure, key_press_event, data_key_press, &
        & key_release_event, data_key_release, enter_event, data_enter, &
        & leave_event, data_leave, destroy, data_destroy, event_mask, &
-       & event_exclude, auto_add_mask, tooltip, has_alpha, focus_out_event, &
-       & data_focus_out, focus_in_event, data_focus_in) result(plota)
- 
+       & event_exclude, auto_add_mask, &
+       & tooltip, has_alpha, size_allocate, data_size_allocate) result(plota)
+
     type(c_ptr) :: plota
     type(c_ptr), intent(out), optional :: scroll
     integer(kind=c_int), intent(in), optional, dimension(2) :: size, ssize
     type(c_funptr), optional :: expose_event, button_press_event, &
          & button_release_event, scroll_event, key_press_event, &
          & key_release_event, motion_event, realize, configure_event,&
-         & enter_event, leave_event, destroy
+         & enter_event, leave_event, destroy, size_allocate
     type(c_ptr), intent(in), optional :: data_expose, data_button_press, &
          & data_button_release, data_scroll, data_motion, data_realize, &
          & data_configure, data_key_press, data_key_release, data_enter, &
-         & data_leave, data_destroy
+         & data_leave, data_destroy, data_size_allocate
     integer(kind=c_int), intent(in), optional :: event_mask, event_exclude
     integer(kind=c_int), intent(in), optional :: auto_add_mask
     character(kind=c_char), dimension(*), optional, intent(in) :: tooltip
     integer(kind=c_int), intent(in), optional :: has_alpha
-    type(c_funptr), optional :: focus_out_event, focus_in_event
-    type(c_ptr), optional :: data_focus_out, data_focus_in
 
 ```
  A high-level drawing area
@@ -212,29 +213,17 @@ backing surface.
 </tr>
 <tr><td> HAS_ALPHA </td><td>  boolean </td><td>  optional </td><td>  If a pixbuf is used, should it have
  		an alpha (transparency) channel (default=FALSE)
-</td>
-</tr>
-<tr><td> FOCUS_OUT_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-out-event"
- 		signal, this is a GDK event rather than a GTK signal, so the
- 		call back is a function of 3 arguments returning gboolean.
 
 </td>
 </tr>
-<tr><td> DATA_FOCUS_OUT </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_out_event
- 		callback
+<tr><td> SIZE_ALLOCATE </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the
+ 		'size-allocate' signal
 
 </td>
 </tr>
-<tr><td> FOCUS_IN_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "focus-in-event"
- 		signal, this is a GDK event rather than a GTK signal, so the
- 		call back is a function of 3 arguments returning gboolean.
-
+<tr><td> DATA_SIZE_ALLOCATE </td><td>  c_ptr </td><td>  optional </td><td>  Data for size_allocate.
 </td>
-</tr>
-<tr><td> DATA_FOCUS_IN </td><td>  c_ptr </td><td>  optional </td><td>  Data to pass to the focus_in_event
- 		callback
-</td>
-</table>
+</tr></table>
 
  Odd notes on mask interactions and other things.
 
@@ -246,6 +235,8 @@ backing surface.
  * Adding a tooltip looks to implicitly enable some events.
  * An example where an explict EVENT_MASK and EVENT_EXCLUDE might be
  useful would be to enable motion events only if a button is down.
+ * If an explicit size is given then the drawing area cannot be made
+ smaller than that by resizing the containing window
 
 #### hl_gtk_drawing_area_get_surface
 
@@ -325,6 +316,31 @@ backing surface.
 </td></tr></table>
 
 
+#### hl_gtk_drawing_area_resize_cb
+
+
+```fortran
+  subroutine hl_gtk_drawing_area_resize_cb(area, data) bind(c)
+    type(c_ptr), value :: area, data
+
+```
+ Default call back for resizing the drawing area, just
+ copies the old backing store to the new one
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> AREA </td><td>  c_ptr </td><td>  required </td><td>  The drawing area being destroyed.
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  required </td><td>  User data for the callback (not used)
+</td></tr></table>
+
+
 #### hl_gtk_drawing_area_cairo_new
 
 
@@ -361,8 +377,17 @@ backing surface.
 
 ```
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> </td><td>  </td><td>  </td><td> 
 
  Update the backing surface and destroy the cairo context
+</td>
+</tr></table>
+
 
 <table>
 <tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
@@ -383,3 +408,63 @@ backing surface.
  This is called following drawing operations to the context created by
  `hl_gtk_drawing_area_cairo_new`. N.B. This does not update the window,
  use gtk_widget_queue_draw to do that.
+
+#### hl_gtk_drawing_area_resize
+
+
+```fortran
+  subroutine hl_gtk_drawing_area_resize(area, size, copy)
+    type(c_ptr), intent(in) :: area
+    integer(kind=c_int), intent(in), optional, dimension(2) :: size
+    logical, optional, intent(in) :: copy
+
+```
+ Resize a drawing area and its backing store.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> AREA </td><td>  c_ptr </td><td>  required </td><td>  The area to resize.
+
+</td>
+</tr>
+<tr><td> SIZE </td><td>  int(2)  </td><td>  optional </td><td>  The new size, if omitted, then the
+ 		backing store is resized to match the drawing area (e.g.
+ 		after resizing the containing window).
+</td></tr></table>
+
+
+### These routines are obsolete, but are retained for the time being to
+
+let older codes work
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
