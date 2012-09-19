@@ -30,7 +30,7 @@ The module `plplot_extra` provides an interface to the `pl_cmd` routine and also
 ### Plplot 5.9.7
 
 In plplot 5.9.7 a number of definitions are missing from the Fortran modules which prevent some of the examples from building. In this case the following lines in plplot_extra.f90 should be uncommented:
-````fortran
+```fortran
   integer, parameter :: DRAW_LINEX = 1
   integer, parameter :: DRAW_LINEY = 2
   integer, parameter :: DRAW_LINEXY = 3
@@ -41,7 +41,7 @@ In plplot 5.9.7 a number of definitions are missing from the Fortran modules whi
   integer, parameter :: DRAW_SIDES = 64
   integer, parameter :: FACETED = 128
   integer, parameter :: MESH = 256
-````
+```
 
 ## The examples
 
@@ -60,7 +60,7 @@ In the following section we will highlight the key features of the first plplot 
 
 These variables are shared by all of the other modules and the main program.
 
-````fortran
+```fortran
 module common_ex1
   use iso_c_binding      ! Enable the c-binding routines & constants.
 
@@ -84,7 +84,7 @@ module common_ex1
   ! The top-level window must be here as its destroy signal need not come from it.
   type(c_ptr) :: window
 end module common_ex1
-````
+```
 
 For convenience all the gtk and system `use` statements are in this module. 
 
@@ -92,7 +92,7 @@ For convenience all the gtk and system `use` statements are in this module.
 
 The main program creates the interface and does the initial drawing of the plots.
 
-````fortran
+```fortran
 program cairo_plplot_ex1
 
   use handlers_ex1              ! This gives the main program access to the signal handlers
@@ -143,13 +143,13 @@ program cairo_plplot_ex1
 
   print *, "All done"
 end program cairo_plplot_ex1
-````
+```
 
 ### The plotting code
 
 Here we will only discuss how to set up the plplot to access the gtk-fortran drawing surface. A discussion of how to make plots using plplot is beyond the scope of this document. The actual plotting code is take straight from the Fortran 95 version of [example 1 on the plplot examples page](http://plplot.sourceforge.net/examples.php?demo=01&lbind=F95).
 
-````fortran
+```fortran
 module plplot_code_ex1
   use plplot, PI => PL_PI
   use common_ex1
@@ -222,19 +222,20 @@ contains
     call hl_gtk_drawing_area_cairo_destroy(cc)
 
   end subroutine x01f95
-````
+```
 The crucial points here are:
 * Getting a cairo context for the cairo surface used by the drawing area (`hl_gtk_drawing_area_cairo_new`).
 * The selection of the `extcairo` driver. This is the only driver that can be used to write to a gtk_drawing_area (actually there is a kludgy way to do it using the `mem` driver and pixbufs but it is messy and not compatible with the refresh management of the high-level drawing area).
 * Setting the driver options with `plsetopt`, most notably the geometry. Rather than using globals for the geometry, it would also be possible to use `cairo_get_target` to get the cairo context's drawing surface and then `cairo_image_surface_get_width` and `cairo_image_surface_get_height`, or `gtk_widget_get_allocated_width` and `gtk_widget_get_allocated_height` to find the geometry.
 * The call to `pl_cmd` this must come **after** the call to `plinit` or `plstar`. This call connects the driver's output to the cairo context.
-* Destroying the cairo context after drawing.
+* Destroying the cairo context after drawing (N.B. This just releases the reference obtained at the start).
+* If you draw **after** starting `gtk_main` you also need a call to `gtk_widget_queue_draw` after the `plend` call, see example `hl_plplot8e.f90`.
 
 ### Callbacks
 
 The callback routines (also sometimes called event handlers or signal handlers) specify actions to be taken when GTK+ signals or GDK events are emitted by widgets.
 
-````fortran
+```fortran
 module handlers_ex1
 
   use common_Ex1
@@ -259,7 +260,7 @@ contains
   end subroutine quit_cb
 
 end module handlers_ex1
-````
+```
 
 This is pretty much as simple as it gets. There are 2 callbacks one for the `delete-event` event from the main window (caused by clicking the window-manager delete/close button on the main window) and one for the `clicked` signal from the `Quit` button. (In fact we could use the `destroy` signal rather than the delete event which would allow both methods of exiting to share a callback).
 
