@@ -206,6 +206,8 @@ This section summarizes what works with available packages on various distros.
   <td>TinyCore</td><td>Current</td><td>No/1</td><td>No/3</td></tr>
 </tr><tr>
 <td>Debian Sid, PPC</td><td>Current/10</td><td>Current/10</td><td>Yes</td>
+</tr><tr>
+<td>Chakra</td><td>Current</td><td>No/11</td><td>Not yet tested</td>
 </tr>
 </table>
 
@@ -223,3 +225,4 @@ This section summarizes what works with available packages on various distros.
 8. Issues with gtk+3 configuration.
 9. No plplot packages apparent.
 10. Some sign errors for signed/unsigned chars.
+11. Memory corruption errors on all tests.
