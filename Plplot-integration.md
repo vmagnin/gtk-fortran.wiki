@@ -48,6 +48,7 @@ In plplot 5.9.7 a number of definitions are missing from the Fortran modules whi
 Four examples from the plplot examples page have been adapted to work within gtk-fortran, these are, included in the `plplot` subdirectory of gtk-fortran.
 
 * Example 1: Four basic x-y plots in a 2x2 layout. These are embedded in a scrolled window. (`hl_plplot1e.f90`)
+* Example 4: Two logarithmic x-y plots. Displayed in separate drawing areas in a notebook. (`hl_plplot4e.f90`)
 * Example 8: A 3-D surface plot. With controls to set the options. The window can be resized. (`hl_plplot8e.f90`)
 * Example 17: A constantly updating strip plot. (`hl_plplot17e.f90`)
 * Example 30: A demonstration of gradients and transparency. (`hl_plplot30.f90`)
