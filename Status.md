@@ -1,6 +1,17 @@
 This page presents the current gtk-fortran status.
 
 #Wrapper statistics
+
+##GTK+ 3.6.0, GLib 2.34.1
+Dec. 12, 2012
+
+* nb_files scanned = 606
+* nb_generated_interfaces = 8816
+* nb_type_errors = 856
+* nb_errors (others) = 276
+* nb_lines treated = 24764
+* nb_variadic functions = 90
+
 ##GTK+ 2.24.10, GLib 2.32.3
 July 27, 2012
 
