@@ -26,8 +26,8 @@ The high-level interface provides convenience interfaces for:
     character(kind=c_char), dimension(*), intent(in), optional :: title
     type(c_funptr), optional :: destroy, delete_event
     type(c_ptr), optional :: data_destroy, data_delete_event
-    integer, optional, intent(in) :: border
-    integer, optional, intent(in), dimension(2) :: wsize
+    integer(kind=c_int), optional, intent(in) :: border
+    integer(kind=c_int), optional, intent(in), dimension(2) :: wsize
     integer(kind=c_int), intent(in), optional :: sensitive, resizable, decorated
     integer(kind=c_int), intent(in), optional :: deletable, above, below
     type(c_ptr), intent(in), optional :: parent
@@ -422,10 +422,7 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> SWITCH_PAGE </td><td>  c_funptr </td><td>  optional </td><td>  A callback to be called when the page
  		selection is changed (signal switch-page). Note that this
-
-</td>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
+ 		callback has 4 arguments; the notebook, the selected page, the
  		index of that page and the user data.
 
 </td>
@@ -912,7 +909,7 @@ optional BUFFER argument to the constructor.
        & data_focus_in, data_focus_out, size) result(entry)
 
     type(c_ptr) :: entry
-    integer, intent(in), optional :: len
+    integer(kind=c_int), intent(in), optional :: len
     integer(c_int), intent(in), optional :: editable
     type(c_funptr), optional :: activate, focus_in_event, focus_out_event
     type(c_ptr), optional :: data
@@ -1511,14 +1508,15 @@ optional BUFFER argument to the constructor.
 
 
 
+
 ### Lists and Trees
 
 These functions attempt to hide some of the complexity of the GtkTreeView
 system of widgets and object, while still allowing the main functionality
-to be accessed. Only "text" displays (this includes numeric values) are
-supported.
+to be accessed. Most possible renderers are supported (spinner is not).
 
 There are three types of list and tree supported.
+
 1. listn; A multi-column flat list.
 2. list1; A single-column flat list, that allows only string values.
    (This is now implemented by calls to the corresponding listn routines).
@@ -2920,7 +2918,7 @@ There are three types of list and tree supported.
          & intent(out), optional :: indices
     integer(kind=c_int), dimension(:), allocatable, target, &
          & intent(out), optional :: depths
-    type(c_ptr), optional :: selection
+    type(c_ptr), intent(in), optional :: selection
 
 ```
  Get the indices of the selected rows
@@ -3473,8 +3471,8 @@ There are three types of list and tree supported.
        & toggled, data_toggled, edited_spin, data_edited_spin, edited_combo, &
        & data_edited_combo, changed_combo, data_changed_combo, toggled_radio, &
        & data_toggled_radio)
-    integer, intent(in) :: icol
-    type(c_ptr), intent(in) :: view
+    integer(kind=c_int), intent(in) :: icol
+    type(c_ptr), intent(in), target :: view
     logical, intent(in) :: is_list
     integer(kind=type_kind), intent(in) :: type
     integer(kind=c_int), dimension(:), optional, intent(in) :: editable, &
@@ -3584,7 +3582,7 @@ There are three types of list and tree supported.
 
 </td>
 </tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
+<tr><td> CTYPE </td><td>  int(type_kind) </td><td>  required </td><td>  The type of value it contains.
 </td>
 </tr></table>
 
@@ -3763,6 +3761,7 @@ There are three types of list and tree supported.
  or hl_gtk_listn_config_combo
 
 
+
 ### Pulldown Menu
 
 Implements the GtkMenuBar menu system.
@@ -3771,10 +3770,10 @@ Implements the GtkMenuBar menu system.
 
 
 ```fortran
-  function hl_gtk_menu_new(orientation) result(menu)
+  function hl_gtk_menu_new(orientation, bar) result(menu)
 
     type(c_ptr) :: menu
-    integer(kind=c_int), intent(in), optional :: orientation
+    integer(kind=c_int), intent(in), optional :: orientation, bar
 
 ```
  Menu initializer (mainly for consistency)
@@ -3786,7 +3785,12 @@ Implements the GtkMenuBar menu system.
 </th>
 </tr>
 <tr><td> ORIENTATION </td><td>  integer </td><td>  optional </td><td>  Whether to lay out the top level
- 		horizontaly or vertically.
+ 		horizontally or vertically.
+
+</td>
+</tr>
+<tr><td> BAR </td><td>  boolean </td><td>  optional </td><td>  Set this to FALSE to create a GtkMenu rather than
+ 		a GtkMenuBar (useful in creating context menus).
 </td></tr></table>
 
 
@@ -3946,7 +3950,7 @@ Implements the GtkMenuBar menu system.
     integer(kind=c_int), optional, intent(in) :: sensitive, is_markup
 
 ```
- Make a menu item or separator
+ Make a check button menu item.
 
 
 <table>
@@ -4012,7 +4016,7 @@ Implements the GtkMenuBar menu system.
     integer(kind=c_int), optional, intent(in) :: sensitive, is_markup
 
 ```
- Make a menu item or separator
+ Make a radio button menu item
 
 
 <table>
@@ -4141,7 +4145,12 @@ make a bar display "n of m" as well as the usual fraction.
 
 </th>
 </tr>
-<tr><td> ORIENTATION </td><td>  integer </td><td>  optional </td><td>  The orientation of the bar.
+<tr><td> VERTICAL </td><td>  boolean </td><td>  optional </td><td>  The orientation of the bar.
+
+</td>
+</tr>
+<tr><td> REVERSED </td><td>  boolean </td><td>  optional </td><td>  Whether the direction of the bar should
+ 		be reversed.
 
 </td>
 </tr>
@@ -4345,7 +4354,7 @@ interfaces are very similar, which is why they are grouped together here.
     integer(kind=c_int), intent(in), optional :: length
 
 ```
- Floating point version of a slider
+ Integer version of a slider
 
 
 <table>
@@ -4451,7 +4460,9 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
- This is usually accessed via the generic interface hl_gtk_slider_set_value
+ This is usually accessed via the generic interface
+ hl_gtk_slider_set_value. Note that since GTK implements all sliders
+ a doubles, either type of value may be used to set any slider.
 
 #### hl_gtk_slider_set_int
 
@@ -4463,7 +4474,7 @@ interfaces are very similar, which is why they are grouped together here.
     integer(kind=c_int), intent(in) :: val
 
 ```
- Set a floating point value for a slider
+ Set an integer value for a slider
 
 
 <table>
@@ -4479,15 +4490,18 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
- This is usually accessed via the generic interface hl_gtk_slider_set_value
+ This is usually accessed via the generic interface
+ hl_gtk_slider_set_value. Note that since GTK implements all sliders
+ a doubles, either type of value may be used to set any slider.
 
 #### hl_gtk_slider_set_range
 
 
 ```fortran
-  subroutine hl_gtk_slider_set_range(slider, lower, upper)
+  subroutine hl_gtk_slider_set_range(slider, lower, upper, step, digits)
     type(c_ptr), intent(in) :: slider
-    real(kind=c_double), intent(in), optional :: lower, upper
+    real(kind=c_double), intent(in), optional :: lower, upper, step
+    integer(kind=c_int), intent(in), optional :: digits
 
 ```
  Adjust the bounds of a slider
@@ -4507,6 +4521,14 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr>
 <tr><td> UPPER </td><td>  c_double </td><td>  optional </td><td>  The new uppper bound
+
+</td>
+</tr>
+<tr><td> STEP </td><td>  c_double </td><td>  optional </td><td>  The new step size.
+
+</td>
+</tr>
+<tr><td> DIGITS </td><td>  c_int </td><td>  optional </td><td>  The new number of decimals.
 </td>
 </tr></table>
 
@@ -4787,7 +4809,9 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr></table>
 
- This is usually accessed via the generic interface hl_gtk_spin_button_set_value
+ This is usually accessed via the generic interface
+ hl_gtk_spin_button_set_value. Note that since GTK+ implements
+ all spin buttons as double either type may be used for any button.
 
 #### hl_gtk_spin_button_set_int
 
@@ -4799,7 +4823,7 @@ interfaces are very similar, which is why they are grouped together here.
     integer(kind=c_int), intent(in) :: val
 
 ```
- Set a floating point value for a spin_button
+ Set an integer value for a spin_button
 
 
 <table>
@@ -4816,15 +4840,18 @@ interfaces are very similar, which is why they are grouped together here.
 </tr></table>
 
  This is usually accessed via the generic interface
- hl_gtk_spin_button_set_value
+ hl_gtk_spin_button_set_value. Note that since GTK+ implements
+ all spin buttons as double either type may be used for any button.
 
 #### hl_gtk_spin_button_set_range
 
 
 ```fortran
-  subroutine hl_gtk_spin_button_set_range(spin_button, lower, upper)
+  subroutine hl_gtk_spin_button_set_range(spin_button, lower, upper, &
+       & step, digits)
     type(c_ptr), intent(in) :: spin_button
-    real(kind=c_double), intent(in), optional :: lower, upper
+    real(kind=c_double), intent(in), optional :: lower, upper, step
+    integer(kind=c_int), intent(in), optional :: digits
 
 ```
  Adjust the bounds of a spin box
@@ -4844,6 +4871,14 @@ interfaces are very similar, which is why they are grouped together here.
 </td>
 </tr>
 <tr><td> UPPER </td><td>  c_double </td><td>  optional </td><td>  The new uppper bound
+
+</td>
+</tr>
+<tr><td> STEP </td><td>  c_double </td><td>  optional </td><td>  The new step size.
+
+</td>
+</tr>
+<tr><td> DIGITS </td><td>  c_int </td><td>  optional </td><td>  The new number of decimals.
 </td>
 </tr></table>
 
@@ -4987,11 +5022,11 @@ is adequate for the vast majority of uses.
 
  If neither INDEX nor AT_START is present the text is appended.
 
-#### hl_gtk_combo_box_delete
+#### hl_gtk_combo_box_delete_single
 
 
 ```fortran
-  subroutine hl_gtk_combo_box_delete(cbox, index)
+  subroutine hl_gtk_combo_box_delete_single(cbox, index)
 
     type(c_ptr), intent(in) :: cbox
     integer(kind=c_int), intent(in) :: index
@@ -5010,8 +5045,61 @@ is adequate for the vast majority of uses.
 </td>
 </tr>
 <tr><td> INDEX </td><td>  c_int </td><td>  required </td><td>  The index of the choce to remove
-</td></tr></table>
+</td>
+</tr></table>
 
+ Usually called via the generic hl_gtk_combo_box_delete interface.
+
+#### hl_gtk_combo_box_delete_multi
+
+
+```fortran
+  subroutine hl_gtk_combo_box_delete_multi(cbox, index)
+
+    type(c_ptr), intent(in) :: cbox
+    integer(kind=c_int), dimension(:), intent(in) :: index
+
+```
+ Delete lines from a combo box
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to update
+
+</td>
+</tr>
+<tr><td> INDEX </td><td>  c_int() </td><td>  required </td><td>  The index of the choce to remove
+</td>
+</tr></table>
+
+ Usually called via the generic hl_gtk_combo_box_delete interface.
+
+#### hl_gtk_combo_box_delete_all
+
+
+```fortran
+  subroutine hl_gtk_combo_box_delete_all(cbox)
+
+    type(c_ptr), intent(in) :: cbox
+
+```
+ Delete all lines from a combo box
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to update
+</td>
+</tr></table>
+
+ Usually called via the generic hl_gtk_combo_box_delete interface.
 
 #### hl_gtk_combo_box_get_active
 
@@ -5043,6 +5131,28 @@ is adequate for the vast majority of uses.
 </tr>
 <tr><td> FTEXT </td><td>  fstring </td><td>  optional </td><td>  The string as a Fortran string.
 </td></tr></table>
+
+
+#### hl_gtk_combo_box_n_entries
+
+
+```fortran
+  function hl_gtk_combo_box_n_entries(cbox) result(count)
+    integer(kind=c_int) :: count
+    type(c_ptr), intent(in) :: cbox
+
+```
+ Find the number of entries in a combo box.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CBOX </td><td>  c_ptr </td><td>  required </td><td>  The combo box to query.
+</td></tr></table>
+
 
 
 
@@ -5386,11 +5496,10 @@ the filter specification is used as the name.
  The application developer should never need to use this routine directly.
 
 
-
 ### Infobar
 
 Convenience interface for the GtkInfoBar widget.
-This is created because the rouine for adding multiple buttons is
+This is created because the routine for adding multiple buttons is
 variadic, and setting the message involves several levels of indirection.
 
 #### hl_gtk_info_bar_new
@@ -5503,7 +5612,7 @@ variadic, and setting the message involves several levels of indirection.
 
 </td>
 </tr>
-<tr><td> IDS </td><td>  c_int() </td><td>  optional </td><td>  Response IDs whose sensituvity will be set.
+<tr><td> IDS </td><td>  c_int() </td><td>  optional </td><td>  Response IDs whose sensitivity will be set.
 
 </td>
 </tr>
@@ -5513,6 +5622,7 @@ variadic, and setting the message involves several levels of indirection.
 
  To set buttons to be sensitive or not, you must give BOTH ids
  and state, and they must be the same length.
+
 
 ### Misc utility functions
 
@@ -5625,587 +5735,3 @@ menu item).
 </td></tr></table>
 
 
-### GDK_PIXBUF_HL
-
-Some routines to facilitate the use of GDK pixbufs from Fortran.
-Allows the use of short-int images to avoid the issues that may result
-from Fortran's 8-bit integers being signed while GdkPixbuf pixels are
-unsigned.
-
-#### hl_gdk_pixbuf_new_empty
-
-
-```fortran
-  function hl_gdk_pixbuf_new_empty(width, height, alpha, bits) &
-       & result(pixbuf)
-    type(c_ptr) :: pixbuf
-    integer(kind=c_int), intent(in) :: width, height
-    integer(kind=c_int), intent(in), optional :: alpha, bits
-
-```
- Create a new empty pixbuf of the given size
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> WIDTH </td><td>  int </td><td>  required </td><td>  The width in pixels of the pixbuf
-
-</td>
-</tr>
-<tr><td> HEIGHT </td><td>  int </td><td>  required </td><td>  The height in pixels of the pixbuf
-
-</td>
-</tr>
-<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Whether to include an alpha channel
- 		(default=FALSE)
-
-</td>
-</tr>
-<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  The nuber of bits per sample (default=8).
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_new_file
-
-
-```fortran
-  function hl_gdk_pixbuf_new_file(file, width, height, aspect, &
-       & error) result(pixbuf)
-    type(c_ptr) :: pixbuf
-    character(len=*), intent(in) :: file
-    integer(kind=c_int), optional, intent(in) :: width, height, aspect
-    character(len=*), optional, intent(out) :: error
-
-```
- Read an image file into a new pixbuf
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> FILE </td><td>  string </td><td>  required </td><td>  The file to read
-
-</td>
-</tr>
-<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  The desired width for the pixbuf
-
-</td>
-</tr>
-<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  The desired height for the pixbuf
-
-</td>
-</tr>
-<tr><td> ASPECT </td><td>  boolean </td><td>  optional </td><td>  If sizing is given then set to TRUE
- 		to preserve the aspect ratio, or FALSE not to. If both
- 		dimensions are given, then the default is FALSE, if one is
- 		given, the default is TRUE.
-
-</td>
-</tr>
-<tr><td> ERROR </td><td>  gerror </td><td>  optional </td><td>  The error code & message.
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_new_data8
-
-
-```fortran
-  function hl_gdk_pixbuf_new_data8(data) result(pixbuf)
-    type(c_ptr) :: pixbuf
-    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: data
-
-```
- Create a pixbuf from an RGB(A) array of values.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_new_data8g
-
-
-```fortran
-  function hl_gdk_pixbuf_new_data8g(data) result(pixbuf)
-    type(c_ptr) :: pixbuf
-    integer(kind=c_int8_t), dimension(:,:), intent(in) :: data
-
-```
- Create a pixbuf from an GS array of values.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_new_data16
-
-
-```fortran
-  function hl_gdk_pixbuf_new_data16(data) result(pixbuf)
-    type(c_ptr) :: pixbuf
-    integer(kind=c_short), dimension(:,:,:), intent(in) :: data
-
-```
- Create a pixbuf from an RGB(A) array of values.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_new_data16g
-
-
-```fortran
-  function hl_gdk_pixbuf_new_data16g(data) result(pixbuf)
-    type(c_ptr) :: pixbuf
-    integer(kind=c_short), dimension(:,:), intent(in) :: data
-
-```
- Create a pixbuf from an RGB(A) array of values. This version
- uses 2-byte integers to avoid the signing issues of the c_int8_t type.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> DATA </td><td>  short </td><td>  required </td><td>  The data values as a 3|4 x n x m array.
-</td>
-</tr></table>
-
- This routine will usually be called via the generic interface
- hl_gdk_pixbuf_new.
-
-#### hl_gdk_pixbuf_get_pixels8
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_get_pixels8(pixbuf, pixels)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_int8_t), dimension(:,:,:), allocatable, intent(out) :: pixels
-
-```
- Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
- array
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Will contain the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_get_pixels
- interface. Implemented as a subroutine to allow this.
-
-#### hl_gdk_pixbuf_get_pixels16
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_get_pixels16(pixbuf, pixels)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_short), dimension(:,:,:), allocatable, intent(out) :: pixels
-
-```
- Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
- array. This version returns as a short array to evade the signing issues
- of 8-bit integers in Fortran
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Will contain the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_get_pixels
- interface. Implemented as a subroutine to allow this.
-
-#### hl_gdk_pixbuf_set_pixels8
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_set_pixels8(pixbuf, pixels, xoff, yoff)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: pixels
-    integer, intent(in), optional :: xoff, yoff
-
-```
- Set the pixels of a pixuf from a Fortran array.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
-
-</td>
-</tr>
-<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
-
-</td>
-</tr>
-<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_set_pixels
- interface.
- N.B. To leave a gap at the "high" sides of the pixbuf, just use a
- smaller input array or array slice than the pixbuf size.
-
-#### hl_gdk_pixbuf_set_pixels8g
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_set_pixels8g(pixbuf, pixels, xoff, yoff)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_int8_t), dimension(:,:), intent(in) :: pixels
-    integer, intent(in), optional :: xoff, yoff
-
-```
- Set the pixels of a pixuf from a Fortran array (greyscale).
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
-
-</td>
-</tr>
-<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
-
-</td>
-</tr>
-<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_set_pixels
- interface.
- N.B. To leave a gap at the "high" sides of the pixbuf, just use a
- smaller input array or array slice than the pixbuf size.
-
-#### hl_gdk_pixbuf_set_pixels16
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_set_pixels16(pixbuf, pixels, xoff, yoff)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_short), dimension(:,:,:), intent(in) :: pixels
-    integer, intent(in), optional :: xoff, yoff
-
-```
- Set the pixels of a pixuf from a Fortran array (16-bit).
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
-
-</td>
-</tr>
-<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
-
-</td>
-</tr>
-<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_set_pixels
- interface. 
- N.B. To leave a gap at the "high" sides of the pixbuf, just use a
- smaller input array or array slice than the pixbuf size.
-
-#### hl_gdk_pixbuf_set_pixels16g
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_set_pixels16g(pixbuf, pixels, xoff, yoff)
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_short), dimension(:,:), intent(in) :: pixels
-    integer, intent(in), optional :: xoff, yoff
-
-```
- Set the pixels of a pixuf from a Fortran array (16-bit, greyscale).
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
-
-</td>
-</tr>
-<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
-
-</td>
-</tr>
-<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
-
-</td>
-</tr>
-<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
-</td>
-</tr></table>
-
- This is normally called via the generic hl_gdk_pixbuf_set_pixels
- interface. 
- N.B. To leave a gap at the "high" sides of the pixbuf, just use a
- smaller input array or array slice than the pixbuf size.
-
-#### hl_gdk_pixbuf_info
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_info(pixbuf, nchannels, bits, alpha, &
-       & height, width, rowstride)
-
-    type(c_ptr), intent(in) :: pixbuf
-    integer(kind=c_int), optional, intent(out) :: nchannels, bits, alpha, &
-         & height, width, rowstride
-
-```
- Return information about an existing pixbuf.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to be queried.
-
-</td>
-</tr>
-<tr><td> NCHANNELS </td><td>  int </td><td>  optional </td><td>  How many channels does the pixbuf have?
-
-</td>
-</tr>
-<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  How many bits per pixel?
-
-</td>
-</tr>
-<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Does the pixbuf have an alpha channel?
-
-</td>
-</tr>
-<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  How many rows in the image.
-
-</td>
-</tr>
-<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  How many columns in the image.
-
-</td>
-</tr>
-<tr><td> ROWSTRIDE </td><td>  int </td><td>  optional </td><td>  How many bytes between the start of
- 		successive rows.
-</td></tr></table>
-
-</td></tr></table>
-
-
-#### hl_gdk_pixbuf_get_formats
-
-
-```fortran
-  subroutine hl_gdk_pixbuf_get_formats(names, writable, description, &
-       & scalable, license)
-
-    character(len=*), intent(out), dimension(:), allocatable :: names
-    logical, intent(out), dimension(:), allocatable, optional :: writable, &
-         & scalable
-    character(len=*), intent(out), dimension(:), allocatable, &
-         & optional :: license
-    character(len=*), intent(out), dimension(:), allocatable, &
-         & optional :: description
-
-```
- Get information about the available file formats for reading/writing
- pixbufs.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> NAMES </td><td>  f_string() </td><td>  required </td><td>  The names found
-
-</td>
-</tr>
-<tr><td> WRITABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are writable.
-
-</td>
-</tr>
-<tr><td> DESCRIPTION </td><td>  f_string() </td><td>  optional </td><td>  Descriptions of the formats.
-
-</td>
-</tr>
-<tr><td> SCALABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are scalable.
-
-</td>
-</tr>
-<tr><td> LICENSE </td><td>  f_string() </td><td>  optional </td><td>  The licence of the format module.
-</td></tr></table>
-
-
-#### hl_gdk_pixbuf_format_info
-
-
-```fortran
-  function hl_gdk_pixbuf_format_info(name, mime_types, extensions, &
-       & writable, scalable, description, license) result(found)
-
-    logical :: found
-    character(len=*), intent(in) :: name
-    character(len=*), intent(out), optional, allocatable, &
-         & dimension(:) :: mime_types, extensions
-    logical, intent(out), optional :: writable, scalable
-    character(len=*), intent(out), optional :: description, license
-
-```
- Get information about a specific file type.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> NAME </td><td>  string </td><td>  required </td><td>  The file type to query.
-
-</td>
-</tr>
-<tr><td> MIME_TYPE </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of mime-types
-		associated with this file type.
-
-</td>
-</tr>
-<tr><td> EXTENSIONS </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of file
-		extensions normally used for this type.
-
-</td>
-</tr>
-<tr><td> WRITABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is writable.
-
-</td>
-</tr>
-<tr><td> SCALABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is scalable.
-
-</td>
-</tr>
-<tr><td> DESCRIPTION </td><td>  f_string </td><td>  optional </td><td>  A description of the file type.
-
-</td>
-</tr>
-<tr><td> LICENSE </td><td>  f_string </td><td>  optional </td><td>  The license of the module for the
-		file type.
-</td>
-</tr></table>
-
- Returns .true. if the type is found, .false. if it is not.
-
-#### hl_gdk_pixbuf_format_find
-
-
-```fortran
-  function hl_gdk_pixbuf_format_find(mime_type, extension) result(name)
-    character(len=hl_gdk_pixbuf_type_len) :: name
-    character(len=*), intent(in), optional :: mime_type, extension
-
-```
- Find the format type appropriate to a mime_type or a
- filename extension.
-
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> MIME_TYPE </td><td>  f_string </td><td>  optional </td><td>  The mime-type to match.
-
-</td>
-</tr>
-<tr><td> EXTENSION </td><td>  f_string </td><td>  optional </td><td>  The file extension to match.
-</td>
-</tr></table>
-
- If no match is found then an empty string is returned.
- Mime_type has precedence over extension.

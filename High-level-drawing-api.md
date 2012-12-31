@@ -1,5 +1,11 @@
-## GtkFortran High Level API
+## GtkFortran High Level Graphics API
 
+The graphics specific modules provide a high level interface to the
+GtkDrawingArea widget which is compatible with the `plplot` library and
+at least in simple cases relieves the user of the hassle of managing
+redraws. There is also a high level interface to the gdk-pixbuf library
+that allows the easy mapping of 2 and 3 dimensional Fortran arrays to
+GdkPixbuf objects.
 
 ### gtk_draw_hl
 
@@ -197,7 +203,7 @@ surface
 </td>
 </tr>
 <tr><td> EVENT_EXCLUDE </td><td>  c_int </td><td>  optional </td><td>  Mask for events not to pass (this might
- 		used to prevent auto-enabling an event that should only
+ 		be used to prevent auto-enabling an event that should only
  		be enabled by user actions)
 
 </td>
@@ -376,17 +382,7 @@ surface
     integer(kind=c_int), intent(in), optional :: destroy_surface
 
 ```
-
-<table>
-<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
-
-</th>
-</tr>
-<tr><td> </td><td>  </td><td>  </td><td> 
-
  Update the backing surface and destroy the cairo context
-</td>
-</tr></table>
 
 
 <table>
@@ -437,34 +433,588 @@ surface
 </td></tr></table>
 
 
-### These routines are obsolete, but are retained for the time being to
+### GDK_PIXBUF_HL
 
-let older codes work
+Some routines to facilitate the use of GDK pixbufs from Fortran.
+Allows the use of short-int images to avoid the issues that may result
+from Fortran's 8-bit integers being signed while GdkPixbuf pixels are
+unsigned.
 
-
-
-
-
-
-
+#### hl_gdk_pixbuf_new_empty
 
 
+```fortran
+  function hl_gdk_pixbuf_new_empty(width, height, alpha, bits) &
+       & result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int), intent(in) :: width, height
+    integer(kind=c_int), intent(in), optional :: alpha, bits
+
+```
+ Create a new empty pixbuf of the given size
 
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  required </td><td>  The width in pixels of the pixbuf
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  required </td><td>  The height in pixels of the pixbuf
+
+</td>
+</tr>
+<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Whether to include an alpha channel
+ 		(default=FALSE)
+
+</td>
+</tr>
+<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  The nuber of bits per sample (default=8).
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_file
 
 
+```fortran
+  function hl_gdk_pixbuf_new_file(file, width, height, aspect, &
+       & error) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    character(len=*), intent(in) :: file
+    integer(kind=c_int), optional, intent(in) :: width, height, aspect
+    character(len=*), optional, intent(out) :: error
+
+```
+ Read an image file into a new pixbuf
 
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> FILE </td><td>  string </td><td>  required </td><td>  The file to read
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  The desired width for the pixbuf
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  The desired height for the pixbuf
+
+</td>
+</tr>
+<tr><td> ASPECT </td><td>  boolean </td><td>  optional </td><td>  If sizing is given then set to TRUE
+ 		to preserve the aspect ratio, or FALSE not to. If both
+ 		dimensions are given, then the default is FALSE, if one is
+ 		given, the default is TRUE.
+
+</td>
+</tr>
+<tr><td> ERROR </td><td>  gerror </td><td>  optional </td><td>  The error code & message.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data8
 
 
+```fortran
+  function hl_gdk_pixbuf_new_data8(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an RGB(A) array of values.
 
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 1..4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data8g
 
 
+```fortran
+  function hl_gdk_pixbuf_new_data8g(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:), intent(in) :: data
+
+```
+ Create a pixbuf from a greyscale array of values.
 
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data16
 
 
+```fortran
+  function hl_gdk_pixbuf_new_data16(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), intent(in) :: data
+
+```
+ Create a pixbuf from an RGB(A) array of values. This version
+ uses 2-byte integers to avoid the signing issues of the c_int8_t type.
 
 
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
 
+</th>
+</tr>
+<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 1..4 x n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_new_data16g
+
+
+```fortran
+  function hl_gdk_pixbuf_new_data16g(data) result(pixbuf)
+    type(c_ptr) :: pixbuf
+    integer(kind=c_short), dimension(:,:), intent(in) :: data
+
+```
+ Create a pixbuf from a greyscale array of values. This version
+ uses 2-byte integers to avoid the signing issues of the c_int8_t type.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> DATA </td><td>  short </td><td>  required </td><td>  The data values as a n x m array.
+</td>
+</tr></table>
+
+ This routine will usually be called via the generic interface
+ hl_gdk_pixbuf_new.
+
+#### hl_gdk_pixbuf_get_pixels8
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_pixels8(pixbuf, pixels)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), allocatable, intent(out) :: pixels
+
+```
+ Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
+ array
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Will contain the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_get_pixels
+ interface. Implemented as a subroutine to allow this.
+
+#### hl_gdk_pixbuf_get_pixels16
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_pixels16(pixbuf, pixels)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), allocatable, intent(out) :: pixels
+
+```
+ Get the pixels of a pixbuf and return them as a Fortran 3xnxm or 4xnxm
+ array. This version returns as a short array to evade the signing issues
+ of 8-bit integers in Fortran
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to read
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Will contain the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_get_pixels
+ interface. Implemented as a subroutine to allow this.
+
+#### hl_gdk_pixbuf_set_pixels8
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels8(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixbuf from a Fortran array.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface.
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels8g
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels8g(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int8_t), dimension(:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixbuf from a Fortran array (greyscale).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  int8 </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface.
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels16
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels16(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixbuf from a Fortran array (16-bit).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface. 
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_set_pixels16g
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_set_pixels16g(pixbuf, pixels, xoff, yoff)
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_short), dimension(:,:), intent(in) :: pixels
+    integer, intent(in), optional :: xoff, yoff
+
+```
+ Set the pixels of a pixbuf from a Fortran array (16-bit, greyscale).
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to update
+
+</td>
+</tr>
+<tr><td> PIXELS </td><td>  short </td><td>  required </td><td>  Contains the image to insert.
+
+</td>
+</tr>
+<tr><td> XOFF </td><td>  int </td><td>  optional </td><td>  The X-offset at which to write the image.
+
+</td>
+</tr>
+<tr><td> YOFF </td><td>  int </td><td>  optional </td><td>  The Y-offset at which to write the image.
+</td>
+</tr></table>
+
+ This is normally called via the generic hl_gdk_pixbuf_set_pixels
+ interface. 
+ N.B. To leave a gap at the "high" sides of the pixbuf, just use a
+ smaller input array or array slice than the pixbuf size.
+
+#### hl_gdk_pixbuf_info
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_info(pixbuf, nchannels, bits, alpha, &
+       & height, width, rowstride)
+
+    type(c_ptr), intent(in) :: pixbuf
+    integer(kind=c_int), optional, intent(out) :: nchannels, bits, alpha, &
+         & height, width, rowstride
+
+```
+ Return information about an existing pixbuf.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PIXBUF </td><td>  c_ptr </td><td>  required </td><td>  The pixbuf to be queried.
+
+</td>
+</tr>
+<tr><td> NCHANNELS </td><td>  int </td><td>  optional </td><td>  How many channels does the pixbuf have?
+
+</td>
+</tr>
+<tr><td> BITS </td><td>  int </td><td>  optional </td><td>  How many bits per pixel?
+
+</td>
+</tr>
+<tr><td> ALPHA </td><td>  boolean </td><td>  optional </td><td>  Does the pixbuf have an alpha channel?
+
+</td>
+</tr>
+<tr><td> HEIGHT </td><td>  int </td><td>  optional </td><td>  How many rows in the image.
+
+</td>
+</tr>
+<tr><td> WIDTH </td><td>  int </td><td>  optional </td><td>  How many columns in the image.
+
+</td>
+</tr>
+<tr><td> ROWSTRIDE </td><td>  int </td><td>  optional </td><td>  How many bytes between the start of
+ 		successive rows.
+</td></tr></table>
+
+</td></tr></table>
+
+
+#### hl_gdk_pixbuf_get_formats
+
+
+```fortran
+  subroutine hl_gdk_pixbuf_get_formats(names, writable, description, &
+       & scalable, license)
+
+    character(len=*), intent(out), dimension(:), allocatable :: names
+    logical, intent(out), dimension(:), allocatable, optional :: writable, &
+         & scalable
+    character(len=*), intent(out), dimension(:), allocatable, &
+         & optional :: license
+    character(len=*), intent(out), dimension(:), allocatable, &
+         & optional :: description
+
+```
+ Get information about the available file formats for reading/writing
+ pixbufs.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NAMES </td><td>  f_string() </td><td>  required </td><td>  The names found
+
+</td>
+</tr>
+<tr><td> WRITABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are writable.
+
+</td>
+</tr>
+<tr><td> DESCRIPTION </td><td>  f_string() </td><td>  optional </td><td>  Descriptions of the formats.
+
+</td>
+</tr>
+<tr><td> SCALABLE </td><td>  logical() </td><td>  optional </td><td>  Whether the formats are scalable.
+
+</td>
+</tr>
+<tr><td> LICENSE </td><td>  f_string() </td><td>  optional </td><td>  The licence of the format module.
+</td></tr></table>
+
+
+#### hl_gdk_pixbuf_format_info
+
+
+```fortran
+  function hl_gdk_pixbuf_format_info(name, mime_types, extensions, &
+       & writable, scalable, description, license) result(found)
+
+    logical :: found
+    character(len=*), intent(in) :: name
+    character(len=*), intent(out), optional, allocatable, &
+         & dimension(:) :: mime_types, extensions
+    logical, intent(out), optional :: writable, scalable
+    character(len=*), intent(out), optional :: description, license
+
+```
+ Get information about a specific file type.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NAME </td><td>  string </td><td>  required </td><td>  The file type to query.
+
+</td>
+</tr>
+<tr><td> MIME_TYPE </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of mime-types
+		associated with this file type.
+
+</td>
+</tr>
+<tr><td> EXTENSIONS </td><td>  fstring() </td><td>  optional </td><td>  Will contain a list of file
+		extensions normally used for this type.
+
+</td>
+</tr>
+<tr><td> WRITABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is writable.
+
+</td>
+</tr>
+<tr><td> SCALABLE </td><td>  logical </td><td>  optional </td><td>  Whether the type is scalable.
+
+</td>
+</tr>
+<tr><td> DESCRIPTION </td><td>  f_string </td><td>  optional </td><td>  A description of the file type.
+
+</td>
+</tr>
+<tr><td> LICENSE </td><td>  f_string </td><td>  optional </td><td>  The license of the module for the
+		file type.
+</td>
+</tr></table>
+
+ Returns .true. if the type is found, .false. if it is not.
+
+#### hl_gdk_pixbuf_format_find
+
+
+```fortran
+  function hl_gdk_pixbuf_format_find(mime_type, extension) result(name)
+    character(len=hl_gdk_pixbuf_type_len) :: name
+    character(len=*), intent(in), optional :: mime_type, extension
+
+```
+ Find the format type appropriate to a mime_type or a
+ filename extension.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> MIME_TYPE </td><td>  f_string </td><td>  optional </td><td>  The mime-type to match.
+
+</td>
+</tr>
+<tr><td> EXTENSION </td><td>  f_string </td><td>  optional </td><td>  The file extension to match.
+</td>
+</tr></table>
+
+ If no match is found then an empty string is returned.
+ Mime_type has precedence over extension.
