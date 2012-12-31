@@ -591,7 +591,7 @@ unsigned.
 
 </th>
 </tr>
-<tr><td> DATA </td><td>  int8 </td><td>  required </td><td>  The data values as a 1..4 x n x m array.
+<tr><td> DATA </td><td>  short </td><td>  required </td><td>  The data values as a 1..4 x n x m array.
 </td>
 </tr></table>
 
