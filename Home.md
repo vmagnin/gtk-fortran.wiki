@@ -12,6 +12,7 @@ The second phase of the project is now concentrating on testing and writing exam
 More [[Screenshots]].
 
 # News
+* 22-01-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches such that:
  * master is for gtk+2.24 and glib 2.32 (Ubuntu Precise)
  * gtk3 is for gtk+3.4 and glib 2.32 (Ubuntu Precise)
