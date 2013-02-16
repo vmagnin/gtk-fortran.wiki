@@ -31,7 +31,7 @@ To download all the project files, click on _Source_ (top left), then just below
 
 gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
-The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.2.
+The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.3.
 
 ## Linux
 If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it. You also need to install the GTK+ development files (Ubuntu example):
@@ -57,11 +57,12 @@ Notes:
 
 
 ## Windows
+
+You can download the all-in-one GTK+ 2.24 bundle at [[http://www.gtk.org/download/win32.php]]. More recent versions of some individual libraries can be found at [[http://ftp.gnome.org/pub/gnome/binaries/win32/gtk+/]]. Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90 and julia_pixbuf.f90.
+
 All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
 
-You can download the all-in-one GTK+ 2.22 bundle at [[http://www.gtk.org/download/win32.php]]. More recent versions of some individual libraries (GTK+ 2.24) can be found at [[http://ftp.gnome.org/pub/gnome/binaries/win32/gtk+/]].
-
-Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90 and julia_pixbuf.f90.
+The gtk-fortran developers are mainly working under linux, so do not expect much support. If you are a Windows developer, your help will be welcomed.  
 
 ## Mac OS X
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
@@ -69,7 +70,7 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 
 # Compilation
 ## Linux
-See the test.sh bash script to compile all the library and all examples using gfortran (test95.sh for g95).
+The best way is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
 
 ## Windows
 See the test.bat script to compile all the library and all examples.
