@@ -73,7 +73,7 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 The best way is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
 
 ## Windows
-See the test.bat script to compile all the library and all examples.
+Use CMake or alternatively the (unmaintained) test.bat script to compile all the library and all examples.
 
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
@@ -99,9 +99,9 @@ Note also that the compilation time with gfortran under Windows is ten times lon
 * Macro functions (#define) are not implemented. 
 * Structures (struct) are not implemented.
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* 85 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
-* All enums are in the gtk module. It would be better either to dispatch them in the right modules or to create an enums module.
+* All enums are in the gtk module. It would perhaps be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
 * Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK+. See the tests.f90 file.
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
@@ -112,14 +112,12 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 * The first phase (proof concept) is over.
 * Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
 * Future: 
-    * Planning a 0.1 release ?
-    * Adding some plotting capabilities (see https://github.com/jerryd/gtk-fortran/issues/25).
+    * Planning a 0.1 release and publish packets for some Linux distributions.
     * We could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). See https://github.com/jerryd/gtk-fortran/issues/27.
 
 # How can I help ?
-* We need people compiling and running the examples under various OS, architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
+* We need people compiling and running the examples under various OS (particularly Windows), architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
 * You can write new examples or improve existing examples and share them with the community. Note that C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
-* If you have knowledge about GIR format or XML parsing with python, your help can be precious for future versions.
 * You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
 * Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords. It will improve the pagerank of the project in search engines.
 
