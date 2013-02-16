@@ -22,6 +22,16 @@ Dec. 12, 2012
 * nb_lines treated = 24764
 * nb_variadic functions = 90
 
+##GTK+ 2.24.13, GLib 2.34.1
+Feb. 16, 2013 (cfwrapper.py enhanced)
+
+* nb_files scanned = 575
+* nb_generated_interfaces = 9365
+* nb_type_errors = 115
+* nb_errors (others) = 298
+* nb_lines treated = 25396
+* nb_variadic functions = 88
+
 ##GTK+ 2.24.10, GLib 2.32.3
 July 27, 2012
 
