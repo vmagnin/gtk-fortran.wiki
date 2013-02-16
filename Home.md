@@ -113,7 +113,6 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 * Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
 * Future: 
     * Planning a 0.1 release and publish packets for some Linux distributions.
-    * We could use the [GObject Introspection project](http://live.gnome.org/GObjectIntrospection). See https://github.com/jerryd/gtk-fortran/issues/27.
 
 # How can I help ?
 * We need people compiling and running the examples under various OS (particularly Windows), architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
