@@ -1,3 +1,10 @@
+* 07-28-2012: a new branch gtk2_24_glib2_32 has been created (deprecated functions have been deleted in GLib 2.32). gtk-fortran has been compiled and tested with Ubuntu 12.04 which is coming with gfortran 4.6.3, GTK+ 2.24.10 and GLib 2.32.3. The GTK+ 3.4.2 version is now under testing in the test branch.
+* 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0. The repository has been updated.
+* 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
+* 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
+* 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
+* 04-19-2011: Added Wiki page documenting `gtk-sup.f90` [[Supplementary routines]]
+* 04-19-2011: gtk-fortran is now listed on the [GTK+ Language Bindings](http://www.gtk.org/language-bindings.php) page.
 * 04-18-2011: Added File Choosers to `src/gtk-hl.f90`, and demo to `examples`.
 * 04-18-2011: all examples successfully tested under Windows 7 & GTK+ 2.22.1, except gtkbuilder2.f90 which needs GTK+ 2.24.
 * 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
