@@ -139,11 +139,12 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
-* [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk/stable/index.html)
 * GTK+ 3: 
     * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
     * [GTK+ 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
-* [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
+* GTK+ 2:
+    * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
+    * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
 * [GTK+ Programming Forum](http://www.gtkforums.com/).
 * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * [Cairo documentation](http://cairographics.org/documentation/)
