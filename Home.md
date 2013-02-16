@@ -2,8 +2,7 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. 
  
-gtk-fortran offers currently an interface to more than 8700 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. gtk-fortran is distributed under [GNU GPL 3 license](http://www.gnu.org/licenses/gpl.html). The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html).
-
+gtk-fortran offers currently an interface to more than 8700 GTK+ 2 and 9200 GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. gtk-fortran is distributed under [GNU GPL 3 license](http://www.gnu.org/licenses/gpl.html).
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
@@ -19,16 +18,9 @@ More [[Screenshots]].
  * gtk2-old is for gtk+2.24 and glib 2.28.
  * gtk3-old is for gtk+3.2 and glib 2.30.
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
-* 07-28-2012: a new branch gtk2_24_glib2_32 has been created (deprecated functions have been deleted in GLib 2.32). gtk-fortran has been compiled and tested with Ubuntu 12.04 which is coming with gfortran 4.6.3, GTK+ 2.24.10 and GLib 2.32.3. The GTK+ 3.4.2 version is now under testing in the test branch.
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
 * 05-18-2012: NULL, CNULL, FNULL parameters replaced by the corresponding iso_c_binding names (c_null_ptr...) in all the files of the project (master and gtk3 branch).
-* 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0. The repository has been updated.
 * 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
-* 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
-* 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
-* 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
-* 04-19-2011: Added Wiki page documenting `gtk-sup.f90` [[Supplementary routines]]
-* 04-19-2011: gtk-fortran is now listed on the [GTK+ Language Bindings](http://www.gtk.org/language-bindings.php) page.
 
 [[Older news]]
 
@@ -136,9 +128,9 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 
 
 # License
-Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html).
+Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). 
 
-The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](http://dejavu-fonts.org/wiki/Main_Page), a font under a free license.
+The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](http://dejavu-fonts.org/wiki/Main_Page), a font under a free license.
 
 
 # FAQ
