@@ -147,24 +147,25 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
     * GTK+ 2:
         * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
         * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
-* [GTK+ Programming Forum](http://www.gtkforums.com/).
-* [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
-* [Cairo documentation](http://cairographics.org/documentation/)
-* [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
-* [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
-* Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](http://books.google.com/books?id=L1BZZYRrqSgC&printsec=frontcover&dq=gtk%2B+development&hl=fr&ei=qOhfTdfKLsev8gO7zbBa&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q&f=false).
-* [Pilib](http://sourceforge.net/projects/pilib/): this GTK+ / Fortran 9x project is not maintained anymore by Martin Hierholzer but its code can be inspiring.
-* [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK+, with examples, on github.
-* [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK+, with examples, on github.
-* John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
-* John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
+    * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](http://books.google.com/books?id=L1BZZYRrqSgC&printsec=frontcover&dq=gtk%2B+development&hl=fr&ei=qOhfTdfKLsev8gO7zbBa&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q&f=false).
+    * [GTK+ Programming Forum](http://www.gtkforums.com/).
+    * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
+* Drawing with GTK+:
+    * [Cairo documentation](http://cairographics.org/documentation/)
+    * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
+    * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
+* Related projects:
+    * [Pilib](http://sourceforge.net/projects/pilib/): this GTK+ / Fortran 9x project is not maintained anymore by Martin Hierholzer but its code can be inspiring.
+    * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK+, with examples, on github.
+    * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK+, with examples, on github.
+* Fortran ressources:
+    * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
+    * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
-* To test regular expressions:
-    * [Kodos](http://kodos.sourceforge.net/features.html).
-    * [regexxer](http://regexxer.sourceforge.net/).
+* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [Kodos](http://kodos.sourceforge.net/features.html), [regexxer](http://regexxer.sourceforge.net/).
 * [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
