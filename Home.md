@@ -98,11 +98,11 @@ Note also that the compilation time with gfortran under Windows is ten times lon
 
 
 # Known issues or limitations
+* gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
+* 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Very few GTK+ types are not yet implemented.
 * Macro functions (#define) are not implemented. 
 * Structures (struct) are not implemented.
-* gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Some enums are still missing, like GdkPixdataType.
 * All enums are in the gtk module. It would perhaps be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
