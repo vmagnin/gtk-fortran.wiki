@@ -2,6 +2,9 @@ Back to [[Home]]
 
 # Some Graphical User Interfaces (GUI) built with GTK+ & Fortran
 
+You will find more screenshots in the [screenshots directory](https://github.com/jerryd/gtk-fortran/tree/gtk3/screenshots) of the projet.
+
+***
 GtkButton example (Windows 7, GTK+ 2.16) - [gtkhello2.f90](https://github.com/jerryd/gtk-fortran/blob/master/examples/gtkhello2.f90):
 
 [[gtkhello2.png]] 
