@@ -17,6 +17,8 @@ More [[Screenshots]].
 * gtk2-old is for gtk+ 2.24 and glib 2.28.
 * gtk3-old is for gtk+ 3.2 and glib 2.30.
 
+If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem because deprecated functions will be removed only in the next major version. With glib, deprecated functions are sometimes removed from one minor version to another.
+
 # News
 * 22-01-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
