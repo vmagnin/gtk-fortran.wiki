@@ -1,10 +1,8 @@
 Back to [[Home]]
 
-About [git](http://git-scm.com/), the fast version control system. A good online book:
+A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 
-* Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
-
-# Most useful commands:
+# Most useful commands of [git](http://git-scm.com/), the fast version control system:
 
 To config git and clone the gtk-fortran remote repository:
 
@@ -40,9 +38,9 @@ To obtain the differences in a file in two different branches:
 
     git diff master gtk3 -- cfwrapper.py
 
-To obtain the list of branches and know the active one:
+To obtain the list of branches (local and remote) and know the active one:
 
-    git branch 
+    git branch -a
 
 To delete a local branch:
 
