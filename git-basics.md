@@ -33,8 +33,12 @@ To add a new file in the index:
 To commit changes:
 
     git commit
-    git commit -a -m "message about the commit"
+    git commit -a -m "message about the commit"    # commit all the changes
     git push origin name_of_the_branch
+
+To obtain the differences in a file in two different branches:
+
+    git diff master gtk3 -- cfwrapper.py
 
 To obtain the list of branches and know the active one:
 
