@@ -30,7 +30,7 @@ If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem becau
 [[Older news]]
 
 # Installation
-First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page).
+First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Recent Linux distributions come with it. 
 
 To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. You can copy them in the same directory as your program or in a specific directory.
 
@@ -39,12 +39,12 @@ gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (
 The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.3.
 
 ## Linux
-If you use the GNU Fortran compiler, you need gfortran 4.6 or higher. Recent distributions like Fedora 15 and Ubuntu 11.10 come with it. You also need to install the GTK+ development files (Ubuntu example):
+You also need to install the GTK+ development files (Ubuntu example):
 ```bash
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 
-If your distribution comes with a lower gfortran version, you can [download the install file](http://gfortran.org/download/i686/) or [the 64-bit version](http://gfortran.com/download/x86_64/), 
+If your distribution comes with a gfortran version lower than 4.6, you can [download the install file](http://gfortran.org/download/i686/) or [the 64-bit version](http://gfortran.com/download/x86_64/), 
 and install it by typing something like:
 ```bash
 sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
