@@ -9,22 +9,22 @@ Most useful commands:
 To config git and clone the gtk-fortran remote repository:
 
     git config --global user.name "My name"
-    git config --global user.email "My email"
+    git config --global user.email "My@email"
     git clone git@github.com:jerryd/gtk-fortran.git
+
+To update local repository from remote repository:
+
+    git fetch
 
 To work on a branch:
 
-    git checkout master
+    git checkout name_of_the_branch     # create the branch if it does not exist locally
     git status
-
-To update from remote repository:
-
-    git fetch
 
 To update a branch from remote repository:
 
     git pull origin
-    git pull origin gtk3
+    git pull origin name_of_the_branch
 
 To add a new file in the index:
 
@@ -34,7 +34,7 @@ To commit changes:
 
     git commit
     git commit -a -m "message"
-    git push origin master
+    git push origin name_of_the_branch
 
 To obtain the list of branches:
 
