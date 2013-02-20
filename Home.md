@@ -60,6 +60,8 @@ Notes:
     * g95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
     * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
 
+## Mac OS X
+The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
 
 ## Windows
 
@@ -68,9 +70,6 @@ You can download the all-in-one GTK+ 2.24 bundle at [[http://www.gtk.org/downloa
 All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
 
 The gtk-fortran developers are mainly working under linux, so do not expect much support. If you are a Windows developer, your help will be welcomed.  
-
-## Mac OS X
-The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
 
 
 # Compilation
