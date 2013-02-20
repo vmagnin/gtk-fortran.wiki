@@ -33,17 +33,17 @@ To add a new file in the index:
 To commit changes:
 
     git commit
-    git commit -a -m "message"
+    git commit -a -m "message about the commit"
     git push origin name_of_the_branch
 
-To obtain the list of branches:
+To obtain the list of branches and know the active one:
 
     git branch 
 
 To delete a local branch:
 
     git branch -d name_of_the_branch
-    git branch -D name_of_the_branch
+    git branch -D name_of_the_branch    # Forcing
 
 To delete a remote branch:
 
