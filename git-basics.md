@@ -4,7 +4,7 @@ About [git](http://git-scm.com/), the fast version control system. A good online
 
 * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 
-Most useful commands:
+# Most useful commands:
 
 To config git and clone the gtk-fortran remote repository:
 
@@ -18,7 +18,7 @@ To update local repository from remote repository:
 
 To work on a branch:
 
-    git checkout name_of_the_branch     # create the branch if it does not exist locally
+    git checkout name_of_the_branch     # import the branch if it does not exist locally
     git status
 
 To update a branch from remote repository:
