@@ -36,7 +36,7 @@ To download all the project files, you can simply clone the repository using git
 
 gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
-The usemodules.py python script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time). Python scripts have been tested under Linux with python 2.6.6 and 2.7.3.
+The usemodules.pl perl script can be useful to find which GTK+ functions are used in your programs (see advices to lower compilation time).
 
 ## Linux
 You also need to install the GTK+ development files (Ubuntu example):
@@ -82,7 +82,7 @@ Use CMake or alternatively the (unmaintained) test.bat script to compile all the
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
 
-gtk-fortran modules offering interfaces to more than 8000 functions, you should add to your USE statements the ONLY option, e.g.:
+gtk-fortran modules offering interfaces to more than 9000 functions, you should add to your USE statements the ONLY option, e.g.:
 ```
 use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_title, &
       & gtk_container_set_border_width, g_signal_connect, gtk_hbox_new, gtk_container_add, &
@@ -90,12 +90,12 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_tit
       & CNULL, TRUE
 ```
 
-The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.py script can analyze your programs and generate the usemodules.txt file with the USE statements you need. Simply type for example:
+The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.pl perl script can scan your Fortran source files for GTK+ and related library functions and generate the required USE statements. For more informations type:
 ``` bash
-python usemodules.py ../examples
+perl usemodules.pl --help
 ```
-But the script does not find all used symbols and you will generally need to complete the USE statements by hand.
-Note also that the compilation time with gfortran under Windows is ten times longer than under Linux (why ?)
+
+Note also that the compilation time with gfortran 4.6 under Windows is ten times longer than under Linux (why ?)
 
 
 # Known issues or limitations
