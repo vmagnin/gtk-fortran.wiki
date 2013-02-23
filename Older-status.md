@@ -1,5 +1,4 @@
 
-
 ##GTK+ 3.6.0, GLib 2.34.1
 
 Dec. 12, 2012
@@ -32,7 +31,6 @@ July 27, 2012
 * nb_lines treated = 23909
 * nb_variadic functions = 89
 
-#Old statistics
 ##GTK+ 2.24.4
 April 26, 2011
 
