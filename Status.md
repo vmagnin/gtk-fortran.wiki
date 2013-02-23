@@ -16,6 +16,20 @@ vmagnin, Sat, 23 Feb 2013 11:42:24 +0000
 * Number of types = 75
 * Computing time: 2.85 s
 
+##(testwin32gtk3 branch) GTK+ 2.24.13, GLib 2.34.1, Ubuntu 12.10 quantal x86_64, Python 3.2.3
+
+vmagnin, Sat, 23 Feb 2013 11:49:10 +0000
+
+* nb_files scanned = 575
+* nb_generated_interfaces = 9429
+* nb_type_errors = 115
+* nb_errors (others) = 298
+* nb_lines treated = 25404
+* nb_variadic functions = 88
+* nb_enumerators = 312
+* Number of types = 84
+* Computing time: 3.09 s
+
 ##GTK+ 3.6.0, GLib 2.34.1
 
 Feb. 16, 2013 (cfwrapper.py enhanced)
