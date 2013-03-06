@@ -165,7 +165,7 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
-* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [Kodos](http://kodos.sourceforge.net/features.html), [regexxer](http://regexxer.sourceforge.net/).
+* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/) and [Kodos](http://kodos.sourceforge.net/features.html). See also the [Regular Expression Library](http://regexlib.com/) site, with its online tester.
 * [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
