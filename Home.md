@@ -65,11 +65,45 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 
 ## Windows
 
-You can download the all-in-one GTK+ 2.24 bundle at [[http://www.gtk.org/download/win32.php]]. More recent versions of some individual libraries can be found at [[http://ftp.gnome.org/pub/gnome/binaries/win32/gtk+/]]. Note that for high-level examples you need GTK+ 2.18 or higher, and 2.24 for gtkbuilder2.f90 and julia_pixbuf.f90.
+### Prerequisites
+You will need:
+* Fortran compiler (recommended is gfortran 4.6 or higher: included in MinGW [[http://sourceforge.net/projects/mingw]])
+* CMake [[http://www.cmake.org/cmake/resources/software.html]]
+* GTK+ 
+    * official version: GTK+ 2.24 [[http://www.gtk.org/download/win32.php]] (for testwin32gtk2 branch)
+    * GTK+ 3.6.1 [[http://www.tarnyko.net/dl/]] (for testwin32gtk3 branch)
+* sed [[http://sourceforge.net/projects/gnuwin32]]
+* PLplot [[http://sourceforge.net/projects/plplot]] (optionally)
 
-All the examples were tested under Windows 7 (32 bits) using gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. You can use the test.bat batch file.
+### Build script
+You can install the dependencies manually or you can use the win32_build.bat script (only in the testwin32gtk* branches) for a semiautomatic installation (except PLplot). The latter requires only wget ([[http://gnuwin32.sourceforge.net/packages/wget.htm]]) and PLplot to be installed manually.
 
-The gtk-fortran developers are mainly working under linux, so do not expect much support. If you are a Windows developer, your help will be welcomed.  
+### PLplot
+Windows binaries of PLplot are not distributed. Therefore you have to build your own binaries (after installation of MinGW and Cmake):
+* download from [[http://sourceforge.net/projects/plplot]] (latest version is 5.9.9)
+* extract the archive
+* cd to the extracted archive folder
+* `mkdir build`
+* `cd build`
+* `cmake -DCMAKE_INSTALL_PREFIX=<installation directory> -DCMAKE_C_COMPILER=gcc -G "MinGW Makefiles" ..` (be careful to use NO space in `<installation directory>`, e.g. C:\Program Files\PLplot will not work!!!)
+* `mingw32-make`
+* `mingw32-make install`
+* add `<installation directory>\bin`, `<installation directory>\lib` and `<installation directory>\lib\plplot5.9.9\driversd` to PATH
+* add `<installation directory>\lib\pkgconfig` to PKG_CONFIG_PATH
+
+### Known Problems and solutions
+* GTK libraries not found after installation: Do you have spaces in the installation directory name? (e.g. C:\Program Files\GTK will not work!!!) - Reinstall GTK+ in a directory without spaces.
+* Some GTK+ symbols are not found by the linker: Do you have older libgtk versions in PATH before the current version (installed by some other software, e.g. Graphviz)? - Prepend the directory with the current GTK+ libraries to PATH.
+
+### Status
+gtk-fortran was successfully tested on the following Windows platforms:
+* Windows 7 (32 bits) with gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. 
+* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK+ 2.24
+* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK+ 3.6.1
+
+You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
+
+The gtk-fortran developers are mainly working under linux, so do not expect excessive support. If you are a Windows developer, your help would be highly appreciated.  
 
 
 # Compilation
@@ -77,7 +111,7 @@ The gtk-fortran developers are mainly working under linux, so do not expect much
 The best way is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
 
 ## Windows
-Use CMake or alternatively the (unmaintained) test.bat script to compile all the library and all examples.
+Use CMake via win32_build.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
 
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
