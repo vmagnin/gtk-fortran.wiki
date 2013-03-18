@@ -6,7 +6,7 @@ A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, 20
 
 To config git and clone the gtk-fortran remote repository:
 
-    git config --global user.name "My name"
+    git config --global user.name "My name"     # --global means you use the same identity in all repos. 
     git config --global user.email "My@email"
     git clone git@github.com:jerryd/gtk-fortran.git
 
