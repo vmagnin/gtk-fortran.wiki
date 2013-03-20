@@ -1,7 +1,11 @@
 ## GtkFortran High Level API
 
+
 ### Containers
 
+```fortran
+use gtk_hl_container
+```
 The high-level interface provides convenience interfaces for:
 * Window, the gtk top-level window.
 * Box, Horizontal and vertical boxes to pack widgets. This was added
@@ -20,7 +24,7 @@ The high-level interface provides convenience interfaces for:
   function hl_gtk_window_new(title, destroy, delete_event, data_destroy, &
        & data_delete_event, border, wsize, sensitive, resizable, decorated, &
        & deletable, above, below, parent, accel_group, icon, icon_file,&
-       & icon_name) result(win)
+       & icon_name, modal) result(win)
 
     type(c_ptr) :: win
     character(kind=c_char), dimension(*), intent(in), optional :: title
@@ -35,6 +39,7 @@ The high-level interface provides convenience interfaces for:
     type(c_ptr), intent(in), optional :: icon
     character(kind=c_char), dimension(*), intent(in), optional :: icon_name, &
          & icon_file
+    integer(kind=c_int), intent(in), optional :: modal
 
 ```
  Higher-level interface to make a gtk_window
@@ -122,6 +127,11 @@ The high-level interface provides convenience interfaces for:
 </tr>
 <tr><td> ICON_NAME </td><td>  String  </td><td>  optional  </td><td>  The name of a standard icon to use for
  		the window.
+
+</td>
+</tr>
+<tr><td> MODAL </td><td>  boolean </td><td>  optional </td><td>  Set to true to make the window modal (only
+ 		meaningful if PARENT is also set).
 </td>
 </tr></table>
 
@@ -565,7 +575,7 @@ The high-level interface provides convenience interfaces for:
 
 </td>
 </tr>
-<tr><td> VIEWPORT </td><td>  c_int </td><td>  optional </td><td>  Set this to true if the child widget
+<tr><td> VIEWPORT </td><td>  boolean </td><td>  optional </td><td>  Set this to TRUE if the child widget
  		requires a viewport between it and the scrolled window.
  		Unfortunately I can't see a way to determine automatically
  		whether this is needed.
@@ -4244,10 +4254,12 @@ make a bar display "n of m" as well as the usual fraction.
 
 ### Sliders and Spin buttons
 
+```fortran
+use gtk_hl_spin_slider
+```
 GTK sliders and spin buttons use floating point values, the HL interface
 implements an automatic interface selection between a floating point or
 an integer slider.
-
 Although they belong to completely different widget families in GTK, the
 interfaces are very similar, which is why they are grouped together here.
 
@@ -4462,7 +4474,7 @@ interfaces are very similar, which is why they are grouped together here.
 
  This is usually accessed via the generic interface
  hl_gtk_slider_set_value. Note that since GTK implements all sliders
- a doubles, either type of value may be used to set any slider.
+ as doubles, either type of value may be used to set any slider.
 
 #### hl_gtk_slider_set_int
 
@@ -4492,7 +4504,7 @@ interfaces are very similar, which is why they are grouped together here.
 
  This is usually accessed via the generic interface
  hl_gtk_slider_set_value. Note that since GTK implements all sliders
- a doubles, either type of value may be used to set any slider.
+ as doubles, either type of value may be used to set any slider.
 
 #### hl_gtk_slider_set_range
 
@@ -5155,22 +5167,29 @@ is adequate for the vast majority of uses.
 
 
 
-
 ### Dialogue
 
+```fortran
+use gtk_hl_dialog
+```
 The message dialogue provided is here because, the built-in message
 dialogue GtkMessageDialog cannot be created without calling variadic
 functions which are not compatible with Fortran, therefore this is
 based around the plain GtkDialog family.
+There are two functions provided, one; hl_gtk_message_dialog_new,
+just creates a dialogue and the other; hl_gtk_message_dialog_show,
+creates the dialogue and also displays it and returns the response.
+Unless you need to add other non-standard buttons to the dialogue
+it is easier to use  hl_gtk_message_dialog_show.
 
-#### hl_gtk_message_dialog_show
+#### hl_gtk_message_dialog_new
 
 
 ```fortran
-  function hl_gtk_message_dialog_show(message, button_set, title, type, &
-       & parent) result(resp)
+  function hl_gtk_message_dialog_new(message, button_set, title, type, &
+       & parent) result(dialog)
 
-    integer(kind=c_int) :: resp
+    type(c_ptr) :: dialog
     character(len=*), dimension(:), intent(in) :: message
     integer(kind=c_int), intent(in) :: button_set
     character(kind=c_char), dimension(*), intent(in), optional :: title
@@ -5193,7 +5212,58 @@ based around the plain GtkDialog family.
 
 </td>
 </tr>
-<tr><td> BUTTON_SET </td><td>  integer </td><td>  required </td><td>  The set of buttons to display
+<tr><td> BUTTON_SET </td><td>  integer </td><td>  required </td><td>  The set of buttons to display, if
+ 		you need a set not in the GtkButtonsType enumerator, use
+ 		GTK_BUTTONS_NONE and then add buttons with
+ 		gtk_dialog_add_button to add buttons.
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  optional </td><td>  Message type (a GTK_MESSAGE_ value)
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent for the dialogue.
+</td></tr></table>
+
+
+#### hl_gtk_message_dialog_show
+
+
+```fortran
+  function hl_gtk_message_dialog_show(message, button_set, title, type, &
+       & parent) result(resp)
+
+    integer(kind=c_int) :: resp
+    character(len=*), dimension(:), intent(in) :: message
+    integer(kind=c_int), intent(in) :: button_set
+    character(kind=c_char), dimension(*), intent(in), optional :: title
+    integer(kind=c_int), intent(in), optional :: type
+    type(c_ptr), intent(in), optional :: parent
+
+```
+ A DIY version of the message dialogue, needed because both creators
+ for the built in one are variadic and so not callable from Fortran.
+ This version runs the dialog as well as creating it.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> MESSAGE </td><td>  string(n) </td><td>  required </td><td>  The message to display. Since this is
+ 		a string array, the C_NULL_CHAR terminations are provided
+ 		internally
+
+</td>
+</tr>
+<tr><td> BUTTON_SET </td><td>  integer </td><td>  required </td><td>  The set of buttons to display (see
+ 		hl_gtk_message_dialog_new for details).
 
 </td>
 </tr>
@@ -5209,24 +5279,150 @@ based around the plain GtkDialog family.
 </td>
 </tr></table>
 
- The return value is the response code, not the widget.
+ This version returns a response code, not a widget pointer.
+
+#### hl_gtk_about_dialog_new
+
+
+```fortran
+  function hl_gtk_about_dialog_new(name, license, license_type, &
+       & comments, authors, website, website_label, copyright, version, &
+       & documenters, translators, artists, logo, parent) result(about)
+    type(c_ptr) :: about
+    character(kind=c_char, len=*), intent(in), optional :: name
+    character(kind=c_char, len=*), intent(in), optional :: license
+    integer(kind=c_int), intent(in), optional :: license_type
+    character(kind=c_char, len=*), intent(in), optional :: comments
+    character(len=*, kind=c_char), dimension(:), optional, target :: authors, &
+         & documenters, artists
+    character(kind=c_char, len=*), intent(in), optional :: website, &
+         & website_label, translators, copyright, version
+    type(c_ptr), intent(in), optional :: logo, parent
+
+```
+ A convenience interface for about dialogues.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> NAME </td><td>  string </td><td>  optional </td><td>  The name of the program etc.
+
+</td>
+</tr>
+<tr><td> LICENCE </td><td>  string </td><td>  optional </td><td>  The license for the program.
+
+</td>
+</tr>
+<tr><td> LICENCE_TYPE </td><td>  c_int </td><td>  optional </td><td>  Specify a license from the
+ 		GtkLicence enumerator. (Only valid in Gtk+ 3.0 and later)
+
+</td>
+</tr>
+<tr><td> COMMENTS </td><td>  string </td><td>  optional </td><td>  A description of the program/library...
+
+</td>
+</tr>
+<tr><td> AUTHORS </td><td>  string() </td><td>  optional </td><td>  A list of the authors.
+
+</td>
+</tr>
+<tr><td> WEBSITE </td><td>  string </td><td>  optional </td><td>  The website.
+
+</td>
+</tr>
+<tr><td> WEBSITE_LABEL </td><td>  string </td><td>  optional </td><td>  A label to describe the website.
+
+</td>
+</tr>
+<tr><td> COPYRIGHT </td><td>  string </td><td>  optional </td><td>  The copyright message.
+
+</td>
+</tr>
+<tr><td> VERSION </td><td>  string </td><td>  optional </td><td>  The version of the program.
+
+</td>
+</tr>
+<tr><td> DOCUMENTERS </td><td>  string() </td><td>  optional </td><td>  The documentation authors.
+
+</td>
+</tr>
+<tr><td> TRANSLATORS </td><td>  string </td><td>  optional </td><td>  The translators (N.B. unlike the
+ 		other credits, this is a single string).
+
+</td>
+</tr>
+<tr><td> ARTISTS </td><td>  string() </td><td>  optional </td><td>  The artists involved.
+
+</td>
+</tr>
+<tr><td> LOGO </td><td>  c_ptr </td><td>  optional </td><td>  A gdk_pixbuf with the project's logo.
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  The parent widget of the window.
+</td></tr></table>
+
+</td></tr></table>
+
+
+#### hl_gtk_about_dialog_gtk_fortran
+
+
+```fortran
+  subroutine hl_gtk_about_dialog_gtk_fortran(parent)
+    type(c_ptr), intent(in), optional :: parent
+
+```
+ A standard "About" dialogue for gtk-fortran
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  A parent widget for the dialogue.
+</td></tr></table>
+
+
 
 
 ### File Choosers
 
+```fortran
+use gtk_hl_chooser
+```
 hl_gtk_file_chooser_button_new implements the GtkFileChooserButton
 and its GtkFileChooser options in a convenient package.
-
-hl_gtk_file_chooser_show implements a more general chooser dialogue
-via the file_chooser_widget (file_choose_dialog only has variadic
-constructors).
-
+hl_gtk_file_chooser_new and _show implement a more general chooser
+dialogue via the file_chooser_widget (file_choose_dialog only has
+variadic constructors). Unless you need to add extra items to the
+dialog it is usually easiest to use the hl_gtk_file_chooser_show function.
 Filters may be either patterns (e.g. '*.f90' or '2011*.lis') or mime types
 (e.g. 'image/png' or 'text/*'). The constructors recognise the difference by
 the presence or absence of a '/' character. Each filter is a
 comma-separated list, which may contain any mixture of patterns and mime
 types (e.g. '*.png,image/tiff,*.jpg'). If a name is not provided, then
 the filter specification is used as the name.
+
+#### hl_gtk_chooser_info
+
+
+```fortran
+  type, bind(c) :: hl_gtk_chooser_info
+     type(c_ptr) :: chooser=C_NULL_PTR, chooser_sel_list=C_NULL_PTR
+     type(c_ptr) :: chooser_curdir=C_NULL_PTR, fentry=C_NULL_PTR
+     integer(kind=c_int) :: iselect=0
+  end type hl_gtk_chooser_info
+
+```
+ These items must be shared between the file chooser widget and its event
+ handler or the filter editor. They are passed to the signal handlers
+ via the user data argument. Even though it's never used in the C code,
+ it still has to be bind(c) otherwise c_loc() will croak on it.
 
 #### hl_gtk_file_chooser_button_new
 
@@ -5316,6 +5512,120 @@ the filter specification is used as the name.
 </tr>
 <tr><td> TOOLTIP </td><td>  string </td><td>  optional </td><td>  A tooltip to display when the pointer is
  		held over the widget.
+</td></tr></table>
+
+
+#### hl_gtk_file_chooser_new
+
+
+```fortran
+  function hl_gtk_file_chooser_new(chooser_info, cdir, directory, create, &
+       & multiple, allow_uri, show_hidden, confirm_overwrite, title, &
+       & initial_dir, current, initial_file, filter, filter_name, parent, &
+       & all, wsize, edit_filters) result(dialog)
+
+    type(c_ptr) :: dialog
+    type(hl_gtk_chooser_info), intent(out), target :: chooser_info
+    character(len=*), intent(out), optional :: cdir
+    integer(kind=c_int), intent(in), optional :: directory, create, multiple
+    integer(kind=c_int), intent(in), optional :: allow_uri, show_hidden
+    integer(kind=c_int), intent(in), optional :: confirm_overwrite
+    character(kind=c_char), dimension(*), intent(in), optional :: title, initial_dir, initial_file
+    integer(kind=c_int), intent(in), optional :: current
+    character(len=*), dimension(:), intent(in), optional :: filter
+    character(len=*), dimension(:), intent(in), optional :: filter_name
+    type(c_ptr), intent(in), optional :: parent
+    integer(kind=c_int), intent(in), optional :: all
+    integer(kind=c_int), intent(in), dimension(2), optional :: wsize
+    integer(kind=c_int), intent(in), optional :: edit_filters
+
+```
+ Create a file chooser widget.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> CHOOSER_INFO </td><td>  hl_gtk_chooser_info </td><td>  required </td><td>  IDs and flags of various
+ 		subwidgets needed to process the dialog actions.
+
+</td>
+</tr>
+<tr><td> CDIR </td><td>  string </td><td>  optional </td><td>  The directory from which they were chosen.
+
+</td>
+</tr>
+<tr><td> DIRECTORY </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to select directories
+ 		instead of files.
+
+</td>
+</tr>
+<tr><td> CREATE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to prohibit creating new files.
+
+</td>
+</tr>
+<tr><td> MULTIPLE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow the selection of
+ 		multiple files.
+
+</td>
+</tr>
+<tr><td> ALLOW_URI </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to allow nonlocal selections.
+
+</td>
+</tr>
+<tr><td> SHOW_HIDDEN </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to show hidden files.
+
+</td>
+</tr>
+<tr><td> CONFIRM_OVERWRITE </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to request
+ 		confirmation of an overwrite (only used if CREATE
+ 		is TRUE).
+
+</td>
+</tr>
+<tr><td> TITLE </td><td>  string </td><td>  optional </td><td>  Title for the window.
+
+</td>
+</tr>
+<tr><td> INITIAL_DIR </td><td>  string </td><td>  optional </td><td>  Set the initial directory here instead
+ 		of the current directory.
+
+</td>
+</tr>
+<tr><td> CURRENT </td><td>  boolean </td><td>  optional </td><td>  Use to force start in current directory.
+
+</td>
+</tr>
+<tr><td> INITIAL_FILE </td><td>  string </td><td>  optional </td><td>  Set the initial file selection.
+
+</td>
+</tr>
+<tr><td> FILTER </td><td>  string() </td><td>  optional </td><td>   The file selection filter. Elements
+ 		may either be patterns or mime types. Each filter is a
+ 		comma-separated list of patterns
+
+</td>
+</tr>
+<tr><td> FILTER_NAME </td><td>  string() </td><td>  optional </td><td>  Names for the filters
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  Parent window for the dialogue.
+
+</td>
+</tr>
+<tr><td> ALL </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to add an all-files filter pattern
+
+</td>
+</tr>
+<tr><td> WSIZE </td><td>  c_int(2) </td><td>  optional </td><td>  Set the size for the dialog.
+
+</td>
+</tr>
+<tr><td> EDIT_FILTERS </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to provide an entry window
+ 		to add extra filters.
 </td></tr></table>
 
 
@@ -5624,8 +5934,279 @@ variadic, and setting the message involves several levels of indirection.
  and state, and they must be the same length.
 
 
+### Assistant
+
+```fortran
+use gtk_hl_assistant
+```
+High-level interface to the GtkAssistant widget
+
+
+
+#### hl_gtk_assistant_new
+
+
+```fortran
+  function hl_gtk_assistant_new(title, destroy, delete_event, data_destroy, &
+       & data_delete_event, close, data_close, cancel, data_cancel, &
+       & border, wsize, parent, icon, icon_file, &
+       & icon_name, forward, data_forward) result(asstnt)
+
+    type(c_ptr) :: asstnt
+    character(kind=c_char), dimension(*), intent(in), optional :: title
+    type(c_funptr), optional :: destroy, delete_event, close, cancel
+    type(c_ptr), optional :: data_destroy, data_delete_event, data_close, &
+         & data_cancel
+    integer(kind=c_int), optional, intent(in) :: border
+    integer(kind=c_int), optional, intent(in), dimension(2) :: wsize
+    type(c_ptr), optional :: parent
+    type(c_ptr), intent(in), optional :: icon
+    character(kind=c_char), dimension(*), intent(in), optional :: icon_name, &
+         & icon_file
+    type(c_funptr), optional :: forward
+    type(c_ptr), optional, intent(in) :: data_forward
+
+```
+ Higher level interface to make a GtkAssistant
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> TITLE </td><td>  String </td><td>  optional </td><td>  Title for the window
+
+</td>
+</tr>
+<tr><td> DESTROY </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "destroy" signal
+
+</td>
+</tr>
+<tr><td> DELETE_EVENT </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the "delete-event" signal
+
+</td>
+</tr>
+<tr><td> CLOSE </td><td>  c_funptr </td><td>  optional </td><td>  Callback for when the assistant is completed
+
+</td>
+</tr>
+<tr><td> CANCEL </td><td>  c_funptr </td><td>  optional </td><td>  Callback for the Cancel operation.
+
+</td>
+</tr>
+<tr><td> DATA_DESTROY </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the destroy
+ 		signal handler
+
+</td>
+</tr>
+<tr><td> DATA_DELETE_EVENT </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the
+ 		delete_event signal handler
+
+</td>
+</tr>
+<tr><td> DATA_CLOSE </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the close signal
+
+</td>
+</tr>
+<tr><td> DATA_CANCEL </td><td>  c_ptr </td><td>  optional </td><td>  Data to be passed to the cancel signal.
+
+</td>
+</tr>
+<tr><td> BORDER </td><td>  integer </td><td>  optional </td><td>  Size of the window border
+
+</td>
+</tr>
+<tr><td> WSIZE </td><td>  integer(2) </td><td>  optional </td><td>  Size of the window
+
+</td>
+</tr>
+<tr><td> PARENT </td><td>  c_ptr </td><td>  optional </td><td>  An optional parent window for the new window.
+
+</td>
+</tr>
+<tr><td> ICON </td><td>  c_ptr </td><td>  optional  </td><td>  A GdkPixbuf containing the icon for the window.
+
+</td>
+</tr>
+<tr><td> ICON_FILE </td><td>  String  </td><td>  optional  </td><td>  A file from which to read the icon for
+ 		the window.
+
+</td>
+</tr>
+<tr><td> ICON_NAME </td><td>  String  </td><td>  optional  </td><td>  The name of a standard icon to use for
+ 		the window.
+
+</td>
+</tr>
+<tr><td> FORWARD </td><td>  c_funptr </td><td>  optional </td><td>  A function to handle paging.
+
+</td>
+</tr>
+<tr><td> DATA_FORWARD </td><td>  c_ptr </td><td>  optional </td><td>  Data for the paging function.
+</td>
+</tr></table>
+
+ At most one way of setting the icon should be given, if more than one
+ is specified the priority is ICON, ICON_FILE, ICON_NAME.
+
+ If the CLOSE and/or CANCEL keys are not given then the DESTROY handler is
+ used if available, otherwise a default that just destroys the widget.
+
+#### hl_gtk_assistant_add_page
+
+
+```fortran
+  subroutine hl_gtk_assistant_add_page(asstnt, page, type, page_title, &
+       & complete, position)
+
+    type(c_ptr), intent(in) :: asstnt, page
+    integer(kind=c_int), intent(in) :: type
+    character(kind=c_char), dimension(*), intent(in), optional :: page_title
+    integer(kind=c_int), intent(in), optional :: complete
+    integer(kind=c_int), intent(in), optional :: position
+
+```
+ Add a page to a GtkAssistant
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ASSTNT </td><td>  c_ptr </td><td>  required </td><td>  The Assistant to which to add the page.
+
+</td>
+</tr>
+<tr><td> PAGE </td><td>  c_ptr </td><td>  required </td><td>  The widget to add to the assistant.
+
+</td>
+</tr>
+<tr><td> TYPE </td><td>  c_int </td><td>  required </td><td>  The type of page (from the GtkAssistantPageType
+ 		enumeration).
+
+</td>
+</tr>
+<tr><td> PAGE_TITLE </td><td>  string </td><td>  optional </td><td>  A title for the page.
+
+</td>
+</tr>
+<tr><td> COMPLETE </td><td>  boolean </td><td>  optional </td><td>  Can the use advance? (Default FALSE, unless
+ 		type is GTK_ASSISTANT_PAGE_INTRO, GTK_ASSISTANT_PAGE_CONFIRM,
+ 		or GTK_ASSISTANT_PAGE_SUMMARY).
+
+</td>
+</tr>
+<tr><td> POSITION </td><td>  c_int </td><td>  optional </td><td>  The position of the page in the sequence
+ 		(Append the page if omitted).
+</td>
+</tr></table>
+
+ N.B. Supplying handlers for actions within the page is the responsibility
+ of the code creating the page. In particular, a page that is initially
+ flagged as incomplete must have an action that sets the complete flag.
+
+#### hl_gtk_assistant_get_current_page
+
+
+```fortran
+  function hl_gtk_assistant_get_current_page(asstnt, pageno) result(page)
+    type(c_ptr) :: page
+    type(c_ptr), intent(in) :: asstnt
+    integer(kind=c_int), intent(out), optional :: pageno
+
+```
+ Return the current page of an assistant.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ASSTNT </td><td>  c_ptr </td><td>  required </td><td>  The assistant to query
+
+</td>
+</tr>
+<tr><td> PAGENO </td><td>  int </td><td>  optional </td><td>  The page number of the current page.
+</td>
+</tr></table>
+
+ The returns the widget of the current page. To get the page
+ number only just use gtk_assistant_get_current_page,
+
+#### hl_gtk_assistant_set_page_complete
+
+
+```fortran
+  subroutine hl_gtk_assistant_set_page_complete(asstnt, state, &
+       & page, pageno)
+
+    type(c_ptr), intent(in) :: asstnt
+    integer(kind=c_int), intent(in) :: state
+    type(c_ptr), intent(in), optional :: page
+    integer(kind=c_int), intent(in), optional :: pageno
+
+```
+ Set the completion state of a page of an assistant
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> ASSTNT </td><td>  c_ptr </td><td>  required </td><td>  The assistant with the page.
+
+</td>
+</tr>
+<tr><td> STATE </td><td>  boolean </td><td>  required </td><td>  The completion state.
+
+</td>
+</tr>
+<tr><td> PAGE </td><td>  c_ptr </td><td>  optional </td><td>  The page whose state is to be set.
+
+</td>
+</tr>
+<tr><td> PAGENO </td><td>  c_int </td><td>  optional </td><td>  The page number to set.
+</td>
+</tr></table>
+
+ If neither PAGE nor PAGENO is given then the current page is used.
+
+#### hl_gtk_assistant_destroy
+
+
+```fortran
+  subroutine hl_gtk_assistant_destroy(widget, data) bind(c)
+    type(c_ptr), value :: widget, data
+
+```
+ Default callback for the destroy signal, also for cancel and close.
+
+
+<table>
+<tr><th>Argument </th><th> Type </th><th> Required? </th><th> Description
+
+</th>
+</tr>
+<tr><td> WIDGET </td><td>  c_ptr </td><td>  required </td><td>  The widget to destroy
+
+</td>
+</tr>
+<tr><td> DATA </td><td>  c_ptr </td><td>  required </td><td>  Data passed to the callback, not used.
+</td></tr></table>
+
+```fortran
+use gtk_hl_assistant
+```
+
 ### Misc utility functions
 
+```fortran
+use gtk_hl_misc
+```
 Assorted functions and subroutines that don't fit anywhere else.
 
 #### hl_gtk_bin_set_label_markup
@@ -5670,7 +6251,7 @@ Assorted functions and subroutines that don't fit anywhere else.
 
 </th>
 </tr>
-<tr><td> HORIZONTAL </td><td>  boolean  </td><td>  optional  </td><td>  Set to TRUE to make
+<tr><td> VERTICAL </td><td>  boolean  </td><td>  optional  </td><td>  Set to TRUE to make
  		a vertical separator.
 </td></tr></table>
 
