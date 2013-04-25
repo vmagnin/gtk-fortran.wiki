@@ -75,8 +75,8 @@ You will need:
 * sed [[http://sourceforge.net/projects/gnuwin32]]
 * PLplot [[http://sourceforge.net/projects/plplot]] (optionally)
 
-### Build script
-You can install the dependencies manually or you can use the win32_build.bat script (only in the testwin32gtk* branches) for a semiautomatic installation (except PLplot). The latter requires only wget ([[http://gnuwin32.sourceforge.net/packages/wget.htm]]) and PLplot to be installed manually.
+### Install script
+You can install the dependencies manually or you can use the win32_install.bat script (only in the testwin32gtk* branches) for a semiautomatic installation (except PLplot). The latter requires only wget ([[http://gnuwin32.sourceforge.net/packages/wget.htm]]) and PLplot to be installed manually.
 
 ### PLplot
 Windows binaries of PLplot are not distributed. Therefore you have to build your own binaries (after installation of MinGW and Cmake):
@@ -111,7 +111,7 @@ The gtk-fortran developers are mainly working under linux, so do not expect exce
 The best way is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
 
 ## Windows
-Use CMake via win32_build.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
+Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
 
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
