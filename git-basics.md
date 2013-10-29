@@ -19,6 +19,9 @@ To work on a branch:
     git checkout name_of_the_branch     # import the branch if it does not exist locally
     git status
 
+Before changing branch without committing current branch:
+    git stash
+
 To update a branch from remote repository:
 
     git pull origin
