@@ -18,7 +18,7 @@ vmagnin, Fri, 01 Nov 2013 11:31:37 +0000
 
 ##GTK+ 3.6.4, GLib 2.36.0, Ubuntu 13.04 raring x86_64, Python 3.3.1
 
-vmagnin, Fri, 01 Nov 2013 11:29:38 +0000
+vmagnin, Wed, 06 Nov 2013 21:49:41 +0000
 
 * nb_files scanned = 611
 * nb_generated_interfaces = 9289
@@ -26,9 +26,10 @@ vmagnin, Fri, 01 Nov 2013 11:29:38 +0000
 * nb_errors (others) = 216
 * nb_lines treated = 26772
 * nb_variadic functions = 87
-* nb_enumerators = 290
+* nb_enumerators = 326
 * Number of types = 75
-* Computing time: 3.38 s
+* Computing time: 3.31 s
+
 
 
 ## GTK+ 3.6.0, GLib 2.34.1, Ubuntu 12.10 quantal x86_64, Python 3.2.3
