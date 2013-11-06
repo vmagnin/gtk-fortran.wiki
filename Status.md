@@ -4,7 +4,7 @@ This page presents the current gtk-fortran status. See also the list of [[Tested
 
 ##GTK+ 2.24.17, GLib 2.36.0, Ubuntu 13.04 raring x86_64, Python 3.3.1
 
-vmagnin, Fri, 01 Nov 2013 11:31:37 +0000
+vmagnin, Wed, 06 Nov 2013 21:54:25 +0000
 
 * nb_files scanned = 579
 * nb_generated_interfaces = 9451
@@ -12,9 +12,9 @@ vmagnin, Fri, 01 Nov 2013 11:31:37 +0000
 * nb_errors (others) = 297
 * nb_lines treated = 27843
 * nb_variadic functions = 85
-* nb_enumerators = 312
+* nb_enumerators = 348
 * Number of types = 84
-* Computing time: 3.53 s
+* Computing time: 3.54 s
 
 ##GTK+ 3.6.4, GLib 2.36.0, Ubuntu 13.04 raring x86_64, Python 3.3.1
 
