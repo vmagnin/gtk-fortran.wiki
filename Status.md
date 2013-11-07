@@ -2,6 +2,34 @@ This page presents the current gtk-fortran status. See also the list of [[Tested
 
 #Wrapper statistics
 
+##GTK+ 2.24.22, GLib 2.38.1,  Manjaro  x86_64, Python 3.3.2
+
+james, Thu, 07 Nov 2013 08:39:42 +0000
+
+* nb_files scanned = 580
+* nb_generated_interfaces = 9494
+* nb_type_errors = 38            
+* nb_errors (others) = 303         
+* nb_lines treated = 28035         
+* nb_variadic functions = 89       
+* nb_enumerators = 352             
+* Number of types = 84
+* Computing time: 11.63 s
+
+##GTK+ 3.10.1, GLib 2.38.1,  Manjaro  x86_64, Python 3.3.2
+
+james, Thu, 07 Nov 2013 08:44:13 +0000
+
+* nb_files scanned = 676
+* nb_generated_interfaces = 9474
+* nb_type_errors = 119
+* nb_errors (others) = 228
+* nb_lines treated = 30179
+* nb_variadic functions = 92
+* nb_enumerators = 336             
+* Number of types = 75             
+* Computing time: 9.50 s           
+ 
 ##GTK+ 2.24.17, GLib 2.36.0, Ubuntu 13.04 raring x86_64, Python 3.3.1
 
 vmagnin, Wed, 06 Nov 2013 21:54:25 +0000
