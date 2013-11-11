@@ -6,9 +6,9 @@ GTK+ is a free software cross-platform graphical library available for Linux, Un
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
-[[julia_pixbuf-ubuntu_11_04_32bits.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Ubuntu 11.04]]
+[[julia_pixbuf-ubuntu_11_04_32bits.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Ubuntu]]
 
-More [[Screenshots]].
+More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # Branches
 
@@ -25,7 +25,6 @@ If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem becau
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
 * 05-18-2012: NULL, CNULL, FNULL parameters replaced by the corresponding iso_c_binding names (c_null_ptr...) in all the files of the project (master and gtk3 branch).
-* 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki) is a good example of what can be done with gtk-fortran.
 
 [[Older news]]
 
