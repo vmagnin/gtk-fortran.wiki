@@ -2,7 +2,7 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is distributed under [GNU GPL 3 license](http://www.gnu.org/licenses/gpl.html).
 
-GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers currently an interface to more than 9200 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, BSD, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
+GTK+ is a free software cross-platform graphical library available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers currently an interface to more than 9400 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. gtk-fortran has already been tested under Linux, BSD, Mac OS X, Windows 7, on 32 bits and 64 bits machines, and on Big-endian and Little-endian machines. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
 
 The second phase of the project is now concentrating on testing and writing examples. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
@@ -12,8 +12,8 @@ More [[Screenshots]].
 
 # Branches
 
-* master is for gtk+ 2.24.13 and glib 2.34.1 (Ubuntu Quantal)
-* gtk3 is for gtk+ 3.6.0 and glib 2.34.1 (Ubuntu Quantal)
+* master is for GTK+ 2.24.22, GLib 2.38.1
+* gtk3 is for GTK+ 3.10.1, GLib 2.38.1
 * gtk2-old is for gtk+ 2.24 and glib 2.28.
 * gtk3-old is for gtk+ 3.2 and glib 2.30.
 
