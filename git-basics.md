@@ -38,6 +38,9 @@ To add a new file in the index:
 
     git add file.f90
 
+To avoid committing some files (for example f90 and csv files):
+    git checkout -- *.f90 *.csv
+
 To commit changes:
 
     git commit
