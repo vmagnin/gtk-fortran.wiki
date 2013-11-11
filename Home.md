@@ -195,6 +195,10 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
     * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 
+# Projects using gtk-fortran
+* [ForGE - Fortran GUI Environment](http://sourceforge.net/projects/fortran-forge/)
+* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
+
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
