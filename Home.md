@@ -25,7 +25,7 @@ If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem becau
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
 * 05-18-2012: NULL, CNULL, FNULL parameters replaced by the corresponding iso_c_binding names (c_null_ptr...) in all the files of the project (master and gtk3 branch).
-* 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc) is a good example of what can be done with gtk-fortran.
+* 06-03-2011: jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki) is a good example of what can be done with gtk-fortran.
 
 [[Older news]]
 
