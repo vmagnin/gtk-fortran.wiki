@@ -30,6 +30,37 @@ james, Thu, 07 Nov 2013 08:44:13 +0000
 * Number of types = 75             
 * Computing time: 9.50 s           
  
+##GTK+ 2.24.20, GLib 2.38.1, Ubuntu 13.10 saucy x86_64, Python 3.3.2+
+
+vmagnin, Mon, 11 Nov 2013 13:42:00 +0000
+
+* nb_files scanned = 578
+* nb_generated_interfaces = 9477
+* nb_type_errors = 128
+* nb_errors (others) = 303
+* nb_lines treated = 27897
+* nb_variadic functions = 89
+* nb_enumerators = 352
+* nb_win32_utf8 = 59
+* Number of types = 83
+* Computing time: 6.89 s
+
+
+##GTK+ 3.8.4, GLib 2.38.1, Ubuntu 13.10 saucy x86_64, Python 3.3.2+
+
+vmagnin, Mon, 11 Nov 2013 13:34:41 +0000
+
+* nb_files scanned = 662
+* nb_generated_interfaces = 9429
+* nb_type_errors = 109
+* nb_errors (others) = 224
+* nb_lines treated = 27124
+* nb_variadic functions = 91
+* nb_enumerators = 332
+* nb_win32_utf8 = 28
+* Number of types = 74
+* Computing time: 6.70 s
+
 ##GTK+ 2.24.17, GLib 2.36.0, Ubuntu 13.04 raring x86_64, Python 3.3.1
 
 vmagnin, Wed, 06 Nov 2013 21:54:25 +0000
