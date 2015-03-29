@@ -102,7 +102,7 @@ gtk-fortran was successfully tested on the following Windows platforms:
 
 You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
 
-The gtk-fortran developers are mainly working under linux, so do not expect excessive support. If you are a Windows developer, your help would be highly appreciated. You can also read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/).
+The gtk-fortran developers are mainly working under linux, so do not expect excessive support. If you are a Windows developer, your help would be highly appreciated. You can also read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the [Useful links](# Useful links).
 
 
 # Compilation
@@ -194,6 +194,7 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
 * Fortran ressources:
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
     * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
+    * [Fortran Tools - Chapter 15: GTK (p.117-140)](http://www.fortran.com/Fortran_Tools.pdf): this document edited in 2014 by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK+ GUI in Fortran.
 
 # Projects using gtk-fortran
 * [ForGE - Fortran GUI Environment](http://sourceforge.net/projects/fortran-forge/)
