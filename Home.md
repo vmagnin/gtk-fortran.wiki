@@ -187,6 +187,7 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
     * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK+, with examples, on github.
     * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK+, with examples, on github.
 * Fortran ressources:
+    * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
     * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 
