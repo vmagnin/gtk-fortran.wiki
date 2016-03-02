@@ -22,7 +22,8 @@ More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://git
 If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem because deprecated functions will be removed only in the next major version. With glib, deprecated functions are sometimes removed from one minor version to another.
 
 # News
-* 22-01-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
+* 03-02-2016: a bug in GCC 5 prevents at the moment the building of some files in gtk-fortran but a workaround is proposed in the [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89).
+* 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
