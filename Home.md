@@ -14,10 +14,10 @@ More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://git
 
 # Branches
 
-* master is for GTK+ 2.24.22, GLib 2.38.1
-* gtk3 is for GTK+ 3.10.1, GLib 2.38.1
-* gtk2-old is for gtk+ 2.24 and glib 2.28.
-* gtk3-old is for gtk+ 3.2 and glib 2.30.
+* master was compiled with GTK+ 2.24.22, GLib 2.38.1
+* gtk3 was compiled with GTK+ 3.10.1, GLib 2.38.1
+* gtk2-old was compiled with gtk+ 2.24 and glib 2.28.
+* gtk3-old was compiled with gtk+ 3.2 and glib 2.30.
 
 If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem because deprecated functions will be removed only in the next major version. With glib, deprecated functions are sometimes removed from one minor version to another.
 
