@@ -146,9 +146,9 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
 * To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/) and [Kodos](http://kodos.sourceforge.net/features.html). See also the [Regular Expression Library](http://regexlib.com/) site, with its online tester, and [REGEXPER](http://www.regexper.com/).
-* [Geany](http://www.geany.org/), a small and fast IDE for Linux and Windows.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
+    * Ken Martin, Bill Hoffm, _Mastering CMake - A Cross-Platform Build System._ Kitware, 2010, ISBN 978-1930934313, http://www.kitware.com/KitwareFR/products/books/CMakeBook.html.
 * [Meld](http://meld.sourceforge.net/), a visual diff and merge tool.
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux] (https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/)...
