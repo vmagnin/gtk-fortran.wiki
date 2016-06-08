@@ -95,22 +95,19 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 # How can I help ?
 * We need people compiling and running the examples under various OS (particularly Windows), architectures (32/64 bits...) and with various Fortran compilers. You can signal bugs.
 * You can write new examples or improve existing examples and share them with the community. Note that C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
-* You can simply talk to your colleagues of this new possibility of creating Graphical User Interfaces for their Fortran programs.
 * Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords. It will improve the pagerank of the project in search engines.
 
 # History and Roadmap
 * This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
-) newsgroup (2nd May 2007 13:10) where he gave a little example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window !) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
-* The first phase (proof concept) is over.
-* Second phase: writing more examples to test a maximum of widgets, with GTK+ 2 & 3.
-* Future: 
-    * Planning a 0.1 release and publish packets for some Linux distributions.
+) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
+* Roadmap:
+    * Planning regular releases: following the Ubuntu LTS releases ? (every two years)
+    * Refactoring cfwrapper.py code.
+    * Planning a 0.1 release and publish packets for some Linux distributions ?
 
 
 # License
-Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). 
-
-The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](http://dejavu-fonts.org/wiki/Main_Page), a font under a free license.
+Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](http://dejavu-fonts.org/wiki/Main_Page), a font under a free license.
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
@@ -128,13 +125,16 @@ The wiki documentation is under the [GNU Free Documentation License 1.3](http://
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
 * Related projects:
-    * [Pilib](http://sourceforge.net/projects/pilib/): this GTK+ / Fortran 9x project is not maintained anymore by Martin Hierholzer but its code can be inspiring.
     * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK+, with examples, on github.
     * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK+, with examples, on github.
 * Fortran ressources:
     * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
     * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
+    * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
+    * Markus, Arjen, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
+    * Michael Metcalf, John Reid, Malcolm Cohen, fortran 95/2003 explained. Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
+    * Arjen Markus, Modern Fortran in Practice. New York: Cambridge University Press, 2012, ISBN 978-1-107-60347-9.
 
 # Projects using gtk-fortran
 * [Fortran Tools - Chapter 15: GTK (p.117-140)](http://www.fortran.com/Fortran_Tools.pdf): this document edited in 2014 by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK+ GUI in Fortran.
