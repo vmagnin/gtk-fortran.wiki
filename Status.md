@@ -1,4 +1,4 @@
-This page presents the current gtk-fortran status. See also the list of [[Tested functions]].
+gtk-fortran has been tested on 32 bits and 64 bits machines and on Big-endian and Little-endian machines. This page presents the current gtk-fortran status. See also the list of [[Tested functions]].
 
 #Wrapper statistics
 
