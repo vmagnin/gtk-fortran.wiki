@@ -36,4 +36,6 @@ gtk-fortran was successfully tested on the following Windows platforms:
 
 You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
 
-The gtk-fortran developers are mainly working under linux, so do not expect excessive support. If you are a Windows developer, your help would be highly appreciated. You can also read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
+Although the aim of gtk-fortran is to be cross-platform, its developers are mainly working under linux, so do not expect excessive support with this platform. If you are a Windows developer, your help would be highly appreciated. 
+
+You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
