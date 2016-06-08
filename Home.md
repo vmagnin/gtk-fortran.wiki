@@ -53,7 +53,7 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
 Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
 
-# Using gtk-fortran with your own programs
+# Using gtk-fortran
 
 ## Learn GTK+
 Useful links to learn and use GTK+ are given at the end of this page. You can study the examples available in the `examples/` directory, beginning by gtkhello2.f90.
@@ -78,8 +78,9 @@ Note also that the compilation time with gfortran 4.6 under Windows is ten times
 
 
 # Known issues or limitations
+Parsing more than 700 .h files is not an easy task. So gtk-fortran does not implement 100% of GTK+ functions and have some limitations:
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. Some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* Around 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Very few GTK+ types are not yet implemented.
 * Macro functions (#define) are not implemented. 
 * Structures (struct) are not implemented.
