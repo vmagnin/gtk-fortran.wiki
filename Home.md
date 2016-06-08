@@ -12,15 +12,6 @@ You can join our small community to share knowledge, skills and code: just creat
 
 More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
-# Git branches
-
-* master was compiled with GTK+ 2.24.22, GLib 2.38.1 (2013),
-* gtk3 was compiled with GTK+ 3.10.1, GLib 2.38.1 (2013),
-* gtk2-old was compiled with gtk+ 2.24 and GLib 2.28 (2012),
-* gtk3-old was compiled with gtk+ 3.2 and GLib 2.30 (2012).
-
-If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with glib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
-
 # News
 * june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS ([Issue 93](https://github.com/jerryd/gtk-fortran/issues/93)).
 * 03-02-2016: a bug in GCC 5 prevents at the moment the building of some files in gtk-fortran but a workaround is proposed in the [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89).
@@ -30,12 +21,27 @@ If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem bec
 
 [[Older news]]
 
+# gtk-fortran structure
+gtk-fortran is a three-stage rocket:
+* The Python cfwrapper.py script parses the GTK+ .h files and generates several .f90 files containing interfaces to the functions of the GTK+ libraries. Normally, you do not need to use cfwrapper.py except when you need a new GTK+ function whose interface is not available in the gtk-fortran branches available on this site.
+* The gtk.f90 and the *-auto.f90 files constitute the gtk-fortran library which you can use directly in your own programs.
+* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files).
+
 # Installation and building
 First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Recent Linux distributions come with it. 
 
 To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
 On your system, you need the GTK+ development files and CMake.
+
+## Git branches
+
+* master was compiled with GTK+ 2.24.22, GLib 2.38.1 (2013),
+* gtk3 was compiled with GTK+ 3.10.1, GLib 2.38.1 (2013),
+* gtk2-old was compiled with gtk+ 2.24 and GLib 2.28 (2012),
+* gtk3-old was compiled with gtk+ 3.2 and GLib 2.30 (2012).
+
+If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with glib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
 
 ## Linux
 You need to install the GTK+ development files (Ubuntu example):
