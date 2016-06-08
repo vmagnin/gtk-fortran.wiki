@@ -30,7 +30,7 @@ If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem bec
 
 [[Older news]]
 
-# Installation
+# Installation and building
 First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Recent Linux distributions come with it. 
 
 To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
@@ -44,19 +44,19 @@ sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 Depending on your system, you may also need other packages.
 
+The best way to build gtk-fortran is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
 
 ## Mac OS X
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
 
 ## Windows
 See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
-
-# Compilation
-## Linux
-The best way is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
-
-## Windows
 Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
+
+# Using gtk-fortran with your own programs
+
+## Learn GTK+
+Useful links to learn and use GTK+ are given at the end of this page. You can study the examples available in the `examples/` directory, beginning by gtkhello2.f90.
 
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
