@@ -193,6 +193,13 @@ October 13, 2011
 
 See [[Older-status]] for older versions.
 
+#Tests with various compilers:
+* gtk-fortran has also been tested with the compilers:
+    * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
+    * g95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
+    * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
+
+
 #Tests under various systems
 All examples available at the indicated date have been tested using CMake or the test.sh or test.bat scripts.
 
