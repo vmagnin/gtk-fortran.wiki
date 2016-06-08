@@ -133,15 +133,8 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
     * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
     * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
     * Markus, Arjen, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
-    * Michael Metcalf, John Reid, Malcolm Cohen, fortran 95/2003 explained. Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
-    * Arjen Markus, Modern Fortran in Practice. New York: Cambridge University Press, 2012, ISBN 978-1-107-60347-9.
-
-# Projects using gtk-fortran
-* [Fortran Tools - Chapter 15: GTK (p.117-140)](http://www.fortran.com/Fortran_Tools.pdf): this document edited in 2014 by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK+ GUI in Fortran.
-* [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran.html)
-* gtk-fortran is referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
-* [ForGE - Fortran GUI Environment](http://sourceforge.net/projects/fortran-forge/)
-* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
+    * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
+    * Arjen Markus, _Modern Fortran in Practice._ New York: Cambridge University Press, 2012, ISBN 978-1-107-60347-9.
 
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
