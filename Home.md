@@ -14,20 +14,19 @@ More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://git
 
 # Git branches
 
-* master was compiled with GTK+ 2.24.22, GLib 2.38.1
-* gtk3 was compiled with GTK+ 3.10.1, GLib 2.38.1
-* gtk2-old was compiled with gtk+ 2.24 and glib 2.28.
-* gtk3-old was compiled with gtk+ 3.2 and glib 2.30.
+* master was compiled with GTK+ 2.24.22, GLib 2.38.1 (2013),
+* gtk3 was compiled with GTK+ 3.10.1, GLib 2.38.1 (2013),
+* gtk2-old was compiled with gtk+ 2.24 and GLib 2.28 (2012),
+* gtk3-old was compiled with gtk+ 3.2 and GLib 2.30 (2012).
 
-If you have an older version of GTK+ 2 or GTK+ 3, you will have no problem because deprecated functions will be removed only in the next major version. With glib, deprecated functions are sometimes removed from one minor version to another.
+If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with glib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
 
 # News
+* june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS.
 * 03-02-2016: a bug in GCC 5 prevents at the moment the building of some files in gtk-fortran but a workaround is proposed in the [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89).
 * 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
-* 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
-* 05-18-2012: NULL, CNULL, FNULL parameters replaced by the corresponding iso_c_binding names (c_null_ptr...) in all the files of the project (master and gtk3 branch).
 
 [[Older news]]
 
