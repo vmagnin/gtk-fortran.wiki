@@ -149,6 +149,7 @@ Gtk-fortran is licensed under [GNU General Public License version 3](http://www.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
-    * Ken Martin, Bill Hoffm, _Mastering CMake - A Cross-Platform Build System._ Kitware, 2010, ISBN 978-1930934313, http://www.kitware.com/KitwareFR/products/books/CMakeBook.html.
+    * Ken Martin, Bill Hoffm, [Mastering CMake - A Cross-Platform Build System](http://www.kitware.com/KitwareFR/products/books/CMakeBook.html). Kitware, 2010, ISBN 978-1930934313.
 * [Meld](http://meld.sourceforge.net/), a visual diff and merge tool.
+* [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux] (https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/)...
