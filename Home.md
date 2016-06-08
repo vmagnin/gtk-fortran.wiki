@@ -22,7 +22,7 @@ More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://git
 If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with glib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
 
 # News
-* june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS.
+* june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS (https://github.com/jerryd/gtk-fortran/issues/93).
 * 03-02-2016: a bug in GCC 5 prevents at the moment the building of some files in gtk-fortran but a workaround is proposed in the [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89).
 * 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
