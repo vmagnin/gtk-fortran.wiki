@@ -35,27 +35,15 @@ First, you need a Fortran compiler with the ISO_C_BINDING module. If your compil
 
 To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
+On your system, you need the GTK+ development files and CMake.
+
 ## Linux
-You also need to install the GTK+ development files (Ubuntu example):
+You need to install the GTK+ development files (Ubuntu example):
 ```bash
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
+Depending on your system, you may also need other packages.
 
-If your distribution comes with a gfortran version lower than 4.6, you can [download the install file](http://gfortran.org/download/i686/) or [the 64-bit version](http://gfortran.com/download/x86_64/), 
-and install it by typing something like:
-```bash
-sudo tar -xzvf gfortran-4.6-20110107-linux-i686.tar.gz -C / 
-```
-
-The path to the compiler is then ```/usr/local/bin/gfortran```
-
-Notes:
-
-* depending on your installation, you may also need the packages libmpc2 and libmpfr1ldbl.
-* gtk-fortran has also been tested with the compilers:
-    * Intel Fortran 12.0.0 on x86-ubuntu-maverick (bdsatish, 02-14-2011).
-    * g95 version 0.93, Ubuntu x86_64 (bonanza, 02-17-2011).
-    * g95 (2010-06-16 debian version), Ubuntu 10.10, 32 bits (vmagnin).
 
 ## Mac OS X
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
