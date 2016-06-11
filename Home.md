@@ -2,11 +2,13 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard.
 
-GTK+ is a free software cross-platform graphical library, written in C, distributed under [GNU GPL 3 license](http://www.gnu.org/licenses/gpl.html) and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers currently an interface to more than 9400 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). These interfaces were automatically created by a python script which parses the C header files of the GTK+ libraries. Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows 7.
+GTK+ is a free software cross-platform graphical library, written in C, distributed under [GNU GPL 3 license](http://www.gnu.org/licenses/gpl.html) and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers currently an interface to more than 9400 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows 7. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
-GTK+ being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. Note also that gtk-fortran goes beyond programming GUI because GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...)
+GTK+ being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
 
-You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
+Note also that gtk-fortran goes beyond programming GUI:
+* GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
+* and gtk-fortran offers also an interface to PLplot.
 
 [[julia_pixbuf-ubuntu_11_04_32bits.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Ubuntu]]
 
@@ -24,11 +26,11 @@ More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://git
 # gtk-fortran structure
 gtk-fortran is a three-stage rocket:
 * The Python cfwrapper.py script parses the GTK+ .h files and generates several .f90 files containing interfaces to the functions of the GTK+ libraries. Normally, you do not need to use cfwrapper.py except when you need a new GTK+ function whose interface is not available in the gtk-fortran branches available on this site.
-* The gtk.f90 and the *-auto.f90 files constitute the gtk-fortran library which you can use directly in your own programs.
-* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files).
+* The gtk.f90 and the *-auto.f90 files constitute the source of the gtk-fortran library which you can use directly in your own programs.
+* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to some GTK+ functions.
 
 # Installation and building
-First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Recent Linux distributions come with it. 
+First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Most recent Linux distributions come with gfortran 5.3 or higher. 
 
 To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
 
@@ -41,7 +43,7 @@ On your system, you need the GTK+ development files and CMake.
 * gtk2-old was compiled with gtk+ 2.24 and GLib 2.28 (2012),
 * gtk3-old was compiled with gtk+ 3.2 and GLib 2.30 (2012).
 
-If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with glib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
+If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
 
 ## Linux
 You need to install the GTK+ development files (Ubuntu example):
