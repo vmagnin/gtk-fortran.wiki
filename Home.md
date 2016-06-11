@@ -12,7 +12,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 
 [[julia_pixbuf-ubuntu_11_04_32bits.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Ubuntu]]
 
-More [[Screenshots]]. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
+You will find more [[Screenshots]] on the wiki or in the screenshots directory. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
 * june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS ([Issue 93](https://github.com/jerryd/gtk-fortran/issues/93)).
