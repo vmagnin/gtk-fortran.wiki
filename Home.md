@@ -46,15 +46,23 @@ On your system, you need the GTK+ development files and CMake.
 If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine.
 
 ## Linux
-You need to install the GTK+ development files (Ubuntu example):
+First, you need to install the GTK+ development files (Ubuntu example):
 ```bash
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 Depending on your system, you may also need other packages.
 
-The best way to build gtk-fortran is to use CMake: follow the instructions of the "INSTALL" file. If you do not have CMake, you can alternatively use the test.sh bash script to compile all the library and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
+The best way to build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
+
+But if you do not have CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
+
+And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
+
+$ gfortran gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
+$ ./a.out
 
 ## Mac OS X
+Search in the Issues tab to find message from Mac OS X users.
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
 
 ## Windows
