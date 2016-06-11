@@ -59,6 +59,7 @@ But if you do not have CMake, you can alternatively use the test.sh bash script 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
 
 $ gfortran gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
+
 $ ./a.out
 
 ## Mac OS X
@@ -72,7 +73,10 @@ Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat scr
 # Using gtk-fortran
 
 ## Learn GTK+
-Useful links to learn and use GTK+ are given at the end of this page. You can study the examples available in the `examples/` directory, beginning by gtkhello2.f90.
+You can begin by studying the examples available in the `examples/` directory, beginning by gtkhello2.f90. And the following book is a good way to learn GTK+:
+* Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](http://books.google.com/books?id=L1BZZYRrqSgC&printsec=frontcover&dq=gtk%2B+development&hl=fr&ei=qOhfTdfKLsev8gO7zbBa&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q&f=false).
+
+More links to learn and use GTK+ are given at the end of this page. 
 
 ### Some external docs about gtk-fortran:
 * [Fortran Tools - Chapter 15: GTK (p.117-140)](http://www.fortran.com/Fortran_Tools.pdf): this document edited in 2014 by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK+ GUI in Fortran.
@@ -84,7 +88,7 @@ Useful links to learn and use GTK+ are given at the end of this page. You can st
 * [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
 
 ## Advices to lower compilation time
-Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module.
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module. The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the src/gtk-fortran-index.csv file.
 
 gtk-fortran modules offering interfaces to more than 9000 functions, you should add to your USE statements the ONLY option, e.g.:
 ```
@@ -139,7 +143,6 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
     * GTK+ 2:
         * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
         * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
-    * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](http://books.google.com/books?id=L1BZZYRrqSgC&printsec=frontcover&dq=gtk%2B+development&hl=fr&ei=qOhfTdfKLsev8gO7zbBa&sa=X&oi=book_result&ct=result&resnum=1&ved=0CCkQ6AEwAA#v=onepage&q&f=false).
     * [GTK+ Programming Forum](http://www.gtkforums.com/).
     * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * Drawing with GTK+:
