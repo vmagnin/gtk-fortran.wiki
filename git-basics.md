@@ -75,6 +75,12 @@ To obtain the differences:
     git diff --staged   # Changes that will be in the next commit
     git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
 
+To undo something:
+
+    git commit --amend   # Replace the last commit (just the message if nothing was changed)
+    git reset HEAD file.f90   # To unstage the file.f90
+    git checkout -- file.f90   # Revert file.f90 to the last committed version
+
 To obtain the list of branches (local and remote) and know the active one:
 
     git branch -a
