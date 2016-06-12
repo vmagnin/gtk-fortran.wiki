@@ -38,7 +38,7 @@ On your system, you need the GTK+ development files and CMake.
 
 ## Git branches
 
-You will find the latest versions of gtk-fortran in the master branch for GTK+ 2 and the gtk3 branch for GTK+ 3. You can also download tagged version by choosing one in the "Switch branches/tags" selection window:
+You will find the latest versions of gtk-fortran in the master branch for GTK+ 2 and the gtk3 branch for GTK+ 3. You can also download a tagged version by choosing one in the "Switch branches/tags" selection window:
 * v13.10.gtk2 : compiled with GTK+ 2.24.22, GLib 2.38.1 (October 2013),
 * v13.10.gtk3 : compiled with GTK+ 3.10.1, GLib 2.38.1 (October 2013).
 
