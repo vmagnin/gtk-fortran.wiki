@@ -19,6 +19,10 @@ To update local repository from remote repository:
 
     git fetch
 
+To fetch and merge a local branch from remote repository:
+
+    git pull origin
+    git pull origin name_of_the_branch
 
 To work on a branch:
 
@@ -28,11 +32,6 @@ To work on a branch:
 Before changing branch without committing current branch:
 
     git stash
-
-To update a branch from remote repository:
-
-    git pull origin
-    git pull origin name_of_the_branch
 
 To add a new file in the index or to stage a file:
 
@@ -85,6 +84,11 @@ To obtain the list of branches (local and remote) and know the active one:
 
     git branch -a
 
+To create a new branch:
+
+    git branch newone   # without checkout to this branch
+    git checkout -n newone   # create then checkout to the new branch
+
 To delete a local branch:
 
     git branch -d name_of_the_branch
@@ -93,6 +97,10 @@ To delete a local branch:
 To delete a remote branch:
 
     git push origin :name_of_the_branch
+
+To merge a "foo" branch with the current branch:
+
+    git merge foo
 
 To view the commit history:
 
