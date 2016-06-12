@@ -88,6 +88,13 @@ To delete a remote branch:
 
     git push origin :name_of_the_branch
 
+To view the commit history:
+
+    git log
+    git log -p   # and show the diff (patches)
+    git log --stat   # and show the stats
+    git log --pretty=oneline   # show only the hash and the subject
+
 To graphically visualize the history and solve problems:
 
     gitk
