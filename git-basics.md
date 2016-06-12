@@ -67,6 +67,8 @@ Commands concerning tags:
     git show v13.10   # Show the tag data
     git push origin v13.10    # Push the tag to the server
     git push origin --tags    # To push all tags
+    git tag -d v13.10   # Delete a tag (not pushed)
+    git push origin :refs/tags/v13.10   # Delete a tag on the server
 
 To obtain the differences:
 
