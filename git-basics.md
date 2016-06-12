@@ -38,6 +38,14 @@ To add a new file in the index or to stage a file:
 
     git add file.f90
 
+To remove a file from the staging area and not track it:
+    
+    git rm --cached file.f90
+
+To delete a file:
+
+    git rm file.f90
+
 To avoid committing some files (for example f90 and csv files):
 
     git checkout -- *.f90 *.csv
