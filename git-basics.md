@@ -46,6 +46,10 @@ To delete a file:
 
     git rm file.f90
 
+To rename a file:
+
+    git mv oldname newname
+
 To avoid committing some files (for example f90 and csv files):
 
     git checkout -- *.f90 *.csv
