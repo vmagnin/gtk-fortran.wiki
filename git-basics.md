@@ -101,6 +101,9 @@ To delete a remote branch:
 To merge a "foo" branch with the current branch:
 
     git merge foo
+    git mergetool   # to open a graphical tool to solve conflicts
+    git branch --merged   # to show branches already merged
+    git branch --no-merged   # to show branches not yet merged
 
 To view the commit history:
 
@@ -108,6 +111,7 @@ To view the commit history:
     git log -p   # and show the diff (patches)
     git log --stat   # and show the stats
     git log --pretty=oneline   # show only the hash and the subject
+    git branch -v    # show last commit on each branch
 
 To graphically visualize the history and solve problems:
 
