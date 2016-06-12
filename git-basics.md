@@ -48,6 +48,15 @@ To commit changes:
     git commit -a -m "message about the commit"    # commit all the changes
     git push origin name_of_the_branch
 
+Commands concerning tags:
+
+    git tag v13.10   # Create a tag
+    git tag -a v13.10 -m "Version 13.10"   # Create an annotated tag
+    git tag -a v13.10 9fceb02   # Create a tag for an old commit 9fceb02
+    git show v13.10   # Show the tag data
+    git push origin v13.10    # Push the tag to the server
+    git push origin --tags    # To push all tags
+
 To obtain the differences in a file in two different branches:
 
     git diff master gtk3 -- cfwrapper.py
