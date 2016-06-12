@@ -1,6 +1,6 @@
 Back to [[Home]]
 
-A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, 2009, a Creative Commons book. Click [here](http://git-scm.com/book/fr) for french version.
+A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, a Creative Commons book. Click [here](http://git-scm.com/book/fr) for french version.
 
 # Most useful commands of [git](http://git-scm.com/), the fast version control system:
 
@@ -34,7 +34,7 @@ To update a branch from remote repository:
     git pull origin
     git pull origin name_of_the_branch
 
-To add a new file in the index:
+To add a new file in the index or to stage a file:
 
     git add file.f90
 
@@ -44,8 +44,8 @@ To avoid committing some files (for example f90 and csv files):
 
 To commit changes:
 
-    git commit
-    git commit -a -m "message about the commit"    # commit all the changes
+    git commit   # Commit the staged files (open a text editor for the message)
+    git commit -a -m "message about the commit"    # stage and commit all the changes
     git push origin name_of_the_branch
 
 Commands concerning tags:
@@ -57,9 +57,11 @@ Commands concerning tags:
     git push origin v13.10    # Push the tag to the server
     git push origin --tags    # To push all tags
 
-To obtain the differences in a file in two different branches:
+To obtain the differences:
 
-    git diff master gtk3 -- cfwrapper.py
+    git diff   # Changes not yet staged
+    git diff --staged   # Changes that will be in the next commit
+    git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
 
 To obtain the list of branches (local and remote) and know the active one:
 
