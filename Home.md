@@ -16,7 +16,8 @@ You will find more [[Screenshots]] on the wiki or in the screenshots directory. 
 
 # News
 * june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS ([Issue 93](https://github.com/jerryd/gtk-fortran/issues/93)).
-* 03-02-2016: a bug in GCC 5 prevents at the moment the building of some files in gtk-fortran but a workaround is proposed in the [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89). Note that the test.sh script has been updated (06-11-2016): you can use it to compile the gtk-fortran files and examples: the two problematic examples will not be built but the script will not be stopped by that.
+* 06-11-2016: the test.sh script has been updated and can be used as an alternative to compile gtk-fortran and its examples.
+* 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build.
 * 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
 * 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
