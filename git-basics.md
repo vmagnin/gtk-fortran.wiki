@@ -111,6 +111,10 @@ To merge a "foo" branch with the current branch:
     git branch --merged   # to show branches already merged
     git branch --no-merged   # to show branches not yet merged
 
+To apply to the current branch a commit from another one:
+
+    git cherry-pick 9fceb02    # A new commit is automatically done
+
 To view the commit history:
 
     git log
