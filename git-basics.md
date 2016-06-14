@@ -53,6 +53,16 @@ To avoid committing some files (for example f90 and csv files):
 
     git checkout -- *.f90 *.csv
 
+To obtain the differences:
+
+    git diff   # Changes not yet staged
+    git diff --staged   # Changes that will be in the next commit
+    git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
+
+Before committing:
+
+    git diff --check   # Provide warning for trailing whitespaces
+
 To commit changes:
 
     git commit   # Commit the staged files (open a text editor for the message)
@@ -69,12 +79,6 @@ Commands concerning tags:
     git push origin --tags    # To push all tags
     git tag -d v13.10   # Delete a tag (not pushed)
     git push origin :refs/tags/v13.10   # Delete a tag on the server
-
-To obtain the differences:
-
-    git diff   # Changes not yet staged
-    git diff --staged   # Changes that will be in the next commit
-    git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
 
 To undo something:
 
