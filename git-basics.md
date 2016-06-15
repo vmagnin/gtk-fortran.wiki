@@ -127,4 +127,8 @@ To graphically visualize the history and solve problems:
 
     gitk
 
+To see when each line of a file has been last modified and by who:
+
+    git blame file.f90
+
 Back to [[Home]]
