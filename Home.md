@@ -2,7 +2,7 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard.
 
-GTK+ is a free software cross-platform graphical library, written in C, distributed under GNU GPL 3 license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers currently an interface to more than 9400 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows 7. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
+GTK+ is a free software cross-platform graphical library, written in C, distributed under GNU GPL 3 license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows 7. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome.
 
 GTK+ being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
 
@@ -15,8 +15,8 @@ Note also that gtk-fortran goes beyond programming GUI:
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
-* june 2016: preparing gtk-fortran for Ubuntu 16.04 LTS ([Issue 93](https://github.com/jerryd/gtk-fortran/issues/93)).
-* 06-11-2016: the test.sh script has been updated and can be used as an alternative to compile gtk-fortran and its examples.
+* 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
+* 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
 * 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build.
 * 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
@@ -40,6 +40,8 @@ On your system, you need the GTK+ development files and CMake.
 ## Git branches
 
 You will find the latest versions of gtk-fortran in the _master_ branch for GTK+ 2 and the _gtk3_ branch for GTK+ 3. You can also download a tagged release by choosing one in the "Switch branches/tags" selection window:
+* v16.04.gtk2.24.30: compiled with GTK+ 2.24.30, GLib 2.48.0 (Kubuntu 16.04),
+* v16.04.gtk3.18.9: compiled with GTK+ 3.18.9, GLib 2.48.0 (Kubuntu 16.04),
 * v13.10.gtk2.24.22: compiled with GTK+ 2.24.22, GLib 2.38.1 (October 2013),
 * v13.10.gtk3.10.1: compiled with GTK+ 3.10.1, GLib 2.38.1 (October 2013).
 
