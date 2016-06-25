@@ -15,6 +15,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
+* 06-25-2016: The code of the heart of gtk-fortran, the cfwrapper.py script, has been refactored and improved in order to ease maintenance. The new version is in the gtk3 branch, with the latest versions of gtk-fortran files.
 * 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
 * 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
 * 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build.
