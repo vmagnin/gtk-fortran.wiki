@@ -57,7 +57,7 @@ Depending on your system, you may also need other packages.
 
 The best way to build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
 
-But if you do not have CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples using gfortran (there is also test95.sh for g95, but it is not maintained).
+But if you do not have CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples, using gfortran by default. To use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
 
