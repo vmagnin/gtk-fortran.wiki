@@ -32,6 +32,8 @@ To work on a branch:
 Before changing branch without committing current branch:
 
     git stash
+    git stash show    # Show what has been stashed
+    git stash apply   # Apply stashed changes
 
 To add a new file in the index or to stage a file:
 
