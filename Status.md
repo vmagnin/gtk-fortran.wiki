@@ -2,6 +2,19 @@ gtk-fortran has been tested on 32 bits and 64 bits machines and on Big-endian an
 
 #Wrapper statistics
 
+##GTK+ 2.24.30, GLib 2.48.1,  Ubuntu 16.04 LTS x86_64, Python 3.5.2
+vmagnin, Mon, 18 Jul 2016 15:32:16 +0000
+* nb_files scanned =             594
+* nb_generated_interfaces =     9664
+* nb_type_errors =                54
+* nb_errors (others) =           504
+* nb_lines treated =           29071
+* nb_variadic functions =        130
+* nb_enumerators =               359
+* nb_win32_utf8 =                 59
+* Number of types =               84
+* Computing time: 5.68 s
+
 ##GTK+ 3.18.9, GLib 2.48.1,  Ubuntu 16.04 LTS x86_64, Python 3.5.1+
 vmagnin, Sat, 25 Jun 2016 16:09:42 +0000
 * nb_files scanned =             726
