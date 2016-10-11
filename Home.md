@@ -164,7 +164,7 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
     * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
 
 # Tools used in this project
-* [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (i686)](http://gfortran.org/download/i686/).
+* [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (x86_64)](http://gfortran.meteodat.ch/download/x86_64/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/).
 * To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/) and [Kodos](http://kodos.sourceforge.net/features.html). See also the [Regular Expression Library](http://regexlib.com/) site, with its online tester, and [REGEXPER](http://www.regexper.com/).
 * [git](http://git-scm.com/), the fast version control system.
