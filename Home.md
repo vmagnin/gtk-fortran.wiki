@@ -55,7 +55,7 @@ First, you need to install the GTK+ development files (Ubuntu example):
 ```bash
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
-Depending on your system, you may also need other packages.
+Depending on your system, you may also need other packages, for example *-dev files for the libs GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
 
 The best way to build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
 
