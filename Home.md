@@ -146,7 +146,7 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
     * GTK+ 2:
         * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
         * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
-    * [GTK+ Programming Forum](http://www.gtkforums.com/).
+    * [A GTK+ Forum](http://gtk.10911.n7.nabble.com/).
     * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * Drawing with GTK+:
     * [Cairo documentation](http://cairographics.org/documentation/)
