@@ -15,6 +15,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
+* 09-01-2017: [gtk-fortran 16.10 released](https://github.com/jerryd/gtk-fortran/issues/113).
 * 07-18-2016: gtk3 changes backported to the master (gtk2) branch. CMake files have been unified.
 * 07-04-2016: gtk3 branch has been updated.
 * 06-25-2016: The code of the heart of gtk-fortran, the cfwrapper.py script, has been refactored and improved in order to ease maintenance. The new version is in the gtk3 branch, with the latest versions of gtk-fortran files.
