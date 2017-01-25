@@ -12,7 +12,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 
 [[https://github.com/jerryd/gtk-fortran/blob/gtk3/screenshots/julia_pixbuf-kubuntu_16_04.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Kubuntu 16.04 with GTK+ 3.18.9]]
 
-You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
+You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
 * 01-09-2017: [gtk-fortran 16.10 released](https://github.com/jerryd/gtk-fortran/issues/113).
