@@ -90,6 +90,8 @@ More links to learn and use GTK+ are given at the end of this page.
 * gtk-fortran is referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
 
 ### Projects using gtk-fortran
+* [UncertRadio 2.0](https://www.thuenen.de/en/fi/fields-of-activity/marine-environment/coordination-centre-of-radioactivity/uncertradio/ur-version-2-beta/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
+(2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  DOI: 10.1016/j.apradiso.2015.12.003.
 * [ForGE - Fortran GUI Environment](http://sourceforge.net/projects/fortran-forge/)
 * [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
 
