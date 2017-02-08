@@ -35,11 +35,11 @@ gtk-fortran is a three-stage rocket:
 * But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to some GTK+ functions.
 
 # Installation and building
-First, you need a Fortran compiler with the ISO_C_BINDING module. If your compiler is compliant with the Fortran 2003 standard, this module should be present. Else you can download gfortran, a free software compiler (see the links at the bottom of this page): you need gfortran 4.6 or higher. Most recent Linux distributions come with gfortran 5.3 or higher. 
+First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK+ development files.
 
-To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  [[gtk_hl:-A-high-level-interface-for-Gtk-Fortran]]).
+If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
-On your system, you need the GTK+ development files and CMake.
+To download all the project files, you can simply clone the repository using git (see git-basics). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
 ## Git branches
 
@@ -49,24 +49,31 @@ You will find the latest versions of gtk-fortran in the _master_ branch for GTK+
 * v13.10.gtk2.24.22: compiled with GTK+ 2.24.22, GLib 2.38.1 (October 2013),
 * v13.10.gtk3.10.1: compiled with GTK+ 3.10.1, GLib 2.38.1 (October 2013).
 
-If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can also test the older branches gtk2-old and gtk3-old (August 2012).
+If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older branch.
 
 ## Linux
-First, you need to install the GTK+ development files (Ubuntu example):
+You absolutely need a Fortran 2003 compiler and the GTK+ development files (Ubuntu packages name):
 ```bash
 sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 Depending on your system, you may also need other packages, for example *-dev files for the libs GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
 
-The best way to build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
+If you want to use PLplot, you need:
+```bash
+sudo apt-get install libplplot-dev plplot12-driver-cairo
+```
 
-But if you do not have CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples, using gfortran by default. To use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`
+The best way to fully build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
+```bash
+sudo apt-get install cmake
+```
+But if you do not want to use CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples, using gfortran by default. To use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
-
+```bash
 $ gfortran gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
-
 $ ./a.out
+```
 
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
@@ -75,7 +82,6 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 ## Windows
 See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
 Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
-
 # Using gtk-fortran
 
 ## Learn GTK+
