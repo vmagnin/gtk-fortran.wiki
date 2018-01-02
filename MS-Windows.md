@@ -39,3 +39,12 @@ You can also use the (unmaintained) test.bat script to compile all the libraries
 Although the aim of gtk-fortran is to be cross-platform, its developers are mainly working under linux, so do not expect excessive support with this platform. If you are a Windows developer, your help would be highly appreciated. 
 
 You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
+
+# Build GTK+3 branch with MSYS2 and CMake
+* install MSYS2, GTK+3 and build tools using these instructions: [https://www.gtk.org/download/windows.php](https://www.gtk.org/download/windows.php)
+* install pkg-config: `mingw-w64-x86_64-pkg-config`
+* install cmake: `pacman -S mingw-w64-x86_64-cmake`
+* `mkdir build`
+* `cd build`
+* generate make files: `cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
+* to be continued ...
