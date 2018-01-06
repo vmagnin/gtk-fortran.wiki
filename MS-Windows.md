@@ -41,10 +41,21 @@ Although the aim of gtk-fortran is to be cross-platform, its developers are main
 You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
 
 # Build GTK+3 branch with MSYS2-MINGW64 and CMake
-* install MSYS2, GTK+3 and build tools using these instructions: [https://www.gtk.org/download/windows.php](https://www.gtk.org/download/windows.php)
-* install pkg-config: `mingw-w64-x86_64-pkg-config`
-* install cmake: `pacman -S mingw-w64-x86_64-cmake`
-* install Python 3: `pacman -S python3`
+* download and install [MSYS2](http://www.msys2.org/) 
+* install the following packages via MSYS2-MSYS shell:
+  * GTK+3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
+  * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
+  * pkg-config: `packman -S mingw-w64-x86_64-pkg-config`
+  * gcc: `packman -S mingw-w64-x86_64-gcc`
+  * gfortran: `packman -S mingw-w64-x86_64-gcc-fortran`
+  * cmake: `pacman -S mingw-w64-x86_64-cmake`
+  * make: `pacman -S make`
+  * Python3: `pacman -S mingw-w64-x86_64-python3`
+  * Tar: `pacman -S tar`
+* start MSYS2-MINGW64 shell
+* download gtk-3-fortran: `wget https://github.com/jerryd/gtk-fortran/archive/gtk3.tar.gz`
+* extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
+* `cd gtk-fortran-gtk3`
 * `mkdir build`
 * `cd build`
 * generate make files: `cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
