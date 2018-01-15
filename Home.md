@@ -15,6 +15,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
 # News
+* 01-15-2018: cfwrapper.py has been updated and can now be used to build gtk-fortran under Ubuntu 17.10. Perhaps a new release soon...
 * 01-09-2017: [gtk-fortran 16.10 released](https://github.com/jerryd/gtk-fortran/issues/113).
 * 07-18-2016: gtk3 changes backported to the master (gtk2) branch. CMake files have been unified.
 * 07-04-2016: gtk3 branch has been updated.
@@ -22,9 +23,6 @@ You will find more [[Screenshots]] on the wiki and even more in the screenshots 
 * 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
 * 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
 * 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build.
-* 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
-* 08-19-2012: Reorganize branches.
-* 08-10-2012: Plplot integration with gtk-fortran is now automatically built by the `cmake` build system if plplot libraries and module files are found on the system, a tutorial on using plplot and gtk-fortran is under construction. [[Plplot integration]]
 
 [[Older news]]
 
