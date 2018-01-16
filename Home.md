@@ -94,7 +94,7 @@ More links to learn and use GTK+ are given at the end of this page.
 * gtk-fortran is referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
 
 ### Projects using gtk-fortran
-* [UncertRadio 2.0](https://www.thuenen.de/en/fi/fields-of-activity/marine-environment/coordination-centre-of-radioactivity/uncertradio/ur-version-2-beta/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
+* [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
 (2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
 * [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
 * [gPowDi](https://redmine.dorde.de/projects/gpcell): Powder Diffraction GUI.
