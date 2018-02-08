@@ -22,7 +22,7 @@ You will find more [[Screenshots]] on the wiki and even more in the screenshots 
 * 06-25-2016: The code of the heart of gtk-fortran, the cfwrapper.py script, has been refactored and improved in order to ease maintenance. The new version is in the gtk3 branch, with the latest versions of gtk-fortran files.
 * 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
 * 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
-* 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build.
+* 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build. Update: this bug is solved in GCC 7.2.
 
 [[Older news]]
 
@@ -30,13 +30,16 @@ You will find more [[Screenshots]] on the wiki and even more in the screenshots 
 gtk-fortran is a three-stage rocket:
 * The Python cfwrapper.py script parses the GTK+ .h files and generates several .f90 files containing interfaces to the functions of the GTK+ libraries. Normally, you do not need to use cfwrapper.py except when you need a new GTK+ function whose interface is not available in the gtk-fortran branches available on this site.
 * The gtk.f90 and the *-auto.f90 files constitute the source of the gtk-fortran library which you can use directly in your own programs.
-* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to some GTK+ functions.
+* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to the most useful GTK+ functions.
 
 # Installation and building
+
+## Dependences
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK+ development files.
 
 If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
+## Download
 To download all the project files, you can simply clone the repository using git (see git-basics). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
 ## Git branches
@@ -73,13 +76,15 @@ $ gfortran gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+
 $ ./a.out
 ```
 
+## Windows
+See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
+Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
+
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
 
-## Windows
-See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
-Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
+
 # Using gtk-fortran
 
 ## Learn GTK+
@@ -93,7 +98,7 @@ More links to learn and use GTK+ are given at the end of this page.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran.html)
 * gtk-fortran is referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
 
-### Projects using gtk-fortran
+### Some projects using gtk-fortran
 * [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
 (2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
 * [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
@@ -129,7 +134,7 @@ Parsing more than 700 .h files is not an easy task. So gtk-fortran does not impl
 * Structures (struct) are not implemented.
 * Some enums are still missing, like GdkPixdataType.
 * All enums are in the gtk module. It would perhaps be better either to dispatch them in the right modules or to create an enums module.
-* g_signal_connect: should have been be declared as a function returning a c_long (handler_id).
+* g_signal_connect: should have been declared as a function returning a c_long (handler_id).
 * Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK+. See the tests.f90 file.
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
@@ -139,7 +144,9 @@ See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&
 ## History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
+
 ## Roadmap:
+* 2018-2019: working on the future GTK+ 4: see https://github.com/jerryd/gtk-fortran/issues/101.
 * Planning a 0.1 release and publish packets for some Linux distributions ?
 
 ## How can I help ?
