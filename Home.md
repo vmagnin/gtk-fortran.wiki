@@ -68,6 +68,18 @@ The best way to fully build gtk-fortran and install its libraries on your system
 ```bash
 sudo apt-get install cmake
 ```
+You can then build the project from the top-level directory:
+```bash
+$ mkdir build
+$ cd build
+$ cmake ..
+$ make
+$ sudo make install
+```
+If the building of some examples causes an error, you can ignore them with the -i option: `make -i`
+
+You can test gtk-fortran by running the examples in the build/examples directory.
+
 But if you do not want to use CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples, using gfortran by default. To use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
