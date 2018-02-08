@@ -34,7 +34,7 @@ gtk-fortran is a three-stage rocket:
 
 # Installation and building
 
-## Dependences
+## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK+ development files.
 
 If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
@@ -160,7 +160,7 @@ Parsing more than 700 .h files is not an easy task. So gtk-fortran does not impl
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
 
-## Roadmap:
+## Roadmap
 * 2018-2019: working on the future GTK+ 4: see https://github.com/jerryd/gtk-fortran/issues/101.
 * Planning a 0.1 release and publish packets for some Linux distributions ?
 
