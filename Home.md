@@ -199,7 +199,7 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
     * Ken Martin, Bill Hoffm, [Mastering CMake - A Cross-Platform Build System](https://www.kitware.com/what-we-offer/#books). Kitware, 2010, ISBN 978-1930934313.
 * [Meld](http://meld.sourceforge.net/), a visual diff and merge tool.
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
-* [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux] (https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/)...
+* [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/)...
 
 
 # License
