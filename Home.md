@@ -136,8 +136,13 @@ perl usemodules.pl --help
 
 Note also that the compilation time with gfortran 4.6 under Windows is ten times longer than under Linux (why ?)
 
+# How can I help ?
+* You can report issues and seek support in the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
+* We need people compiling and running the examples under various OS (particularly Windows and Mac OS), architectures (32/64 bits...) and with various Fortran compilers.
+* You can write new examples or improve existing examples and share them with the community (by using the Issues tab or by a Pull request). Note that C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
+* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords. It will improve the pagerank of the project in search engines.
 
-# Known issues or limitations
+## Known issues or limitations
 Parsing more than 700 .h files is not an easy task. So gtk-fortran does not implement 100% of GTK+ functions and have some limitations:
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * Around 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
@@ -150,8 +155,6 @@ Parsing more than 700 .h files is not an easy task. So gtk-fortran does not impl
 * Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK+. See the tests.f90 file.
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
-See also the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) page.
-
 # History and Roadmap
 ## History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
@@ -160,11 +163,6 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 ## Roadmap:
 * 2018-2019: working on the future GTK+ 4: see https://github.com/jerryd/gtk-fortran/issues/101.
 * Planning a 0.1 release and publish packets for some Linux distributions ?
-
-## How can I help ?
-* We need people compiling and running the examples under various OS (particularly Windows and Mac OS), architectures (32/64 bits...) and with various Fortran compilers. You can report bugs and problems in the Issues tab.
-* You can write new examples or improve existing examples and share them with the community. Note that C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
-* Put a link on your site to <https://github.com/jerryd/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords. It will improve the pagerank of the project in search engines.
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
