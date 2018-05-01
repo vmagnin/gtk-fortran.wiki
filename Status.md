@@ -2,6 +2,32 @@ gtk-fortran has been tested on 32 bits and 64 bits machines and on Big-endian an
 
 #Wrapper statistics
 
+##GTK+ 3.22.25, GLib 2.54.1,  Ubuntu 17.10 x86_64, Python 3.6.3
+vmagnin, Tue, 01 May 2018 09:44:58 +0000
+* nb_files scanned =             748
+* nb_generated_interfaces =    10115
+* nb_type_errors =                72
+* nb_errors (others) =           338
+* nb_lines treated =           33257
+* nb_variadic functions =        134
+* nb_enumerators =               362
+* nb_win32_utf8 =                  4
+* Number of types =               76
+* Computing time: 6.12 s
+
+##GTK+ 2.24.31, GLib 2.54.1,  Ubuntu 17.10 x86_64, Python 3.6.3                                                             
+vmagnin, Tue, 01 May 2018 09:32:19 +0000                                                                                    
+* nb_files scanned =             597                                                                                        
+* nb_generated_interfaces =     9651                                                                                        
+* nb_type_errors =                63                                                                                        
+* nb_errors (others) =           510                                                                                        
+* nb_lines treated =           29560                                                                                        
+* nb_variadic functions =        131                                                                                        
+* nb_enumerators =               361                                                                                        
+* nb_win32_utf8 =                 35                                                                                        
+* Number of types =               84                                                                                        
+* Computing time: 5.70 s          
+
 ##GTK+ 3.20.9, GLib 2.50.2,  Ubuntu 16.10 x86_64, Python 3.5.2+
 vmagnin, Mon, 09 Jan 2017 16:02:54 +0000
 * nb_files scanned =             734
