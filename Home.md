@@ -55,7 +55,7 @@ Depending on your system, you may also need other packages, for example *-dev fi
 
 If you want to use PLplot, you need:
 ```bash
-sudo apt-get install libplplot-dev plplot12-driver-cairo
+sudo apt-get install libplplot-dev plplot-driver-cairo
 ```
 
 The best way to fully build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
