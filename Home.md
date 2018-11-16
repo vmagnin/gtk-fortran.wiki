@@ -49,18 +49,18 @@ If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem bec
 ## Linux
 You absolutely need a Fortran 2003 compiler and the GTK+ development files (Ubuntu packages names):
 ```bash
-sudo apt-get install gfortran libgtk2.0-dev libgtk-3-dev
+sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 Depending on your system, you may also need other packages, for example *-dev files for the libs GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
 
 If you want to use PLplot, you need:
 ```bash
-sudo apt-get install libplplot-dev plplot-driver-cairo
+sudo apt install libplplot-dev plplot-driver-cairo
 ```
 
 The best way to fully build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
 ```bash
-sudo apt-get install cmake
+sudo apt install cmake
 ```
 You can then build the project from the top-level directory:
 ```bash
