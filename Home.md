@@ -72,16 +72,18 @@ $ sudo make install
 ```
 If the building of some examples causes an error, you can ignore them with the -i option: `make -i`
 
-You can test gtk-fortran by running the examples in the build/examples directory.
+### Testing gkt-fortran
+
+You can then test gtk-fortran by running the examples in the build/examples directory.
 
 But if you do not want to use CMake, you can alternatively use the test.sh bash script to compile all the gtk-fortran files and all examples, using gfortran by default. To use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the src/ directory:
 ```bash
-$ gfortran gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
+$ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-2.0`
 $ ./a.out
 ```
-
+(please replace 2.0 by 3.0 in the gtk3 branch).
 ## Windows
 See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
 Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
