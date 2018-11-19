@@ -76,6 +76,7 @@ If the building of some examples causes an error, you can ignore them with the -
 
 You can then test gtk-fortran by running the examples in the build/examples directory. If perl is installed on your machine, you can use the test/run_all.pl script to run them all one after the other: 
 `$ cd test
+
 $ ./run_all.pl ../build/examples`
 
 If you do not want to use CMake, you can alternatively use the src/test.sh bash script to compile and run all the gtk-fortran files and all examples, using gfortran by default (to use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`).
