@@ -75,7 +75,8 @@ If the building of some examples causes an error, you can ignore them with the -
 ### Testing gkt-fortran
 
 You can then test gtk-fortran by running the examples in the build/examples directory. If perl is installed on your machine, you can use the test/run_all.pl script to run them all one after the other: 
-```$ cd test
+```bash
+$ cd test
 $ ./run_all.pl ../build/examples
 ```
 
