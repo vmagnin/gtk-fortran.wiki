@@ -164,7 +164,6 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 
 ## Roadmap
 * 2018-2019: working on the future GTK+ 4: see https://github.com/jerryd/gtk-fortran/issues/101.
-* Planning a 0.1 release and publish packages for some Linux distributions ?
 
 # Useful links
 * [The GTK+ Project](http://www.gtk.org/)
