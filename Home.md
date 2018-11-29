@@ -38,7 +38,9 @@ gtk-fortran is a three-stage rocket:
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK+ development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
 ## Download
-To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system. The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
+To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system and extract the files in your home directory.
+
+The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
 ## Git branches
 
@@ -47,10 +49,12 @@ You will find the latest versions of gtk-fortran in the _master_ branch for GTK+
 If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older branch.
 
 ## Linux
-You absolutely need a Fortran 2003 compiler and the GTK+ development files (Ubuntu packages names):
+**You absolutely need a Fortran 2003 compiler and the GTK+ development files**:
 ```bash
 sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
 ```
+Note that these commands and package names are for an Ubuntu system. The sudo command is used in Ubuntu to obtain admin rights.
+
 Depending on your system, you may also need other packages, for example *-dev files for the libs GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
 
 If you want to use PLplot, you need:
