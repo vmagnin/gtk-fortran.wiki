@@ -351,7 +351,7 @@ June 5, 2011. vmagnin
 ##Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64) on a MacBook Pro with a Core2Duo
 gtk 2.24.4 quartz version as well as gfortran 4.6 using macports.
 
-* gtkbuilder2.f90 and gtkbuilder.f90 were crashing. The problem is probably solved (see [[https://github.com/jerryd/gtk-fortran/issues/18]]).
+* gtkbuilder2.f90 and gtkbuilder.f90 were crashing. The problem is probably solved (see [[https://github.com/vmagnin/gtk-fortran/issues/18]]).
 
 April 18, 2011. Paul F.
 
