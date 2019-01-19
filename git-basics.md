@@ -8,7 +8,7 @@ To config git, clone the gtk-fortran remote repository and build the master bran
 
     git config --global user.name "My name"     # --global means you use the same identity in all repos. 
     git config --global user.email "My@email"
-    git clone git@github.com:jerryd/gtk-fortran.git
+    git clone git@github.com:vmagnin/gtk-fortran.git
     cd gtk-fortran
     mkdir build
     cd build
