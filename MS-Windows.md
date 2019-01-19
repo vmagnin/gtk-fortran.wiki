@@ -49,7 +49,7 @@ You can read this interesting page about using ["GTK-Fortran with Code::Blocks I
   * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
   * cmake: `pacman -S mingw-w64-x86_64-cmake`
 * start MSYS2-MINGW64 shell
-* download gtk-3-fortran: `wget https://github.com/jerryd/gtk-fortran/archive/gtk3.tar.gz`
+* download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
 * extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
 * `cd gtk-fortran-gtk3`
 * change line 60 in src/gtk-sup.f90 to `integer, parameter :: type_kind=c_size_t` (see [issue 99](https://github.com/jerryd/gtk-fortran/issues/99))
