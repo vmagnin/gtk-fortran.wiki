@@ -133,4 +133,8 @@ To see when each line of a file has been last modified and by who:
 
     git blame file.f90
 
+To see the settings of the repository:
+
+    git remote show origin
+
 Back to [[Home]]
