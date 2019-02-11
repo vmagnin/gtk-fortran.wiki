@@ -1,4 +1,4 @@
-## GtkFortran High Level Graphics API
+## Gtk-fortran High Level Graphics API
 
 The graphics specific modules provide a high level interface to the
 GtkDrawingArea widget which is compatible with the `plplot` library and
