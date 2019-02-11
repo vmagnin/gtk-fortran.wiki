@@ -1,16 +1,16 @@
 [[logo-gtk-fortran.png]]
 
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK+ / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is licensed under GNU GPL 3.
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is licensed under GNU GPL 3.
 
-GTK+ is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK+ 2 and GTK+ 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the "How can I help ?" section at the end of the page).
+GTK is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the "How can I help ?" section at the end of the page).
 
-GTK+ being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
+GTK being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
 
 Note also that gtk-fortran goes beyond programming GUI:
-* GTK+ includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
+* GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
-[[https://github.com/jerryd/gtk-fortran/blob/gtk3/screenshots/julia_pixbuf-kubuntu_16_04.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Kubuntu 16.04 with GTK+ 3.18.9]]
+[[https://github.com/jerryd/gtk-fortran/blob/gtk3/screenshots/julia_pixbuf-kubuntu_16_04.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Kubuntu 16.04 with GTK 3.18.9]]
 
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
@@ -31,28 +31,28 @@ You will find more [[Screenshots]] on the wiki and even more in the screenshots 
 
 # gtk-fortran structure
 gtk-fortran is a three-stage rocket:
-* The cfwrapper.py script parses the GTK+ .h files and generates several .f90 files containing interfaces to the functions of the GTK+ libraries. Normally, you should not use cfwrapper.py except if you really need a new GTK+ function whose interface is not available in the gtk-fortran branches available on this site.
+* The cfwrapper.py script parses the GTK .h files and generates several .f90 files containing interfaces to the functions of the GTK libraries. Normally, you should not use cfwrapper.py except if you really need a new GTK function whose interface is not available in the gtk-fortran branches available on this site.
 * The gtk.f90 and the *-auto.f90 files constitute the source of the gtk-fortran library which you can use directly in your own programs.
-* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to the most useful GTK+ functions.
+* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to the most useful GTK functions.
 
 # Installation and building
 
 ## Dependencies
-First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK+ development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
+First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
 ## Download
-To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK+ 2 or "gtk3" for GTK+ 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system and extract the files in your home directory.
+To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK 2 or "gtk3" for GTK 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system and extract the files in your home directory.
 
 The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
 ## Git branches
 
-You will find the latest versions of gtk-fortran in the _master_ branch for GTK+ 2 and the _gtk3_ branch for GTK+ 3. You can also download a tagged release by choosing one in the "Switch branches/tags" selection window.
+You will find the latest versions of gtk-fortran in the _master_ branch for GTK 2 and the _gtk3_ branch for GTK 3. You can also download a tagged release by choosing one in the "Switch branches/tags" selection window.
 
-If you have an older version of GTK+ 2 or GTK+ 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older branch.
+If you have an older version of GTK 2 or GTK 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older branch.
 
 ## Linux
-**You absolutely need a Fortran 2003 compiler and the GTK+ development files**:
+**You absolutely need a Fortran 2003 compiler and the GTK development files**:
 ```bash
 sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
 ```
@@ -106,14 +106,14 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 
 # Using gtk-fortran
 
-## Learn GTK+
-You can begin by studying the examples available in the `examples/` directory, beginning by gtkhello2.f90. And the following book, although now quite old, is a good way to learn GTK+:
+## Learn GTK
+You can begin by studying the examples available in the `examples/` directory, beginning by gtkhello2.f90. And the following book, although now quite old, is a good way to learn GTK:
 * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
 
-More links to learn and use GTK+ are given at the end of this page. 
+More links to learn and use GTK are given at the end of this page. 
 
 ### Some external docs about gtk-fortran:
-* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK+ GUI in Fortran.
+* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK GUI in Fortran.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
 
 ### Some projects using gtk-fortran
@@ -137,7 +137,7 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_tit
       & CNULL, TRUE
 ```
 
-The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.pl perl script can scan your Fortran source files for GTK+ and related library functions and generate the required USE statements. For more informations type:
+The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.pl perl script can scan your Fortran source files for GTK and related library functions and generate the required USE statements. For more informations type:
 ``` bash
 perl usemodules.pl --help
 ```
@@ -151,16 +151,16 @@ Note also that the compilation time with gfortran 4.6 under Windows is ten times
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords to improve our pagerank in search engines.
 
 ## Known issues or limitations
-Parsing more than 700 .h files is not an easy task. So gtk-fortran does not implement 100% of GTK+ functions and have some limitations:
+Parsing more than 700 .h files is not an easy task. So gtk-fortran does not implement 100% of GTK functions and have some limitations:
 * gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
 * Around 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
-* Very few GTK+ types are not yet implemented.
+* Very few GTK types are not yet implemented.
 * Macro functions (#define) are not implemented. 
 * Structures (struct) are not implemented.
 * Some enums are still missing, like GdkPixdataType.
 * All enums are in the gtk module. It would perhaps be better either to dispatch them in the right modules or to create an enums module.
 * g_signal_connect: should have been declared as a function returning a c_long (handler_id).
-* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK+. See the tests.f90 file.
+* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the tests.f90 file.
 * Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 # History and Roadmap
@@ -171,25 +171,25 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
 
 ## Roadmap
-* 2018-2019: working on the future GTK+ 4: see https://github.com/vmagnin/gtk-fortran/issues/101.
+* 2018-2019: working on the future GTK 4: see https://github.com/vmagnin/gtk-fortran/issues/101.
 
 # Useful links
-* [The GTK+ Project](http://www.gtk.org/)
-    * GTK+ 3: 
-        * [Migrating from previous versions of GTK+](http://developer.gnome.org/gtk3/stable/migrating.html)
-        * [GTK+ 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
-    * GTK+ 2:
-        * [GTK+ Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
-        * [GTK+ 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
-    * [A GTK+ Forum](http://gtk.10911.n7.nabble.com/).
-    * [A french GTK+ forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
-* Drawing with GTK+:
+* [The GTK Project](http://www.gtk.org/)
+    * GTK 3: 
+        * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
+        * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+    * GTK 2:
+        * [GTK Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
+        * [GTK 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
+    * [A GTK Forum](http://gtk.10911.n7.nabble.com/).
+    * [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
+* Drawing with GTK:
     * [Cairo documentation](http://cairographics.org/documentation/)
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
 * Related projects:
-    * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK+, with examples, on github.
-    * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK+, with examples, on github.
+    * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK, with examples, on github.
+    * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK, with examples, on github.
 * Fortran ressources:
     * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
@@ -212,4 +212,4 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 
 
 # License
-Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK+ logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](https://dejavu-fonts.github.io/), a font under a free license.
+Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. The font is [DejaVu Sans](https://dejavu-fonts.github.io/), a font under a free license.
