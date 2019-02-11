@@ -3,7 +3,7 @@
 
 ### Supplementary material
 
-This module contains some supplementary material useful for writing Gtk+
+This module contains some supplementary material useful for writing GTK
 programs in Fortran.
 
 These are mostly definitions that are not (currenty) extracted by the
@@ -16,7 +16,7 @@ automatic tools. There are also some character conversion routines.
 
 ####  Iterators and Gvalues
  These structures are always allocated in the calling program, rather
- than being declared as pointers and leaving Gtk+ to allocate them.
+ than being declared as pointers and leaving GTK to allocate them.
 
  * GtkTreeIter, Iterator for TreeView widgets
  * GtkTextIter, Iterator for TextView widgets
