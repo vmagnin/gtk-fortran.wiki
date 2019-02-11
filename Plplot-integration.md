@@ -234,7 +234,7 @@ The crucial points here are:
 
 ### Callbacks
 
-The callback routines (also sometimes called event handlers or signal handlers) specify actions to be taken when GTK+ signals or GDK events are emitted by widgets.
+The callback routines (also sometimes called event handlers or signal handlers) specify actions to be taken when GTK signals or GDK events are emitted by widgets.
 
 ```fortran
 module handlers_ex1
@@ -266,7 +266,7 @@ end module handlers_ex1
 This is pretty much as simple as it gets. There are 2 callbacks one for the `delete-event` event from the main window (caused by clicking the window-manager delete/close button on the main window) and one for the `clicked` signal from the `Quit` button. (In fact we could use the `destroy` signal rather than the delete event which would allow both methods of exiting to share a callback).
 
 The key points to note here:
-* All callbacks must be declared with the `bind(c)` property so that they can be correctly called by GTK+.
+* All callbacks must be declared with the `bind(c)` property so that they can be correctly called by GTK.
 * Most (all?) callback arguments are C-pointers passed by value.
 * Signal callbacks are subroutines with two arguments, the first is the widget emitting the signal and the second is user data. Some signals do have extra arguments--see the `examples` directory for some such cases.
 * Event callbacks are functions and have at least three arguments, the second being the event structure. The function should normally return `FALSE`. 
