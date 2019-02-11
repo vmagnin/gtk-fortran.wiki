@@ -2,9 +2,9 @@
 You will need:
 * Fortran compiler (recommended is gfortran 4.6 or higher: included in MinGW [[http://sourceforge.net/projects/mingw]])
 * CMake [[http://www.cmake.org/cmake/resources/software.html]]
-* GTK+ 
-    * official version: GTK+ 2.24 [[http://www.gtk.org/download/win32.php]] (for testwin32gtk2 branch)
-    * GTK+ 3.6.1 [[http://www.tarnyko.net/dl/]] (for testwin32gtk3 branch)
+* GTK 
+    * official version: GTK 2.24 [[http://www.gtk.org/download/win32.php]] (for testwin32gtk2 branch)
+    * GTK 3.6.1 [[http://www.tarnyko.net/dl/]] (for testwin32gtk3 branch)
 * sed [[http://sourceforge.net/projects/gnuwin32]]
 * PLplot [[http://sourceforge.net/projects/plplot]] (optionally)
 
@@ -25,14 +25,14 @@ Windows binaries of PLplot are not distributed. Therefore you have to build your
 * add `<installation directory>\lib\pkgconfig` to PKG_CONFIG_PATH
 
 # Known Problems and solutions
-* GTK libraries not found after installation: Do you have spaces in the installation directory name? (e.g. C:\Program Files\GTK will not work!!!) - Reinstall GTK+ in a directory without spaces.
-* Some GTK+ symbols are not found by the linker: Do you have older libgtk versions in PATH before the current version (installed by some other software, e.g. Graphviz)? - Prepend the directory with the current GTK+ libraries to PATH.
+* GTK libraries not found after installation: Do you have spaces in the installation directory name? (e.g. C:\Program Files\GTK will not work!!!) - Reinstall GTK in a directory without spaces.
+* Some GTK symbols are not found by the linker: Do you have older libgtk versions in PATH before the current version (installed by some other software, e.g. Graphviz)? - Prepend the directory with the current GTK libraries to PATH.
 
 # Status
 gtk-fortran was successfully tested on the following Windows platforms:
-* Windows 7 (32 bits) with gfortran 4.6.0 20110115 (experimental) and the dll of GTK+ 2.22.1, put in the src directory. 
-* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK+ 2.24
-* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK+ 3.6.1
+* Windows 7 (32 bits) with gfortran 4.6.0 20110115 (experimental) and the dll of GTK 2.22.1, put in the src directory. 
+* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK 2.24
+* Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK 3.6.1
 
 You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
 
@@ -40,11 +40,11 @@ Although the aim of gtk-fortran is to be cross-platform, its developers are main
 
 You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
 
-# Build GTK+3 branch with MSYS2-MINGW64 and CMake (PLplot not working yet)
+# Build gtk3 branch with MSYS2-MINGW64 and CMake (PLplot not working yet)
 * download, install and update [MSYS2](http://www.msys2.org/) 
 * install the following packages via MSYS2-MSYS shell:
   * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
-  * GTK+3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
+  * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
   * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)
   * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
   * cmake: `pacman -S mingw-w64-x86_64-cmake`
