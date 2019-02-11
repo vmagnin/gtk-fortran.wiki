@@ -1,4 +1,4 @@
-## GtkFortran High Level API
+## Gtk-fortran High Level API
 
 
 ### Containers
@@ -7,7 +7,7 @@
 use gtk_hl_container
 ```
 The high-level interface provides convenience interfaces for:
-* Window, the gtk top-level window.
+* Window, the GTK top-level window.
 * Box, Horizontal and vertical boxes to pack widgets. This was added
   because the gtk_box_pack_start_defaults procedure is removed from GTK3.x
 * Table, a grid layout of widgets
@@ -276,12 +276,12 @@ The high-level interface provides convenience interfaces for:
 </tr></table>
 
  Note
- This is implemented as a GtkTable for Gtk+2.x and as a GtkGrid for 3.x
+ This is implemented as a GtkTable for GTK 2.x and as a GtkGrid for 3.x
  For 2.x, the ROW and COL_HOMOGENEOUS settings are treated as HOMOGENOUS
  except that if both are given and their values differ then homogenous is
  not set.
  For 3.x the ROW and COL settings take precedence over the common setting.
- The NROWS and NCOLS arguments are ignored for Gtk+ 3.x
+ The NROWS and NCOLS arguments are ignored for GTK 3.x
 
 #### hl_gtk_table_attach
 
@@ -346,7 +346,7 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr></table>
 
- N.B. GTK_SHRINK in the options is ignored in Gtk+ 3.x
+ N.B. GTK_SHRINK in the options is ignored in GTK 3.x
 
 #### hl_gtk_table_expand
 
@@ -380,7 +380,7 @@ The high-level interface provides convenience interfaces for:
 
  To set an absolute size, use gtk_table_resize
  directly. Negative NX and/or NY will reduce the table.
- For Gtk+3.x this is a do-nothing routine.
+ For GTK 3.x this is a do-nothing routine.
 
 #### hl_gtk_notebook_new
 
@@ -425,7 +425,7 @@ The high-level interface provides convenience interfaces for:
 </td>
 </tr>
 <tr><td> GROUP </td><td>  string </td><td>  optional </td><td>  A group name for the notebook (needed if you
- 		want to drag tabs from one book to another). N.B. For GTK+2,
+ 		want to drag tabs from one book to another). N.B. For GTK2,
  		this probably has to be a variable to work.
 
 </td>
@@ -1021,7 +1021,7 @@ optional BUFFER argument to the constructor.
 </td>
 </tr>
 <tr><td> SIZE </td><td>  integer  </td><td>  optional  </td><td>  The X-size request for the widget. Y is set
- 		to default (-1). Note that Gtk may make the widget bigger than
+ 		to default (-1). Note that GTK may make the widget bigger than
  		this if expand/fill options in the packing require it.
 </td></tr></table>
 
@@ -4822,7 +4822,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr></table>
 
  This is usually accessed via the generic interface
- hl_gtk_spin_button_set_value. Note that since GTK+ implements
+ hl_gtk_spin_button_set_value. Note that since GTK implements
  all spin buttons as double either type may be used for any button.
 
 #### hl_gtk_spin_button_set_int
@@ -4852,7 +4852,7 @@ interfaces are very similar, which is why they are grouped together here.
 </tr></table>
 
  This is usually accessed via the generic interface
- hl_gtk_spin_button_set_value. Note that since GTK+ implements
+ hl_gtk_spin_button_set_value. Note that since GTK implements
  all spin buttons as double either type may be used for any button.
 
 #### hl_gtk_spin_button_set_range
@@ -5317,7 +5317,7 @@ it is easier to use  hl_gtk_message_dialog_show.
 </td>
 </tr>
 <tr><td> LICENCE_TYPE </td><td>  c_int </td><td>  optional </td><td>  Specify a license from the
- 		GtkLicence enumerator. (Only valid in Gtk+ 3.0 and later)
+ 		GtkLicence enumerator. (Only valid in Gtk 3.0 and later)
 
 </td>
 </tr>
