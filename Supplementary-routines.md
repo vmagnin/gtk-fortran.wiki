@@ -1,4 +1,4 @@
-## GtkFortran High Level API
+## Gtk-fortran High Level API
 
 
 ### Supplementary material
