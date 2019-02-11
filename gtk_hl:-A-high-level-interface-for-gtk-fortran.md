@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes a higher-level interface to the Gtk-Fortran
+This document describes a higher-level interface to the gtk-fortran
 package. The aim of this module to to make the development of widget
 interfaces somewhat less intimidating to the typical scientific
 programmer. The two main drivers of this have been: the widget routines
@@ -58,8 +58,8 @@ pass large numbers of unnecessary dummy values.
 
 <h3>Requirements</h3>
 The `gtk_hl` interface depends on the low-level Gtk-Fortran
-interfaces and on Gtk+ (currently it's being developed against version
-2.24 and 3.4). While there may be differences between the low-level calls between Gtk+ versions 2 and 3, these should be papered-over by the high level interface.
+interfaces and on GTK (currently it's being developed against version
+2.24 and 3.4). While there may be differences between the low-level calls between GTK versions 2 and 3, these should be papered-over by the high level interface.
 
 <h3>Including gtk_hl in your program</h3>
 
@@ -148,7 +148,7 @@ interface.
   interface-matching rules, but it will confuse the selection of
   overloaded names (at least in `gfortran`), for this reason character arguments to
 overloaded routines are declared in the "Fortran" way. Character arrays, are declared internally in the _Fortran_ way, and the high-level interface routines handle the conversions.</dd>
-<dt>Characters</dt><dd>Character (`gchar` or `guchar`) arguments are not seen by C in at all the same way as strings. And although a scalar character constant of variable of length 1 is passed in a way that C understands, a substring expression of length 1 is not. For this reason and also because of some changes in the handling of character `gvalue` types in glib 2.32, all character arguments are treated as 8 bit integers so to pass the character `'a'` to a gtk+ routine you should pass `ichar('a',c_int8_t)`.
+<dt>Characters</dt><dd>Character (`gchar` or `guchar`) arguments are not seen by C in at all the same way as strings. And although a scalar character constant of variable of length 1 is passed in a way that C understands, a substring expression of length 1 is not. For this reason and also because of some changes in the handling of character `gvalue` types in glib 2.32, all character arguments are treated as 8 bit integers so to pass the character `'a'` to a GTK routine you should pass `ichar('a',c_int8_t)`.
 <dt>Routines</dt><dd> If a function or subroutine is to be passed as an
   argument (e.g. a signal callback routine) then it must be defined
   with the `bind(c)` attribute, and it is passed as
