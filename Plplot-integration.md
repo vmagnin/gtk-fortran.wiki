@@ -1,10 +1,5 @@
 # Scientific plotting and gtk-fortran
 
-
-***
-Under construction
-***
-
 ## Introduction.
 
 Since Fortran is primarily a scientific programming language, it is useful to have scientific data plotting tools available to draw into a gtk window created by gtk-fortran. The [plplot library](http://plplot.sourceforge.net/index.php) can potentially provide that functionality as it has a Fortran95 binding and also support for drawing to external [cairo](http://www.cairographics.org/) surfaces.
@@ -17,7 +12,7 @@ In the following it will be assumed that the `cmake`-based build system is being
 
 For most Linux distributions, plplot is distributed as a number of packages (the precise division depends on the distribution) however for most distributions if the `-dev` or `-devel` package and the cairo drivers are selected the other required packages will be installed as well.
 
-The `cmake` scripts for gtk-fortran include a search for plplot's libraries and Fortran module files. If these are found, then the interface module and the examples will be build (Unless you explicitly prevent it by adding the `-D EXCLUDE_PLPLOT=Y` option to `cmake`.
+The `cmake` scripts for gtk-fortran include a search for plplot's libraries and Fortran module files. If these are found, then the interface module and the examples will be build (Unless you explicitly prevent it by adding the `-D EXCLUDE_PLPLOT=Y` option to `cmake`).
 
 The examples and module have mainly been tested using plplot version 5.9.9. Version 5.9.5 (which is the version in Ubuntu 11.10) lacks a number of features needed to use the external cairo driver effectively.
 
