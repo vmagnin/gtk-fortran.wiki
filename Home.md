@@ -17,7 +17,7 @@ You will find more [[Screenshots]] on the wiki and even more in the screenshots 
 # Citing gtk-fortran
 You can cite this paper:
 
-Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", Journal of Open Source Software, 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
+Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", _Journal of Open Source Software,_ 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
 
 # News
 * 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
