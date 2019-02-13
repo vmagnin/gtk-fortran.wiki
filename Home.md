@@ -14,6 +14,11 @@ Note also that gtk-fortran goes beyond programming GUI:
 
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
+# Citing gtk-fortran
+You can cite this paper:
+
+Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", Journal of Open Source Software, 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
+
 # News
 * 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
 * 02-04-2019: **by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress...**
