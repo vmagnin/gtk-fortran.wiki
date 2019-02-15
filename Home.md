@@ -114,7 +114,7 @@ The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with t
 # Using gtk-fortran
 
 ## Learn GTK
-You can begin by studying the examples available in the `examples/` directory, beginning by [gtkhello.f90->https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90] (gtk3 branch). That simple example is heavily commented in order to help you learn the GTK basics.
+You can begin by studying the examples available in the `examples/` directory, beginning by [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (gtk3 branch). That simple example is heavily commented in order to help you learn the GTK basics.
 
 The following book, although now quite old, is a good way to learn GTK:
 * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
