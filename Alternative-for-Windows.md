@@ -1,3 +1,5 @@
+You can try to use gtk-fortran under Windows without MSYS2, but do not expect much support in that case. You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
+
 # Prerequisites
 You will need:
 * Fortran compiler (recommended is gfortran 4.6 or higher: included in MinGW [[http://sourceforge.net/projects/mingw]])
@@ -36,6 +38,3 @@ gtk-fortran was successfully tested on the following Windows platforms:
 
 You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
 
-Although the aim of gtk-fortran is to be cross-platform, its developers are mainly working under linux, so do not expect excessive support with this platform. If you are a Windows developer, your help would be highly appreciated. 
-
-You can read this interesting page about using ["GTK-Fortran with Code::Blocks IDE"](http://darmar.vgtu.lt/notes/10-gtk-fortran) under Windows 7 64bits, and also [Creating a GUI using GTK3 and gtk-fortran](https://fortrandev.wordpress.com/2014/05/25/creating-a-gui-using-gtk3-and-gtk-fortran/). See also the Fortran Tools document in the Useful links section.
