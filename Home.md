@@ -2,7 +2,7 @@
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is licensed under GNU GPL 3.
 
-GTK is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran development is mainly focused on Linux, some users have also built it successfully under BSD, Mac OS X, Windows. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the "How can I help ?" section at the end of the page).
+GTK is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran is mainly developed under Linux, you can easily use it under Windows via MSYS2, and some users have also built it successfully under BSD and Mac OS X. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the "How can I help ?" section at the end of the page).
 
 GTK being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
 
@@ -102,9 +102,28 @@ $ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90
 $ ./a.out
 ```
 (please replace 2.0 by 3.0 in the gtk3 branch).
+
 ## Windows
-See the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page.
-Use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples (more details in the installation section).
+The easiest way is to use MSYS2-MINGW64 and CMake:
+* download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
+* install the following packages via MSYS2-MSYS shell:
+  * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
+  * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
+  * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
+  * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
+  * cmake: `pacman -S mingw-w64-x86_64-cmake`
+* start MSYS2-MINGW64 shell
+* download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
+* extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
+* `cd gtk-fortran-gtk3`
+* change line 48 in examples/gio_demo.f90 to `integer(kind=c_size_t) :: ncput, nchars`  (see [issue 99](https://github.com/jerryd/gtk-fortran/issues/99))
+* `mkdir build`
+* `cd build`
+* generate make files with cmake: `cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
+* `make`
+* You must launch the examples using command line: `cd examples` then `./gtkhello2` for example.
+
+You can also see the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
@@ -146,12 +165,10 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_tit
       & CNULL, TRUE
 ```
 
-The compilation time will be ten times faster than with a simple "use gtk" statement ! To help you, the usemodules.pl perl script can scan your Fortran source files for GTK and related library functions and generate the required USE statements. For more informations type:
+The compilation time will be shorter than with a simple "use gtk" statement. To help you, the usemodules.pl perl script can scan your Fortran source files for GTK and related library functions and generate the required USE statements. For more informations type:
 ``` bash
 perl usemodules.pl --help
 ```
-
-Note also that the compilation time with gfortran 4.6 under Windows is ten times longer than under Linux (why ?)
 
 # How can I help ?
 * You can report issues and seek support in the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
