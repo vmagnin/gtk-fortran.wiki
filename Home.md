@@ -124,7 +124,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * `make`
 * You must launch the examples using command line: `cd examples` then `./gtkhello2` for example.
 
-You can also see the [Alternative for Windows](https://github.com/jerryd/gtk-fortran/wiki/Alternative-for-Windows) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
+You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortran/wiki/Alternative-to-MSYS2) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
