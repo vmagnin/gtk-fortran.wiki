@@ -112,6 +112,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
   * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
   * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
   * cmake: `pacman -S mingw-w64-x86_64-cmake`
+* Your MSYS2 directory size will be around 2 Gio.
 * start MSYS2-MINGW64 shell
 * download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
 * extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
@@ -123,7 +124,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * `make`
 * You must launch the examples using command line: `cd examples` then `./gtkhello2` for example.
 
-You can also see the [MS Windows](https://github.com/jerryd/gtk-fortran/wiki/MS-Windows) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
+You can also see the [Alternative for Windows](https://github.com/jerryd/gtk-fortran/wiki/Alternative-for-Windows) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
