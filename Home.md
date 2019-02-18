@@ -105,22 +105,28 @@ $ ./a.out
 
 ## Windows
 The easiest way is to use MSYS2-MINGW64 and CMake:
-* download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
-* install the following packages via MSYS2-MSYS shell:
+* Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
+* Install the following packages via MSYS2-MSYS shell:
   * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
   * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
   * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
   * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
   * cmake: `pacman -S mingw-w64-x86_64-cmake`
 * Your MSYS2 directory size will be around 2 Gio.
-* start MSYS2-MINGW64 shell
-* download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
-* extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
+* Start MSYS2-MINGW64 shell
+* Download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
+* Extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
 * `cd gtk-fortran-gtk3`
 * `mkdir build && cd build`
-* generate make files with cmake: `cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
+* Generate make files with cmake: `cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
 * `make`
-* You must launch the examples using command line: `cd examples` then `./gtkhello2` for example.
+* Launch the examples using command line: `cd examples` then `./gtkhello2` for example.
+
+You can also use git in MSYS2:
+* In a MSYS2 shell, install git: `pacman -S git` (it will also install openssh and vim)
+* Put your keys in the .ssh directory.
+* `git clone git@github.com:vmagnin/gtk-fortran.git`
+* Start a MSYS2-MINGW64 shell to work.
 
 You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortran/wiki/Alternative-to-MSYS2) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
