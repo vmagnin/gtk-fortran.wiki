@@ -108,13 +108,13 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
-  * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3`
+  * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
   * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
   * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
   * cmake: `pacman -S mingw-w64-x86_64-cmake`
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell
-* Download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
+* Download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2 if you need)
 * Extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
 * `cd gtk-fortran-gtk3`
 * `mkdir build && cd build`
