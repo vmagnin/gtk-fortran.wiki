@@ -117,9 +117,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
 * extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
 * `cd gtk-fortran-gtk3`
-* change line 48 in examples/gio_demo.f90 to `integer(kind=c_size_t) :: ncput, nchars`  (see [issue 99](https://github.com/jerryd/gtk-fortran/issues/99))
-* `mkdir build`
-* `cd build`
+* `mkdir build && cd build`
 * generate make files with cmake: `cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
 * `make`
 * You must launch the examples using command line: `cd examples` then `./gtkhello2` for example.
