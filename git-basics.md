@@ -2,7 +2,7 @@ Back to [[Home]]
 
 A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, a Creative Commons book. Click [here](http://git-scm.com/book/fr) for french version.
 
-# Most useful commands of [git](http://git-scm.com/), the fast version control system:
+# Most useful [git](http://git-scm.com/) commands:
 
 To config git, clone the gtk-fortran remote repository and build the master branch:
 
@@ -60,6 +60,7 @@ To obtain the differences:
     git diff   # Changes not yet staged
     git diff --staged   # Changes that will be in the next commit
     git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
+    git diff master:examples/gtkhello2.f90 gtk3:examples/gtkhello2.f90   # another solution
 
 Before committing:
 
