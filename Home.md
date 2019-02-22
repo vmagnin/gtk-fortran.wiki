@@ -176,9 +176,10 @@ perl usemodules.pl --help
 ```
 
 # How can I help ?
-* You can report issues and seek support in the [Issues](https://github.com/jerryd/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
-* We need people compiling and running the examples under various OS (particularly Windows and Mac OS), architectures (32/64 bits...) and with various Fortran compilers.
-* You can write new examples or improve existing examples and share them with the community (by using the Issues tab or by a Pull request). Note that C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
+* You can report issues and seek support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
+* You can solve [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
+* You can write new examples or improve existing examples and make a Pull request. Note that C examples are available in the applications gtk-demo and gtk3-demo (in `gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
+* We need people compiling and running the examples under various OS (particularly Windows and Mac OS), architectures (32/64 bits...) and with various Fortran compilers. You can build with `cmake -D CMAKE_BUILD_TYPE=debug` and post the warnings or error messages.
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords to improve our pagerank in search engines.
 
 ## Known issues or limitations
