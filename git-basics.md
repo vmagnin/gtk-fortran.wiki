@@ -15,6 +15,10 @@ To config git, clone the gtk-fortran remote repository and build the master bran
     cmake ..
     make
 
+To show the config:
+
+    git config --list
+
 To update local repository from remote repository:
 
     git fetch
