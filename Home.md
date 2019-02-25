@@ -86,6 +86,25 @@ $ sudo make install
 ```
 If the building of some examples causes an error, you can ignore them with the -i option: `make -i`
 
+cmake variables are set by using -D<variable>=<value>
+for example to change the default install directory from /usr/local to /usr:
+cmake -DCMAKE_INSTALL_DIR=/usr ..
+
+Useful variables that are specific to gtk-fortran are:
+* `EXCLUDE_PLPLOT` Set this to disable building the plplot integration even if plplot is found
+* `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
+* `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
+
+To interactively control the build, use 'ccmake' in place of 'cmake'.
+
+Sometimes it can help to clean out the build directory and re-run cmake:
+```bash
+cd build
+rm -r *   ## MAKE SURE YOU ARE IN THE BUILD DIRECTORY BEFORE
+      	  ## DOING THIS
+cmake ..
+```
+
 ### Testing gkt-fortran
 
 You can then test gtk-fortran by running the examples in the build/examples directory. If perl is installed on your machine, you can use the test/run_all.pl script to run them all one after the other: 
