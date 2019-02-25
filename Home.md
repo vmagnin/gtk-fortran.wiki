@@ -257,9 +257,6 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
     * [Cairo documentation](http://cairographics.org/documentation/)
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
-* Related projects:
-    * [gtk-sharp](https://github.com/mono/gtk-sharp): a Mono/.NET binding to GTK, with examples, on github.
-    * [go-gtk](https://github.com/mattn/go-gtk): a Go binding to GTK, with examples, on github.
 * Fortran ressources:
     * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
     * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
