@@ -84,11 +84,16 @@ $ cmake ..
 $ make
 $ sudo make install
 ```
+
+On gtk3, there is a cmake warning:
+`    -- Some or all of the gtk libraries were not found. (missing:  GTK3_GDKCONFIG_INCLUDE_DIR) `
+that appears harmless and is probably a failing of the FindGTK3.cmake file.
+
 If the building of some examples causes an error, you can ignore them with the -i option: `make -i`
 
-cmake variables are set by using -D<variable>=<value>
-for example to change the default install directory from /usr/local to /usr:
-cmake -DCMAKE_INSTALL_DIR=/usr ..
+cmake variables are set by using `-D<variable>=<value>`
+for example to change the default install directory from `/usr/local` to `/usr`:
+`cmake -DCMAKE_INSTALL_DIR=/usr ..`
 
 Useful variables that are specific to gtk-fortran are:
 * `EXCLUDE_PLPLOT` Set this to disable building the plplot integration even if plplot is found
