@@ -1,3 +1,5 @@
+GTK 3.0 was released in 2011 and GTK 4.0 could be released in 2019. The development of GTK 2.0 is stopped.
+
 # Advices for migrating to GTK 3.0
 If you still use GTK 2, for your applications to be 3.0 ready, avoid using deprecated functions, for example gdk_draw functions (use Cairo and GdkPixbuf functions instead for vectorial drawing and pixel drawing).
 
@@ -5,7 +7,7 @@ If you still use GTK 2, for your applications to be 3.0 ready, avoid using depre
 * [Index of new symbols](http://developer.gnome.org/gtk3/stable/api-index-3-0.html)
 * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
   
-# These problems were encountered and fixed after migrating to GTK 3.0:
+# Problems fixed when migrating gtk-fortran to GTK 3.0:
 
 * gtkhello2.f90, tests.f90, gtkbuilder.f90, gtkbuilder2.f90, list_demo.f90: no problem.
 
