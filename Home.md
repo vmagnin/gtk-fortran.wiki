@@ -246,11 +246,9 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 # Useful links
 * [The GTK Project](http://www.gtk.org/)
     * GTK 3: 
+        * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
         * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
         * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
-    * GTK 2:
-        * [GTK Reference Manual (version 2.24)](http://developer.gnome.org/gtk2/)
-        * [GTK 2.0 Tutorial](http://library.gnome.org/devel/gtk-tutorial/stable/) in C language.
     * [A GTK Forum](http://gtk.10911.n7.nabble.com/).
     * [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * Drawing with GTK:
