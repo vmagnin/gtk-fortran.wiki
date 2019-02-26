@@ -200,7 +200,7 @@ The following book, although now quite old, is a good way to learn GTK:
 More links to learn and use GTK are given at the end of this page. 
 
 ## Some external docs about gtk-fortran:
-* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by The Fortran Company contains a long chapter about setting up gtk-fortran under Windows, and about programming GTK GUI in Fortran.
+* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
 
 ## Some projects using gtk-fortran
