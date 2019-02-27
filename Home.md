@@ -192,7 +192,7 @@ perl usemodules.pl --help
 ```
 
 # Learning GTK
-You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). That simple example is heavily commented in order to help you learn the GTK basics. To understand the GTK+ event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
+You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. To understand the GTK+ event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
 
 The following book, although now quite old, is a good way to learn GTK:
 * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
