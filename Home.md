@@ -26,13 +26,6 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 02-04-2019: **by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress...**
 * 01-19-2019: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
 * 05-01-2018: [gtk-fortran 17.10 released](https://github.com/jerryd/gtk-fortran/issues/122).
-* 01-15-2018: cfwrapper.py has been updated and can now be used to build gtk-fortran under Ubuntu 17.10.
-* 01-09-2017: [gtk-fortran 16.10 released](https://github.com/jerryd/gtk-fortran/issues/113).
-* 07-18-2016: gtk3 changes backported to the master (gtk2) branch. CMake files have been unified.
-* 07-04-2016: gtk3 branch has been updated.
-* 06-25-2016: The code of the heart of gtk-fortran, the cfwrapper.py script, has been refactored and improved in order to ease maintenance. The new version is in the gtk3 branch, with the latest versions of gtk-fortran files.
-* 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
-* 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
 
 [[Older news]]
 
