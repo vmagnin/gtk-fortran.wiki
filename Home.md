@@ -48,7 +48,11 @@ gtk-fortran is a three-stage rocket:
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
 ## Download
-To download all the project files, you can simply clone the repository using git (see [[git-basics]]). Alternatively you can click on _Source_ (top left), then just below _Switch branches_ to "master" if you use GTK 2 or "gtk3" for GTK 3, then click on the _Downloads_ button on the right, then choose the .tar.gz or .zip archive depending on your system and extract the files in your home directory.
+To download all the project files, you can simply clone the repository using git:
+
+`git clone git@github.com:vmagnin/gtk-fortran.git`
+
+Alternatively you can click on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
 The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
