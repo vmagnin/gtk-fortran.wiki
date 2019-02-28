@@ -1,3 +1,10 @@
+* 01-15-2018: cfwrapper.py has been updated and can now be used to build gtk-fortran under Ubuntu 17.10.
+* 01-09-2017: [gtk-fortran 16.10 released](https://github.com/jerryd/gtk-fortran/issues/113).
+* 07-18-2016: gtk3 changes backported to the master (gtk2) branch. CMake files have been unified.
+* 07-04-2016: gtk3 branch has been updated.
+* 06-25-2016: The code of the heart of gtk-fortran, the cfwrapper.py script, has been refactored and improved in order to ease maintenance. The new version is in the gtk3 branch, with the latest versions of gtk-fortran files.
+* 06-15-2016: [gtk-fortran 16.04 released](https://github.com/jerryd/gtk-fortran/issues/95).
+* 06-11-2016: the test.sh script has been updated and can be used as a primitive alternative to compile gtk-fortran and its examples.
 * 03-02-2016: a bug in GCC 5 prevents CMake to build two examples of gtk-fortran. The workaround (see [Issue 89](https://github.com/jerryd/gtk-fortran/issues/89)) is simply to type `make -i` instead of `make`, to ignore errors during the build. Update: this bug is solved in GCC 7.2.
 * 01-22-2013: Arch PKGBUILDs submitted to the [AUR](https://aur.archlinux.org/) for Arch and Arch-derived distros. Packages are `gtk-2-fortran-git` and `gtk-3-fortran-git`.
 * 08-19-2012: Reorganize branches.
