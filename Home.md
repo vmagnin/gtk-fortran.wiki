@@ -1,5 +1,6 @@
 [[logo-gtk-fortran.png]]
 
+[[Introduction|https://github.com/vmagnin/gtk-fortran/wiki#introduction]]  
 [[Quick start guide video|https://github.com/vmagnin/gtk-fortran/wiki#quick-start-guide-video]]  
 [[Citing gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#citing-gtk-fortran]]  
 [[News|https://github.com/vmagnin/gtk-fortran/wiki#news]]  
@@ -13,6 +14,7 @@
 [[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]]  
 [[License|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
 
+# Introduction
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is licensed under GNU GPL 3.
 
 GTK is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran is mainly developed under Linux, you can easily use it under Windows via MSYS2, and some users have also built it successfully under BSD and Mac OS X. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the "How can I help ?" section at the end of the page).
