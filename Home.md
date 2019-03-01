@@ -282,6 +282,7 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/)...
 * [MSYS2](http://www.msys2.org/).
+* The video tutorial was made using [recordMyDesktop](http://recordmydesktop.sourceforge.net/about.php), [Kdenlive](https://kdenlive.org/) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) with a [MBROLA](http://espeak.sourceforge.net/mbrola.html) voice.
 
 
 # License
