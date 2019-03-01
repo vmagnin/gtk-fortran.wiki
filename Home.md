@@ -10,6 +10,8 @@ Note also that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BT-oHHvN_Ys" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 [[https://github.com/jerryd/gtk-fortran/blob/gtk3/screenshots/julia_pixbuf-kubuntu_16_04.png|frame|alt=julia_pixbuf.f90 example with gtk-fortran on Kubuntu 16.04 with GTK 3.18.9]]
 
 You will find more [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
