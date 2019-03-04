@@ -176,6 +176,18 @@ You can also use git in MSYS2:
 
 You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortran/wiki/Alternative-to-MSYS2) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
+## FreeBSD
+As root:
+`# pkg install git cmake gcc8 gtk2 gtk3`
+Then:
+```bash
+$ cmake -D CMAKE_BUILD_TYPE=debug -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran8" ..
+$ export LD_PRELOAD=/usr/local/lib/gcc8/libgcc_s.so.1
+$ cd examples
+$ ./gtkhello
+```
+The environment variable `LD_PRELOAD` is necessary if you have an error concerning ligcc_s.so.1.
+
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
 The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
