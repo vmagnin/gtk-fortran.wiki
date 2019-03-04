@@ -179,9 +179,10 @@ You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortra
 ## FreeBSD
 As root:
 `# pkg install git cmake gcc8 gtk2 gtk3`
-Then:
+After cloning the directory:
 ```bash
 $ cmake -D CMAKE_BUILD_TYPE=debug -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran8" ..
+$ make
 $ export LD_PRELOAD=/usr/local/lib/gcc8/libgcc_s.so.1
 $ cd examples
 $ ./gtkhello
