@@ -177,7 +177,7 @@ You can also use git in MSYS2:
 You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortran/wiki/Alternative-to-MSYS2) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
 ## FreeBSD
-As root:
+Tested in FreeBSD 12.0:
 
 `# pkg install git cmake gcc8 gtk2 gtk3`
 
