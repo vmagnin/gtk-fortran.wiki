@@ -27,7 +27,7 @@ Note also that gtk-fortran goes beyond programming GUI:
 
 # Quick start guide video
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
-[![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://youtu.be/BT-oHHvN_Ys)
+[![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
 You will find [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
 
