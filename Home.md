@@ -42,7 +42,10 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
 * 02-04-2019: **by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress...**
 * 01-19-2019: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
-* 05-01-2018: [gtk-fortran 17.10 released](https://github.com/jerryd/gtk-fortran/issues/122).
+* 05-01-2018: gtk-fortran 17.10 released
+    * v17.10.gtk2.24.31: compiled with GTK+ 2.24.31, GLib 2.54.1, PLplot 5.10 (Kubuntu 17.10),
+    * v17.10.gtk3.22.25: compiled with GTK+ 3.22.25, GLib 2.54.1, PLplot 5.10 (Kubuntu 17.10).
+
 
 [[Older news]]
 
