@@ -10,7 +10,6 @@
 [[Learning GTK|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk]]  
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]]  
 [[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]]  
-[[Useful links|https://github.com/vmagnin/gtk-fortran/wiki#useful-links]]  
 [[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]]  
 [[License|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
 
@@ -248,26 +247,36 @@ perl usemodules.pl --help
 ```
 
 # Learning GTK
-You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. To understand the GTK+ event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
 
-The following book, although now quite old, is a good way to learn GTK:
+You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
+
+The following book, although quite old and based on GTK 2, is a good source to learn GTK:
 * Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $49.99. You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
-
-More links to learn and use GTK are given at the end of this page. 
 
 ## Some external docs about gtk-fortran:
 * [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
 
-## Some projects using gtk-fortran
-* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
-* [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
-(2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
-* [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
-* [gPowDi](https://redmine.dorde.de/projects/gpcell): Powder Diffraction GUI.
-* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
-* [GRAFFER](https://github.com/jtappin/graffer/wiki)
-* [Simply Fortran](http://packages.simplyfortran.com/search/index.html) offers some gtk-fortran packages on their package server.
+## Some useful links:
+* [The GTK Project](http://www.gtk.org/)
+    * GTK 3: 
+        * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
+        * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
+        * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+* Drawing with GTK:
+    * [Cairo documentation](http://cairographics.org/documentation/)
+    * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
+    * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
+* [A GTK Forum](http://gtk.10911.n7.nabble.com/).
+* [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
+* Fortran ressources to learn more about ISO_C_BINDING:
+    * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
+    * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
+    * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
+    * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
+    * Arjen Markus, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
+    * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
+
 
 # How can I help ?
 * You can report issues and seek support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
@@ -299,25 +308,16 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 ## Roadmap
 * 2018-2019: working on the future GTK 4: see https://github.com/vmagnin/gtk-fortran/issues/101.
 
-# Useful links
-* [The GTK Project](http://www.gtk.org/)
-    * GTK 3: 
-        * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
-        * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
-        * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
-    * [A GTK Forum](http://gtk.10911.n7.nabble.com/).
-    * [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
-* Drawing with GTK:
-    * [Cairo documentation](http://cairographics.org/documentation/)
-    * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
-    * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
-* Fortran ressources:
-    * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
-    * John Reid, [The New Features of Fortran 2003](ftp://ftp.nag.co.uk/sc22wg5/N1551-N1600/N1579.pdf), ISO/IEC JTC1/SC22/WG5 N1579.
-    * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
-    * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
-    * Arjen Markus, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
-    * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
+## Some projects using gtk-fortran
+* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
+* [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
+(2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
+* [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
+* [gPowDi](https://redmine.dorde.de/projects/gpcell): Powder Diffraction GUI.
+* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
+* [GRAFFER](https://github.com/jtappin/graffer/wiki)
+* [Simply Fortran](http://packages.simplyfortran.com/search/index.html) offers some gtk-fortran packages on their package server.
+
 
 # Tools used in this project
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/). You can download the [last builds of gfortran (x86_64)](http://gfortran.meteodat.ch/download/x86_64/).
