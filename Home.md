@@ -213,6 +213,12 @@ Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=create
 
 # Using gtk-fortran
 
+## Which GTK functions can I use ?
+
+The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file.
+
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... Note that historically the enumerators of all the libraries were placed in the `gtk` module. 
+
 ## Building your own GTK application
 
 On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
@@ -226,17 +232,17 @@ If you have made a default install to `/usr/local` you _may_ need to run:
 if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't.
 
 ## Advices to lower compilation time
-Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module. The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the src/gtk-fortran-index.csv file.
 
-gtk-fortran modules offering interfaces to more than 9000 functions, you should add to your USE statements the ONLY option, e.g.:
-```
-use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, gtk_window_set_title, &
-      & gtk_container_set_border_width, g_signal_connect, gtk_hbox_new, gtk_container_add, &
-      & gtk_button_new_with_label, gtk_box_pack_start, gtk_widget_show, gtk_main, FALSE, &
-      & CNULL, TRUE
+gtk-fortran offering interfaces to around 10000 functions, you should add to your `use` statements the `only:` option to accelerate the compilation, e.g.:
+```fortran
+use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, &
+      & gtk_window_set_title, gtk_container_set_border_width, &
+      & g_signal_connect, gtk_hbox_new, gtk_container_add, &
+      & gtk_button_new_with_label, gtk_box_pack_start, &
+      & gtk_widget_show, gtk_main, FALSE, CNULL, TRUE
 ```
 
-The compilation time will be shorter than with a simple "use gtk" statement. To help you, the usemodules.pl perl script can scan your Fortran source files for GTK and related library functions and generate the required USE statements. For more informations type:
+To help you, the `usemodules.pl` perl script can scan your Fortran source files for GTK and related library functions and generate the required `use` statements. For more informations type:
 ``` bash
 perl usemodules.pl --help
 ```
