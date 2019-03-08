@@ -137,13 +137,13 @@ A script with something like `if [ "$(pwd | grep -e .*build$)" != '' ]; then rm 
 
 ### Testing gkt-fortran
 
-You can now test gtk-fortran by running the examples in the build/examples directory:
+You can now test gtk-fortran by running the examples in the `build/examples` directory:
 ```bash
 $ cd examples
 $ ./gtkhello
 ```
 
- If perl is installed on your machine, you can use the test/run_all.pl script to run them all one after the other: 
+If perl is installed on your machine, you can use the `test/run_all.pl` script to run them all one after the other: 
 ```bash
 $ cd test
 $ ./run_all.pl ../build/examples
