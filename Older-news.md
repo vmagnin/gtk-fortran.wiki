@@ -13,7 +13,7 @@
 * 07-24-2012: [PLplot](http://plplot.sourceforge.net/) functionalities have been added to gtk-fortran ! (see the graphics/plplot directory).
 * 05-18-2012: NULL, CNULL, FNULL parameters replaced by the corresponding iso_c_binding names (c_null_ptr...) in all the files of the project (master and gtk3 branch).
 * 10-12-2011: gtk-fortran has been compiled and tested with Ubuntu 11.10 which is coming with gfortran 4.6.1, GTK+ 2.24.6 and GTK+ 3.2.0. The repository has been updated.
-* 05-19-2011: Added first version of the [[GTK+ Fortran code sketcher]] gtkf-sketcher.
+* 05-19-2011: Added first version of the [[GTK Fortran code sketcher]] gtkf-sketcher.
 * 05-07-2011: Added tree widget and also table and notebook containers to `gtk-hl.f90`.
 * 04-24-2011: Added multi column list to `gtk-hl.f90`, also demo in `examples/hl-list_n.f90`.
 * 04-19-2011: Added Wiki page documenting `gtk-sup.f90` [[Supplementary routines]]
@@ -23,7 +23,7 @@
 * 04-18-2011: gtk-fortran has been successfully tested on Mac OS X & GTK+ 2.24.4 !
 * 04-13-2011: Added ComboBox interface to `gtk-hl.f90`.
 * 04-12-2011: Added high-level interfaces for sliders, spin boxes and text view (and example codes).
-* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[Gtk3]] page.
+* 04-11-2011: gtk-fortran is now GTK+ 3.0 ready ! All the examples compile and run under Linux. See the [[GTK 2 to GTK 3 migration]] page.
 * 04-09-2011: (gtk3 branch) new unix-print-auto.f90 module (unix-print is in a new directory in /usr/include/gtk-3.0/). => 8466 GTK+ 3.0 interfaces.
 * 04-08-2011: a new branch gtk3 has been created to prepare migration to GTK+ 3.0. 
 * 04-08-2011: examples now compile ten times faster. The whole gtk-fortran+examples can be compiled in one minute using test.sh under Linux.
