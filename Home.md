@@ -77,30 +77,30 @@ First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
 
-`git clone git@github.com:vmagnin/gtk-fortran.git`
+`$ git clone git@github.com:vmagnin/gtk-fortran.git`
 
 or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
 
 ## Linux
-**You absolutely need a Fortran 2003 compiler and the GTK development files**:
+In a Debian based distribution like Ubuntu you need:
 ```bash
-sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
-```
-Note that these commands and package names are for an Ubuntu system. The sudo command is used in Ubuntu to obtain admin rights.
-
-Depending on your system, you may also need other packages, for example *-dev files for the libs GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
-
-If you want to use PLplot, you need:
-```bash
-sudo apt install libplplot-dev plplot-driver-cairo
+$ sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
 ```
 
-The best way to fully build gtk-fortran and install its libraries on your system is to use CMake: follow the instructions of the "INSTALL" file. 
+Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
+
+If you want to use PLplot in gtk-fortran:
 ```bash
-sudo apt install cmake
+$ sudo apt install libplplot-dev plplot-driver-cairo
 ```
-You can then build the project from the top-level directory:
+
+Now, the best way to fully build gtk-fortran and install its libraries on your system is to use CMake
+```bash
+$ sudo apt install cmake
+```
+
+You can then build the project from its top-level directory by typing:
 ```bash
 $ mkdir build
 $ cd build
@@ -109,19 +109,17 @@ $ make
 $ sudo make install
 ```
 
-On gtk3, there is a cmake warning:
+Note that with gtk3, there is a cmake warning:
 `    -- Some or all of the gtk libraries were not found. (missing:  GTK3_GDKCONFIG_INCLUDE_DIR) `
-that appears harmless and is probably a failing of the FindGTK3.cmake file.
+that appears harmless and is probably a failing of the `FindGTK3.cmake` file.
 
 For parallel building use `make -j` or `make --jobs`.
 
-If the building of some examples causes an error, you can ignore them with the -i option: `make -i`
+If some examples causes a building error, you can ignore them with: `make -i`
 
-cmake variables are set by using `-D<variable>=<value>`
-for example to change the default install directory from `/usr/local` to `/usr`:
-`cmake -DCMAKE_INSTALL_DIR=/usr ..`
+CMake variables are set by using `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
 
-Useful variables that are specific to gtk-fortran are:
+Useful CMake variables that are specific to gtk-fortran are:
 * `EXCLUDE_PLPLOT` Set this to disable building the plplot integration even if plplot is found
 * `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
 * `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
@@ -131,10 +129,11 @@ To interactively control the build, use 'ccmake' in place of 'cmake'.
 Sometimes it can help to clean out the build directory and re-run cmake:
 ```bash
 cd build
-rm -r *   ## MAKE SURE YOU ARE IN THE BUILD DIRECTORY BEFORE
-      	  ## DOING THIS
+rm -r *   ## MAKE SURE YOU ARE IN THE BUILD DIRECTORY BEFORE DOING THIS
 cmake ..
 ```
+A script with something like `if [ "$(pwd | grep -e .*build$)" != '' ]; then rm -r *; else echo "Be careful !"; fi` could be more secure...
+
 
 ### Testing gkt-fortran
 
