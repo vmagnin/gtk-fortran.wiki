@@ -14,6 +14,7 @@
 [[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]]  
 [[License|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
 
+
 # Introduction
 
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It offers interfaces to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although mainly developed under Linux, you can easily use it under Windows via MSYS2. It runs also under UNIX systems like BSD and macOS.
@@ -51,11 +52,16 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 [[Older news]]
 
+
 # gtk-fortran structure
+
 gtk-fortran is a three-stage rocket:
-* The cfwrapper.py script parses the GTK .h files and generates several .f90 files containing interfaces to the functions of the GTK libraries. Normally, you should not use cfwrapper.py except if you really need a new GTK function whose interface is not available in the gtk-fortran branches available on this site.
-* The gtk.f90 and the *-auto.f90 files constitute the source of the gtk-fortran library which you can use directly in your own programs.
-* But you can also decide to use the high-level-interface-for-Gtk-Fortran (hl-*.f90 files) which offers a simplified interface to the most useful GTK functions.
+* its developers use the `src/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. Normally, you should not use `cfwrapper.py` except if you know what you do.
+* The `src/gtk.f90` and the `src/*-auto.f90` files constitute the sources of the gtk-fortran interface. You can use all their functions to create your graphical user interface in your own program.
+* But you can also decide to use the gtk_hl high level interface for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
+
+The project offers also some tools, as the gtkf-sketcher, and many examples to help you learn and use gtk-fortran and GTK.
+
 
 # Installation and building
 
