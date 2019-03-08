@@ -65,6 +65,13 @@ The project offers also some tools, as the gtkf-sketcher, and many examples to h
 
 # Installation and building
 
+## Git branches and tagged releases
+
+You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3 and _master_ branch for GTK 2 (use gtk3 for new projects).
+
+If you have an older version of GTK 2 or GTK 3 on your system, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
+
+
 ## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
 
@@ -77,11 +84,7 @@ Alternatively you can click on the _Code_ tab (top left), then click on the _Clo
 
 The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
 
-## Git branches
 
-You will find the latest versions of gtk-fortran in the _master_ branch for GTK 2 and the _gtk3_ branch for GTK 3. You can also download a tagged release by choosing one in the "Switch branches/tags" selection window.
-
-If you have an older version of GTK 2 or GTK 3, you should have no problem because deprecated functions will be removed only in the next major version. But with GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older branch.
 
 ## Linux
 **You absolutely need a Fortran 2003 compiler and the GTK development files**:
