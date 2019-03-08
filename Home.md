@@ -246,6 +246,19 @@ To help you, the `usemodules.pl` perl script can scan your Fortran source files 
 perl usemodules.pl --help
 ```
 
+## Known issues or limitations
+Parsing more than 700 `.h` header files is not an easy task. So gtk-fortran can not implement 100% of GTK functions and constants and have some limitations:
+* `gstdio.h` and `giochannel.h` were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
+* Around 135 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But these functions are often also available with an array argument to solve binding problems (for example `gtk_list_store_new` / `gtk_list_store_newv`). See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* Very few GTK types are not yet implemented.
+* Macro functions and constants (`#define`) are not implemented. 
+* Structures (`struct`) are not implemented.
+* Some enums are missing, like `GdkPixdataType`.
+* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the `tests.f90` file.
+
+See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
+
+
 # Learning GTK
 
 You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
@@ -276,19 +289,6 @@ The following book, although quite old and based on GTK 2, is a good source to l
     * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
     * Arjen Markus, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
     * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
-
-
-## Known issues or limitations
-Parsing more than 700 `.h` header files is not an easy task. So gtk-fortran can not implement 100% of GTK functions and constants and have some limitations:
-* `gstdio.h` and `giochannel.h` were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* Around 135 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But these functions are often also available with an array argument to solve binding problems (for example `gtk_list_store_new` / `gtk_list_store_newv`). See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
-* Very few GTK types are not yet implemented.
-* Macro functions and constants (`#define`) are not implemented. 
-* Structures (`struct`) are not implemented.
-* Some enums are missing, like `GdkPixdataType`.
-* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the `tests.f90` file.
-
-See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
 
 
 # How can I help ?
