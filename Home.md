@@ -71,19 +71,15 @@ You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3
 
 If you have an older version of GTK 2 or GTK 3 on your system, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
-
 ## Dependencies
-First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran (4.6 or higher). You also need the GTK development files. If you want to build the whole project, you need CMake. If you want to build the PLplot examples, you need the PLplot development files.
+First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. If you want to build the PLplot examples, you need the PLplot development files.
 
-## Download
-To download all the project files, you can simply clone the repository using git:
+## Downloading gtk-fortran
+If you have a github account, you can simply clone the repository using git:
 
 `git clone git@github.com:vmagnin/gtk-fortran.git`
 
-Alternatively you can click on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
-
-The only files you absolutely need are gtk.f90 and the *-auto.f90 files. The files gtk-sup.f90 and gtk-hl.f90 are needed for list_demo.f90 and the hl-*.f90 files (see  gtk_hl:-A-high-level-interface-for-Gtk-Fortran).
-
+or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
 
 ## Linux
