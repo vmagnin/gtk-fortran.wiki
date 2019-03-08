@@ -15,31 +15,33 @@
 [[License|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
 
 # Introduction
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI). Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. Gtk-fortran is licensed under GNU GPL 3.
 
-GTK is a free software cross-platform graphical library developed since 1998, written in C, distributed under GNU LGPL license and available for Linux, Unix, Windows and Mac OS X. And gtk-fortran offers an interface to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although gtk-fortran is mainly developed under Linux, you can easily use it under Windows via MSYS2. It works also under BSD and some users have built it under Mac OS X. You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages. Every good will is welcome (see the [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] section at the end of the page).
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It offers interfaces to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although mainly developed under Linux, you can easily use it under Windows via MSYS2. It runs also under UNIX systems like BSD and macOS.
 
-GTK being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran must be considered as in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations. 
+GTK being a huge library, only some hundreds of its functions have been tested. That is the reason why gtk-fortran should be considered as eternally in the alpha development stage. See the list of [[Tested functions]] and the [[Status]] page for more informations.
 
-Note also that gtk-fortran goes beyond programming GUI:
+Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
-* and gtk-fortran offers also an interface to PLplot.
+* and gtk-fortran offers also an interface to PLplot (<=5.10 at the moment).
 
-# Quick start guide video
+You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages and make pull requests. Every good will is welcome (see the [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] section at the end of the page).
+
+## Quick start guide video
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
 [![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
-You will find [[Screenshots]] on the wiki and even more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. See also jtappin's [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki), a good example of what can be done with gtk-fortran.
+You will find some [[screenshots]] on the wiki and more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[projects using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#some-projects-using-gtk-fortran]].
 
-# Citing gtk-fortran
+## Citing gtk-fortran
 You can cite this paper:
 
 Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", _Journal of Open Source Software,_ 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
 
 [![DOI](http://joss.theoj.org/papers/10.21105/joss.01109/status.svg)](https://doi.org/10.21105/joss.01109)
 
+
 # News
-* 03-08-2019: gtk-fortran can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
+* 03-08-2019: gtk-fortran (gtk3 branch) can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
 * 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
 * 02-04-2019: **by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress...**
 * 01-19-2019: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
