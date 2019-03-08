@@ -205,27 +205,25 @@ The environment variable `LD_PRELOAD` is necessary if you have an error concerni
 
 For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
 
+## macOS
+Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab to find message from macOS users.
 
-## Mac OS X
-Search in the Issues tab to find message from Mac OS X users.
-The examples were tested under Mac OS X 10.6.7 (Darwin 10.7.0 on x86_64), with the quartz version of GTK2. gtk2 and gfortran 4.6 were built using macports. 
+**You can help us improve this part of the documentation by posting the commands needed to install and use gtk-fortran under macOS. We will put them here.**
 
 
 # Using gtk-fortran
 
-## Building your application
+## Building your own GTK application
 
 On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
 
-    gfortran my_app.f90 `pkg-config --cflags --libs gtk-fortran`
+    gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
 
 If you have made a default install to `/usr/local` you _may_ need to run:
     `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
 (Or
     `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
-if you use csh or one of its derivatives)
-
-This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't.
+if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't.
 
 ## Advices to lower compilation time
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: gtk_window_new is in the gtk module, cairo_curve_to is in cairo... Note that all enumerators are currently in the gtk module. The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the src/gtk-fortran-index.csv file.
