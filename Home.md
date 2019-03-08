@@ -164,28 +164,27 @@ $ ./a.out
 The easiest way is to use MSYS2-MINGW64 and CMake:
 * Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
 * Install the following packages via MSYS2-MSYS shell:
-  * build tools: `pacman -S mingw-w64-x86_64-toolchain base-devel`
-  * GTK 3 and dependencies: `pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
-  * PLplot: `pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
-  * Doxygen: `pacman -S mingw-w64-x86_64-doxygen` (optional)
-  * cmake: `pacman -S mingw-w64-x86_64-cmake`
+  * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
+  * cmake: `$ pacman -S mingw-w64-x86_64-cmake`
+  * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
+  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
+  * Doxygen: `$ pacman -S mingw-w64-x86_64-doxygen` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
-* Start MSYS2-MINGW64 shell
-* Download gtk-3-fortran: `wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2 if you need)
-* Extract gtk-3-fortran files: `tar -xvzf gtk3.tar.gz`
-* `cd gtk-fortran-gtk3`
-* `mkdir build && cd build`
-* Generate make files with cmake: `cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
-* `make` (or `make -j` for parallel building)
-* Launch the examples using command line: `cd examples` then `./gtkhello2` for example.
+* Start MSYS2-MINGW64 shell.
+* Download gtk-3-fortran: `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2 if you need)
+* Extract gtk-3-fortran files: `$ tar -xvzf gtk3.tar.gz`
+* `$ cd gtk-fortran-gtk3`
+* `$ mkdir build && cd build`
+* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
+* `$ make` 
+* Note that in MSYS2, the building is several times slower than under Linux. But you can accelerate it with `make -j` for parallel building.
+* Launch the examples using command line: `$ cd examples` then `$ ./gtkhello2` for example.
 
 You can also use git in MSYS2:
 * In a MSYS2 shell, install git: `pacman -S git` (it will also install openssh and vim)
 * Put your keys in the .ssh directory.
 * `git clone git@github.com:vmagnin/gtk-fortran.git`
 * Start a MSYS2-MINGW64 shell to work.
-
-You can also see the [Alternative to MSYS2](https://github.com/jerryd/gtk-fortran/wiki/Alternative-to-MSYS2) page if you want to try to use CMake via win32_install.bat or alternatively the (unmaintained) test.bat script to compile all the libraries and examples.
 
 ## FreeBSD
 Tested in FreeBSD 12.0:
@@ -202,9 +201,10 @@ $ cd examples
 $ ./gtkhello
 ```
 
+The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`.
+
 For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
 
-The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`.
 
 ## Mac OS X
 Search in the Issues tab to find message from Mac OS X users.
