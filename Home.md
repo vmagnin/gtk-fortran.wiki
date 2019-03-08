@@ -288,6 +288,8 @@ Parsing more than 700 `.h` header files is not an easy task. So gtk-fortran can 
 * Some enums are missing, like `GdkPixdataType`.
 * Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the tests.f90 file.
 
+See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
+
 
 # How can I help ?
 * You can report issues and seek support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
