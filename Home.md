@@ -278,25 +278,23 @@ The following book, although quite old and based on GTK 2, is a good source to l
     * Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
 
 
+## Known issues or limitations
+Parsing more than 700 `.h` header files is not an easy task. So gtk-fortran can not implement 100% of GTK functions and constants and have some limitations:
+* `gstdio.h` and `giochannel.h` were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
+* Around 135 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But these functions are often also available with an array argument to solve binding problems (for example `gtk_list_store_new` / `gtk_list_store_newv`). See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
+* Very few GTK types are not yet implemented.
+* Macro functions and constants (`#define`) are not implemented. 
+* Structures (`struct`) are not implemented.
+* Some enums are missing, like `GdkPixdataType`.
+* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the tests.f90 file.
+
+
 # How can I help ?
 * You can report issues and seek support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can solve [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
 * You can write new examples or improve existing examples and make a Pull request. Note that C examples are available in the applications gtk-demo and gtk3-demo (in `gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
 * We need people compiling and running the examples under various OS (particularly Windows and Mac OS), architectures (32/64 bits...) and with various Fortran compilers. You can build with `cmake -D CMAKE_BUILD_TYPE=debug` and post the warnings or error messages.
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "gui" and "graphical user interface" keywords to improve our pagerank in search engines.
-
-## Known issues or limitations
-Parsing more than 700 .h files is not an easy task. So gtk-fortran does not implement 100% of GTK functions and have some limitations:
-* gstdio.h and giochannel.h were excluded because some functions are declared twice (UNIX and non UNIX systems for example).
-* Around 90 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But some of these functions are also available with an array argument to solve binding problems (for example gtk_list_store_new / gtk_list_store_newv), but not all. See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
-* Very few GTK types are not yet implemented.
-* Macro functions (#define) are not implemented. 
-* Structures (struct) are not implemented.
-* Some enums are still missing, like GdkPixdataType.
-* All enums are in the gtk module. It would perhaps be better either to dispatch them in the right modules or to create an enums module.
-* g_signal_connect: should have been declared as a function returning a c_long (handler_id).
-* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the tests.f90 file.
-* Missing deallocate in gtk_init() ? (g95 message when the program is quited).
 
 # History and Roadmap
 ## History
