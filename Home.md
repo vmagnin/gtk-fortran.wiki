@@ -11,7 +11,7 @@
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]]  
 [[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]]  
 [[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]]  
-[[License|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
+[[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#license]]  
 
 
 # Introduction
@@ -181,7 +181,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 
 You can also use git in MSYS2:
 * In a MSYS2 shell, install git: `pacman -S git` (it will also install openssh and vim)
-* Put your keys in the .ssh directory.
+* Put your keys in the `.ssh` directory.
 * `git clone git@github.com:vmagnin/gtk-fortran.git`
 * Start a MSYS2-MINGW64 shell to work.
 
@@ -205,7 +205,7 @@ The environment variable `LD_PRELOAD` is necessary if you have an error concerni
 For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
 
 ## macOS
-Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab to find message from macOS users.
+Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
 
 **You can help us improve this part of the documentation by posting the commands needed to install and use gtk-fortran under macOS. We will put them here.**
 
@@ -286,7 +286,7 @@ Parsing more than 700 `.h` header files is not an easy task. So gtk-fortran can 
 * Macro functions and constants (`#define`) are not implemented. 
 * Structures (`struct`) are not implemented.
 * Some enums are missing, like `GdkPixdataType`.
-* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the tests.f90 file.
+* Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the `tests.f90` file.
 
 See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
 
@@ -337,10 +337,10 @@ A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 * [VirtualBox](https://www.virtualbox.org/) with [OSBoxes](https://www.osboxes.org/) virtual machines. 
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/), [FreeBSD](https://www.freebsd.org/)...
 * [MSYS2](http://www.msys2.org/) and Windows.
-* [Meld](http://meld.sourceforge.net/), a visual diff and merge tool.
+* [Meld](http://meld.sourceforge.net/): a visual diff and merge tool.
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
 * The video tutorial was made using [recordMyDesktop](http://recordmydesktop.sourceforge.net/about.php), [Kdenlive](https://kdenlive.org/) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) with a [MBROLA](http://espeak.sourceforge.net/mbrola.html) voice.
 
 
-# License
+# Licenses
 Gtk-fortran is licensed under [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html). The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). The gtk-fortran logo uses the [GTK logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. Its font is [DejaVu Sans](https://dejavu-fonts.github.io/), a font under a free license.
