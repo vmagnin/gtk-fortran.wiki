@@ -298,15 +298,20 @@ See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issu
 * You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "GUI" and "graphical user interface" keywords to improve our pagerank in search engines. And cite gtk-fortran in your papers: [![DOI](http://joss.theoj.org/papers/10.21105/joss.01109/status.svg)](https://doi.org/10.21105/joss.01109)
 
+
 # History and Roadmap
+
 ## History
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
 
-Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796. 
+Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
+
+A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 
 ## Roadmap
-* 2018-2019: working on the future GTK 4: see https://github.com/vmagnin/gtk-fortran/issues/101.
+* 2019: solving the PLplot>5.11 issue [[https://github.com/vmagnin/gtk-fortran/issues/116]].
+* 2019-2020: working on the future GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 
 ## Some projects using gtk-fortran
 * "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
