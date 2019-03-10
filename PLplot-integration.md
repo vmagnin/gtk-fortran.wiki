@@ -2,7 +2,7 @@
 
 ## Introduction.
 
-Since Fortran is primarily a scientific programming language, it is useful to have scientific data plotting tools available to draw into a gtk window created by gtk-fortran. The [plplot library](http://plplot.sourceforge.net/index.php) can potentially provide that functionality as it has a Fortran95 binding and also support for drawing to external [cairo](http://www.cairographics.org/) surfaces.
+Since Fortran is primarily a scientific programming language, it is useful to have scientific data plotting tools available to draw into a GTK window created by gtk-fortran. The [plplot library](http://plplot.sourceforge.net/index.php) can potentially provide that functionality as it has a Fortran95 binding and also support for drawing to external [cairo](http://www.cairographics.org/) surfaces.
 
 For this reason the necessary tools for integrating plplot with gtk-fortran are distributed as part of the gtk-fortran tree.
 
@@ -10,21 +10,21 @@ For this reason the necessary tools for integrating plplot with gtk-fortran are 
 
 In the following it will be assumed that the `cmake`-based build system is being used.
 
-For most Linux distributions, plplot is distributed as a number of packages (the precise division depends on the distribution) however for most distributions if the `-dev` or `-devel` package and the cairo drivers are selected the other required packages will be installed as well.
+For most Linux distributions, PLplot is distributed as a number of packages (the precise division depends on the distribution) however for most distributions if the `-dev` or `-devel` package and the cairo drivers are selected the other required packages will be installed as well.
 
-The `cmake` scripts for gtk-fortran include a search for plplot's libraries and Fortran module files. If these are found, then the interface module and the examples will be build (Unless you explicitly prevent it by adding the `-D EXCLUDE_PLPLOT=Y` option to `cmake`).
+The `cmake` scripts for gtk-fortran include a search for PLplot's libraries and Fortran module files. If these are found, then the interface module and the examples will be build (Unless you explicitly prevent it by adding the `-D EXCLUDE_PLPLOT=Y` option to `cmake`).
 
-The examples and module have mainly been tested using plplot version 5.9.9. Version 5.9.5 (which is the version in Ubuntu 11.10) lacks a number of features needed to use the external cairo driver effectively.
+The examples and module have mainly been tested using PLplot version 5.9.9. Version 5.9.5 (which is the version in Ubuntu 11.10) lacks a number of features needed to use the external cairo driver effectively.
 
 ### The interface module.
 
-Correctly configuring plplot's external cairo driver requires the use of the low-level `pl_cmd` routine to connect the cairo context to the driver. This routine is not available to the Fortran95 binding of plplot (at least in part because it requires Fortran 2003's c-binding capabilities, and also until gtk-fortran no-one had used cairo surfaces and contexts explicitly from Fortran). 
+Correctly configuring PLplot's external cairo driver requires the use of the low-level `pl_cmd` routine to connect the cairo context to the driver. This routine is not available to the Fortran95 binding of PLplot (at least in part because it requires Fortran 2003's c-binding capabilities, and also until gtk-fortran no-one had used cairo surfaces and contexts explicitly from Fortran). 
 
 The module `plplot_extra` provides an interface to the `pl_cmd` routine and also mnemonic definitions of the command codes.
 
-### Plplot 5.9.7
+### PLplot 5.9.7
 
-In plplot 5.9.7 a number of definitions are missing from the Fortran modules which prevent some of the examples from building. In this case the following lines in plplot_extra.f90 should be uncommented:
+In PLplot 5.9.7 a number of definitions are missing from the Fortran modules which prevent some of the examples from building. In this case the following lines in plplot_extra.f90 should be uncommented:
 ```fortran
   integer, parameter :: DRAW_LINEX = 1
   integer, parameter :: DRAW_LINEY = 2
@@ -40,7 +40,7 @@ In plplot 5.9.7 a number of definitions are missing from the Fortran modules whi
 
 ## The examples
 
-Four examples from the plplot examples page have been adapted to work within gtk-fortran, these are, included in the `plplot` subdirectory of gtk-fortran.
+Four examples from the PLplot examples page have been adapted to work within gtk-fortran, these are, included in the `plplot` subdirectory of gtk-fortran.
 
 * Example 1: Four basic x-y plots in a 2x2 layout. These are embedded in a scrolled window. (`hl_plplot1e.f90`)
 * Example 4: Two logarithmic x-y plots. Displayed in separate drawing areas in a notebook. (`hl_plplot4e.f90`)
@@ -48,9 +48,9 @@ Four examples from the plplot examples page have been adapted to work within gtk
 * Example 17: A constantly updating strip plot. (`hl_plplot17e.f90`)
 * Example 30: A demonstration of gradients and transparency. (`hl_plplot30.f90`)
 
-## Elements of a plplot + gtk-fortran program
+## Elements of a PLplot + gtk-fortran program
 
-In the following section we will highlight the key features of the first plplot example.
+In the following section we will highlight the key features of the first PLplot example.
 
 ### Globals
 
@@ -82,7 +82,7 @@ module common_ex1
 end module common_ex1
 ```
 
-For convenience all the gtk and system `use` statements are in this module. 
+For convenience all the GTK and system `use` statements are in this module. 
 
 ### Main program
 
@@ -143,7 +143,7 @@ end program cairo_plplot_ex1
 
 ### The plotting code
 
-Here we will only discuss how to set up the plplot to access the gtk-fortran drawing surface. A discussion of how to make plots using plplot is beyond the scope of this document. The actual plotting code is take straight from the Fortran 95 version of [example 1 on the plplot examples page](http://plplot.sourceforge.net/examples.php?demo=01&lbind=F95).
+Here we will only discuss how to set up the plplot to access the gtk-fortran drawing surface. A discussion of how to make plots using PLplot is beyond the scope of this document. The actual plotting code is take straight from the Fortran 95 version of [example 1 on the PLplot examples page](http://plplot.sourceforge.net/examples.php?demo=01&lbind=F95).
 
 ```fortran
 module plplot_code_ex1
