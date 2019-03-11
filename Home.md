@@ -334,6 +334,7 @@ A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
     * Ken Martin, Bill Hoffm, [Mastering CMake - A Cross-Platform Build System](https://www.kitware.com/what-we-offer/#books). Kitware, 2010, ISBN 978-1930934313.
 * [GNU Make](https://www.gnu.org/software/make/manual/make.html).
+* [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/).
 * [VirtualBox](https://www.virtualbox.org/) with [OSBoxes](https://www.osboxes.org/) virtual machines. 
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/), [FreeBSD](https://www.freebsd.org/)...
 * [MSYS2](http://www.msys2.org/) and Windows.
