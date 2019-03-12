@@ -166,7 +166,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake: `$ pacman -S mingw-w64-x86_64-cmake`
   * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
-  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot` (optional)  (PLplot not working yet)
+  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-gd` (optional)  (PLplot not working yet)
   * Doxygen: `$ pacman -S mingw-w64-x86_64-doxygen` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
