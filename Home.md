@@ -43,7 +43,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 # News
 * 03-08-2019: gtk-fortran (gtk3 branch) can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
 * 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
-* 02-04-2019: **by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress...**
+* 02-04-2019: by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress... **Updated 2019-03-12: in the gtk3devel branch, a workaround has been fined (using pkg-config in CMake) and you can build the PLplot examples. Tested with PLplot 5.13 under Ubuntu 18.10.**
 * 01-19-2019: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
 * 05-01-2018: gtk-fortran 17.10 released
     * v17.10.gtk2.24.31: based on GTK+ 2.24.31, GLib 2.54.1, PLplot 5.10 and generated with Kubuntu 17.10,
