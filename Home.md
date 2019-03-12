@@ -133,6 +133,7 @@ cmake ..
 ```
 A script with something like `if [ "$(pwd | grep -e .*build$)" != '' ]; then rm -r *; else echo "Be careful !"; fi` could be more secure...
 
+Remove also the .mod files that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
 ### Testing gkt-fortran
 
