@@ -175,7 +175,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Extract gtk-3-fortran files: `$ tar -xvzf gtk3.tar.gz`
 * `$ cd gtk-fortran-gtk3`
 * `$ mkdir build && cd build`
-* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" -D EXCLUDE_PLPLOT=Y ..` (default on msys or mingw is "NMake Makefiles", PLplot not working yet)
+* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
 * `$ make` 
 * Note that in MSYS2, the building is several times slower than under Linux. But you can accelerate it with `make -j` for parallel building.
 * Launch the examples using command line: `$ cd examples` then `$ ./gtkhello2` for example.
@@ -311,7 +311,6 @@ Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fo
 A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 
 ## Roadmap
-* 2019: solving the PLplot>5.11 issue [[https://github.com/vmagnin/gtk-fortran/issues/116]].
 * 2019-2020: working on the future GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 
 ## Some projects using gtk-fortran
