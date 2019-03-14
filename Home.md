@@ -22,7 +22,7 @@ GTK being a huge library, only some hundreds of its functions have been tested. 
 
 Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
-* and gtk-fortran offers also an interface to PLplot (<=5.10 at the moment).
+* and gtk-fortran offers also an interface to PLplot.
 
 You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages and make pull requests. Every good will is welcome (see the [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] section at the end of the page).
 
@@ -41,11 +41,12 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 03-08-2019: gtk-fortran (gtk3 branch) can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
-* 02-08-2019: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
-* 02-04-2019: by now, you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. Work is under progress... **Updated 2019-03-12: in the gtk3devel branch, a workaround has been found (using pkg-config in CMake) and you can build the PLplot examples. Tested with PLplot 5.13 under Ubuntu 18.10 and Fedora 29, and PLplot 5.14 under MSYS2 / Windows 7.**
-* 01-19-2019: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
-* 05-01-2018: gtk-fortran 17.10 released
+* 2019-03-14: PLplot>=5.13 is now required (gtk3 branch). Tested under Ubuntu 18.10, Fedora 29 and MSYS2 / Windows 7. The documentation has been revised. The master (GTK 2) branch keeps PLplot<=5.10.
+* 2019-03-08: gtk-fortran (gtk3 branch) can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
+* 2019-02-08: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
+* 2019-02-04: you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. **Updated 2019-03-12: Fixed**
+* 2019-01-19: following an ownership transfer, the gtk-fortran repository URL is now https://github.com/vmagnin/gtk-fortran. The URL https://github.com/jerryd/gtk-fortran is automatically redirected to the new URL. So it is transparent to the user. You are not obliged to modify it in your git settings, but if you want, type: `git remote set-url origin git@github.com:vmagnin/gtk-fortran.git`
+* 2018-05-01: gtk-fortran 17.10 released
     * v17.10.gtk2.24.31: based on GTK+ 2.24.31, GLib 2.54.1, PLplot 5.10 and generated with Kubuntu 17.10,
     * v17.10.gtk3.22.25: based on GTK+ 3.22.25, GLib 2.54.1, PLplot 5.10 and generated with Kubuntu 17.10.
 
@@ -71,7 +72,7 @@ You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3
 If you have an older version of GTK 2 or GTK 3 on your system, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
 ## Dependencies
-First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. If you want to build the PLplot examples, you need the PLplot development files.
+First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver.
 
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
