@@ -31,6 +31,7 @@ Several examples from the PLplot examples page have been adapted to work within 
 
 Note that on some systems, it can be necessary to resize the window to see the plots when the surface is greater than the size of the window.
 
+![Example 8](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/hl_plplot8e_MSYS2_Windows7.png)
 
 ## Elements of a PLplot + gtk-fortran program
 
