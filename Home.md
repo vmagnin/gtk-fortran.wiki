@@ -41,7 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 2019-03-14: PLplot>=5.13 is now required (gtk3 branch). Tested under Ubuntu 18.10, Fedora 29 and MSYS2 / Windows 7. The documentation has been revised. The master (GTK 2) branch keeps PLplot<=5.10.
+* 2019-03-14: PLplot>=5.13 is now required (gtk3 branch). Tested under Ubuntu 18.10, Fedora 29 and MSYS2 / Windows 7, FreeBSD 12.0, Manjaro 18.0.2, Gentoo 201808, openSUSE 15.0. The documentation has been revised. The master (GTK 2) branch keeps PLplot<=5.10.
 * 2019-03-08: gtk-fortran (gtk3 branch) can now use parallel building using `make -j` or `make --jobs`. On some systems, like FreeBSD, the number of jobs must be given: `make -j 4` for example. See the [GNU Make documentation](https://www.gnu.org/software/make/manual/html_node/Parallel.html) for more information.
 * 2019-02-08: the default branch is now gtk3. The master (gtk2) branch should not be used for new projects.
 * 2019-02-04: you can not build PLplot examples with PLplot >=5.11 versions because of major changes in that library. **Updated 2019-03-12: Fixed**
@@ -205,6 +205,20 @@ $ ./gtkhello
 The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`.
 
 For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
+
+In FreeBSD 12.0, the proposed PLplot version is 5.12. If you want ot use PLplot, you need to install PLplot>=5.13 from source using CMake:
+
+```bash
+$ export FC=/usr/local/bin/gfortran8
+$ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myplplot ../plplot-5.14.0
+```
+
+and to build gtk-fortran with that command:
+
+```bash
+$ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran8" ..
+```
+
 
 ## macOS
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
