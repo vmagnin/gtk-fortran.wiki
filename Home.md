@@ -213,10 +213,10 @@ $ export FC=/usr/local/bin/gfortran8
 $ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myplplot ../plplot-5.14.0
 ```
 
-and to build gtk-fortran with that command:
+then to build gtk-fortran with that command:
 
 ```bash
-$ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran8" ..
+$ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake ..
 ```
 
 
