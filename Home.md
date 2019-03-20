@@ -343,7 +343,7 @@ A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 * [GTK](http://www.gtk.org/) of course...
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/), [GNU Bash](https://www.gnu.org/software/bash/).
-* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/) and [Kodos](http://kodos.sourceforge.net/features.html). See also the [Regular Expression Library](http://regexlib.com/) site, with its online tester, and [REGEXPER](http://www.regexper.com/).
+* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/). See also the [Pythex](https://pythex.org/) online Python regular expression editor.
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](https://git-scm.com/book/en/v2), APress, 2009, a Creative Commons book.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
