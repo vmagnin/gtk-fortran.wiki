@@ -268,7 +268,7 @@ Parsing more than 750 `.h` header files is not an easy task. So gtk-fortran can 
 * Very few GTK types are not yet implemented.
 * Macro functions and constants (`#define`) are not implemented. 
 * Structures (`struct`) are not implemented.
-* Some enums are missing, like `GdkPixdataType`.
+* Some enums are excluded by cfwrapper.py: "GSocketFamily", "GSocketMsgFlags", "GdkPixdataType", "GIOCondition", "GDBusInterfaceSkeletonFlags", "GdkSeatCapabilities", "GdkAxisFlags".
 * Fortran has no unsigned integers, so problems could occur if you pass great values between Fortran and GTK. See the `tests.f90` file.
 
 See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
