@@ -4,7 +4,7 @@
 [[Quick start guide video|https://github.com/vmagnin/gtk-fortran/wiki#quick-start-guide-video]] | 
 [[Citing gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#citing-gtk-fortran]] | 
 [[News|https://github.com/vmagnin/gtk-fortran/wiki#news]] | 
-[[gtk-fortran structure|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-structure]] | 
+[[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#using-gtk-fortran]] | 
 [[Learning GTK|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk]] | 
@@ -56,7 +56,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 [[Older news]]
 
 
-# gtk-fortran structure
+# gtk-fortran architecture
 
 gtk-fortran is a three-stage rocket:
 * its developers use the `src/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. Normally, you should not use `cfwrapper.py` except if you know what you do.
