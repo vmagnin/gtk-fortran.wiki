@@ -4,7 +4,7 @@
 [[Quick start guide video|https://github.com/vmagnin/gtk-fortran/wiki#quick-start-guide-video]] | 
 [[Citing gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#citing-gtk-fortran]] | 
 [[News|https://github.com/vmagnin/gtk-fortran/wiki#news]] | 
-[[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-structure]] | 
+[[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#using-gtk-fortran]] | 
 [[Learning GTK|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk]] | 
