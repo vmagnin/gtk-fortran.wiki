@@ -77,6 +77,10 @@ If you have a github account, you can simply clone the repository using git:
 
 `$ git clone git@github.com:vmagnin/gtk-fortran.git`
 
+else you can use git with https:
+
+`$ git clone https://github.com/vmagnin/gtk-fortran.git`
+
 or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
 
