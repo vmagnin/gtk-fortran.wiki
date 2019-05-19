@@ -112,10 +112,6 @@ $ make
 $ sudo make install
 ```
 
-Note that with gtk3, there is a cmake warning:
-`    -- Some or all of the gtk libraries were not found. (missing:  GTK3_GDKCONFIG_INCLUDE_DIR) `
-that appears harmless and is probably a failing of the `FindGTK3.cmake` file.
-
 For parallel building use `make -j` or `make --jobs`.
 
 If some examples causes a building error, you can ignore them with: `make -i`
