@@ -137,7 +137,7 @@ Remove also the .mod files that could lie around in the gtk-fortran subdirectori
 
 ### Testing gtk-fortran
 
-You can use CTest to launch and test the examples:
+You can use CTest to launch and test the examples from the `build` directory:
 
 ```bash
 $ ctest -V
