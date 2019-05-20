@@ -135,18 +135,27 @@ A script with something like `if [ "$(pwd | grep -e .*build$)" != '' ]; then rm 
 
 Remove also the .mod files that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
-### Testing gkt-fortran
+### Testing gtk-fortran
 
-You can now test gtk-fortran by running the examples in the `build/examples` directory:
+You can use CTest to launch and test the examples:
+
 ```bash
-$ cd examples
-$ ./gtkhello
+$ ctest -V
 ```
+The `-V` is necessary if you want to read the outputs of the examples. You can use the `-I` option to launch a specific example, for example `ctest -I 10` to launch the 10th example, or `ctest -I ,,5` to launch one example over five.
 
-If perl is installed on your machine, you can use the `test/run_all.pl` script to run them all one after the other: 
+If perl is installed on your machine, you can use the `test/run_all.pl` script to run them all one after the other:
+
 ```bash
 $ cd test
 $ ./run_all.pl ../build/examples
+```
+
+You can also simply test gtk-fortran by running each example in the `build/examples` and `build/plplot` directories:
+
+```bash
+$ cd examples
+$ ./gtkhello
 ```
 
 ### Alternative to CMake
