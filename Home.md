@@ -196,6 +196,8 @@ You can also use git in MSYS2:
 * `git clone git@github.com:vmagnin/gtk-fortran.git`
 * Start a MSYS2-MINGW64 shell to work.
 
+See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
+
 ## FreeBSD
 Tested in FreeBSD 12.0:
 
