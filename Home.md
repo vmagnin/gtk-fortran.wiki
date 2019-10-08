@@ -233,6 +233,7 @@ $ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake ..
 
 ## macOS
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
+It seems a bug in GCC prevents building gtk-fortran on macOS, but it's OK with Intel Fortran 19: see issue https://github.com/vmagnin/gtk-fortran/issues/115 .
 
 **You can help us improve this part of the documentation by posting the commands needed to install and use gtk-fortran under macOS. We will put them here.**
 
