@@ -55,6 +55,11 @@ To rename a file:
 
     git mv oldname newname
 
+To merge the last two commits:
+
+    git rebase -i HEAD~2
+    => in the editor, replace the second "pick" word by "fixup"
+
 To avoid committing some files (for example f90 and csv files):
 
     git checkout -- *.f90 *.csv
