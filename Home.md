@@ -235,7 +235,7 @@ $ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake ..
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
 It seems a bug in GCC can prevent building gtk-fortran on macOS, but it's OK with Intel Fortran 19: see issue https://github.com/vmagnin/gtk-fortran/issues/115 .
 
-But a user (see https://github.com/vmagnin/gtk-fortran/issues/154) succeeded building gtk-fortran using the following steps:
+Finally a user (see https://github.com/vmagnin/gtk-fortran/issues/154) succeeded building gtk-fortran using the following steps:
 ```bash
 brew install gcc@7
 ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
@@ -250,7 +250,7 @@ make
 sudo make install
 ```
 
-Now you can build gtk-fortran. You need to export the pkg-config path:
+Now you can build gtk-fortran. You need to export the `pkg-config path`:
 ```bash
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
 make build && cd build
