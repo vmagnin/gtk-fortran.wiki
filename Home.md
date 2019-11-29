@@ -233,10 +233,31 @@ $ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake ..
 
 ## macOS
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
-It seems a bug in GCC prevents building gtk-fortran on macOS, but it's OK with Intel Fortran 19: see issue https://github.com/vmagnin/gtk-fortran/issues/115 .
+It seems a bug in GCC can prevent building gtk-fortran on macOS, but it's OK with Intel Fortran 19: see issue https://github.com/vmagnin/gtk-fortran/issues/115 .
 
-**You can help us improve this part of the documentation by posting the commands needed to install and use gtk-fortran under macOS. We will put them here.**
+But a user (see https://github.com/vmagnin/gtk-fortran/issues/154) succeeded building gtk-fortran using the following steps:
+```bash
+brew install gcc@7
+ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
+brew install gtk+3
+```
 
+Then you need to build plplot so that it has been built with the same version of gfortran. The PLD_xcairo setting needs to be off:
+```bash
+mkdir build && cd build
+cmake .. -DPLD_xcairo=OFF
+make
+sudo make install
+```
+
+Now you can build gtk-fortran. You need to export the pkg-config path:
+```bash
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+make build && cd build
+cmake ..
+make
+sudo make install
+```
 
 # Using gtk-fortran
 
