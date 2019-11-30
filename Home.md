@@ -253,7 +253,7 @@ sudo make install
 Now you can build gtk-fortran. You need to export the `pkg-config path`:
 ```bash
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-make build && cd build
+mkdir build && cd build
 cmake ..
 make
 sudo make install
