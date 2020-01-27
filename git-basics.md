@@ -39,6 +39,10 @@ Before changing branch without committing current branch:
     git stash show    # Show what has been stashed
     git stash apply   # Apply stashed changes
 
+To list files in the git index:
+
+    git ls-files
+
 To add a new file in the index or to stage a file:
 
     git add file.f90
