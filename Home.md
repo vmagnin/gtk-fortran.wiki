@@ -161,7 +161,7 @@ $ ./gtkhello
 
 ### Alternative to CMake
 
-If you really do not want to install CMake, you can alternatively use the `src/test.sh` bash script to compile and run all the gtk-fortran files and all examples, using gfortran by default (to use another compiler, use the following syntax: `GFC='mycompiler' ./test.sh`).
+If you really do not want to install CMake, you can alternatively use the `src/alt_build_test.sh` bash script to compile and run all the gtk-fortran files and all examples, using gfortran by default (to use another compiler, use the following syntax: `GFC='mycompiler' ./alt_build_test.sh`).
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the `src/ directory`:
 ```bash
