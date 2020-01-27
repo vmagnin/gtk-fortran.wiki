@@ -35,6 +35,3 @@ gtk-fortran was successfully tested on the following Windows platforms:
 * Windows 7 (32 bits) with gfortran 4.6.0 20110115 (experimental) and the dll of GTK 2.22.1, put in the src directory. 
 * Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK 2.24
 * Windows XP SP3 (32 bits) with gfortran 4.7.2-1 and GTK 3.6.1
-
-You can also use the (unmaintained) test.bat script to compile all the libraries and examples.
-
