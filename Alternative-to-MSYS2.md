@@ -10,8 +10,8 @@ You will need:
 * sed [[http://sourceforge.net/projects/gnuwin32]]
 * PLplot [[http://sourceforge.net/projects/plplot]] (optionally)
 
-# Install script
-You can install the dependencies manually or you can use the win32_install.bat script (only in the testwin32gtk* branches) for a semiautomatic installation (except PLplot). The latter requires only wget ([[http://gnuwin32.sourceforge.net/packages/wget.htm]]) and PLplot to be installed manually.
+# Install
+Install the dependencies manually.
 
 # PLplot
 Windows binaries of PLplot are not distributed. Therefore you have to build your own binaries (after installation of MinGW and Cmake):
