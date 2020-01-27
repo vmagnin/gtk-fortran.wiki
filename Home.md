@@ -178,7 +178,6 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
   * cmake: `$ pacman -S mingw-w64-x86_64-cmake`
   * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-gd` (optional)
-  * Doxygen: `$ pacman -S mingw-w64-x86_64-doxygen` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
 * Download gtk-3-fortran: `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2 if you need)
