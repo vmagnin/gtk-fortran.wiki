@@ -138,12 +138,18 @@ Remove also the .mod files that could lie around in the gtk-fortran subdirectori
 
 ### Testing gtk-fortran
 
-You can use CTest to launch and test the examples from the `build` directory:
+After building with CMake, you can use CTest to launch and test the examples from the `build` directory:
 
 ```bash
-$ ctest -V
+$ ctest -VV
 ```
-The `-V` is necessary if you want to read the outputs of the examples. You can use the `-I` option to launch a specific example, for example `ctest -I 10` to launch the 10th example, or `ctest -I ,,5` to launch one example over five.
+The `-VV` is necessary if you want to read all the outputs of the examples. You can use the `-I` option to launch a specific example, for example `ctest -I 10` to launch the 10th example, or `ctest -I ,,5` to launch one example over five.
+
+Quickly testing that all examples launch can be done with the following options, to launch 4 examples simultaneously and close them after 3 seconds:
+
+```bash
+$ ctest --timeout 3 -j 4 -VV
+```
 
 If perl is installed on your machine, you can use the `test/run_all.pl` script to run them all one after the other:
 
