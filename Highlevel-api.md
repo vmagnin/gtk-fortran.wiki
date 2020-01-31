@@ -3906,10 +3906,7 @@ Implements the GtkMenuBar menu system.
 
 </td>
 </tr>
-<tr><td> TEAROFF </td><td>  boolean </td><td>  optional </td><td>  Set to TRUE to make a tearoff point.
 
-</td>
-</tr>
 <tr><td> SENSITIVE </td><td>  boolean </td><td>  optional </td><td>  Set to FALSE to make the widget start in an
  		insensitive state.
 
