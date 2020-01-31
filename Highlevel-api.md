@@ -3854,7 +3854,7 @@ Implements the GtkMenuBar menu system.
 
 ```fortran
   function hl_gtk_menu_item_new(menu, label, activate, data, tooltip, &
-       & pos, tearoff, sensitive, accel_key, accel_mods, accel_group, &
+       & pos, sensitive, accel_key, accel_mods, accel_group, &
        & accel_flags, is_markup) result(item)
 
     type(c_ptr) ::  item
@@ -3864,7 +3864,7 @@ Implements the GtkMenuBar menu system.
     type(c_ptr), optional :: data
     character(kind=c_char), dimension(*), intent(in), optional :: tooltip
     integer(kind=c_int), intent(in), optional :: pos
-    integer(kind=c_int), intent(in), optional :: tearoff, sensitive
+    integer(kind=c_int), intent(in), optional :: sensitive
     character(kind=c_char), dimension(*), optional, intent(in) :: accel_key
     integer(kind=c_int), optional, intent(in) :: accel_mods, accel_flags
     type(c_ptr), optional, intent(in) :: accel_group
