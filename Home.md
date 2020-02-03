@@ -264,6 +264,18 @@ make
 sudo make install
 ```
 
+## Uninstalling gtk-fortran
+
+It will generally be as easy as:
+```bash
+sudo make uninstall
+```
+
+Another solution is to remove by hand the files listed in `build/install_manifest.txt`
+
+See https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninstall-with-cmake
+
+
 # Using gtk-fortran
 
 ## Which GTK functions can I use ?
