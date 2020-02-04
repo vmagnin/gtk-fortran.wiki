@@ -120,6 +120,12 @@ To delete a remote branch:
 
     git push origin :name_of_the_branch
 
+To rename a branch, locally and remotely:
+
+    git branch -m oldname newname
+    git push origin :oldname
+    git push --set-upstream origin newname
+
 To merge a "foo" branch with the current branch:
 
     git merge foo
