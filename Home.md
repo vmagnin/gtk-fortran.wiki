@@ -41,6 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2020-02-04: the "master" branch has been renamed "gtk2".
 * 2019-05-30: experimental `meson.build` files have been added. Meson>=0.50.999 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. You can install the library using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374). 
 * 2019-05-04: gtk-fortran is running on the Raspberry Pi (ARM CPU). See that post: https://github.com/vmagnin/gtk-fortran/issues/127#issuecomment-489329743
 * 2019-04-24: gtk-fortran 19.04 released. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
@@ -67,7 +68,7 @@ The project offers also some tools, as the gtkf-sketcher, and many examples to h
 
 ## Git branches and tagged releases
 
-You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3 and _master_ branch for GTK 2 (use gtk3 for new projects).
+You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3 and _gtk2_ branch for GTK 2 (use gtk3 for new projects).
 
 If you have an older version of GTK 2 or GTK 3 on your system, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 

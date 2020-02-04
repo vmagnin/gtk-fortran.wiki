@@ -506,7 +506,7 @@ This section summarizes what works with available packages on various distros.
 
 ### Notes:
 
-"Current" means `master` or `gtk3` branch for gtk+2.24 or gtk+3.4.0 and glib 2.32. "Old" means `gtk2-old` or `gtk3-old` (gtk+2.24/glib 2.28 or gtk+3.2.0/glib 2.30).
+"Current" means `master` (gtk2) or `gtk3` branch for gtk+2.24 or gtk+3.4.0 and glib 2.32. "Old" means `gtk2-old` or `gtk3-old` (gtk+2.24/glib 2.28 or gtk+3.2.0/glib 2.30).
 
 1. No Gtk3 packages
 2. Broken plplot packages (Not built with current gfortran compiler).

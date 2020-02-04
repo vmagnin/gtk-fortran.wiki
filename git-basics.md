@@ -4,7 +4,7 @@ A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, a 
 
 # Most useful [git](http://git-scm.com/) commands:
 
-To config git, clone the gtk-fortran remote repository and build the master branch:
+To config git, clone the gtk-fortran remote repository and build the default branch:
 
     git config --global user.name "My name"     # --global means you use the same identity in all repos. 
     git config --global user.email "My@email"
@@ -72,8 +72,8 @@ To obtain the differences:
 
     git diff   # Changes not yet staged
     git diff --staged   # Changes that will be in the next commit
-    git diff master gtk3 -- cfwrapper.py   #  in a file in two different branches
-    git diff master:examples/gtkhello2.f90 gtk3:examples/gtkhello2.f90   # another solution
+    git diff gtk2 gtk3 -- cfwrapper.py   #  in a file in two different branches
+    git diff gtk2:examples/gtkhello2.f90 gtk3:examples/gtkhello2.f90   # another solution
 
 Before committing:
 
