@@ -121,6 +121,7 @@ If some examples causes a building error, you can ignore them with: `make -i`
 CMake variables are set by using `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
 
 Useful CMake variables that are specific to gtk-fortran are:
+* `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
 * `EXCLUDE_PLPLOT` Set this to disable building the PLplot integration even if PLplot is found.
 * `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
 * `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
