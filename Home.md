@@ -398,13 +398,13 @@ A paper was finally published in the  _Journal of Open Source Software_ in 2019.
 * [GTK](http://www.gtk.org/) of course...
 * [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/), [GNU Bash](https://www.gnu.org/software/bash/).
-* To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/). See also the [Pythex](https://pythex.org/) online Python regular expression editor.
+    * To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/). See also the [Pythex](https://pythex.org/) online Python regular expression editor.
+    * Code checkers: [Pylint](https://www.pylint.org/), [ShellCheck](https://www.shellcheck.net/).
 * [git](http://git-scm.com/), the fast version control system.
     * Scott Chacon, [Pro Git](https://git-scm.com/book/en/v2), APress, 2009, a Creative Commons book.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
     * Ken Martin, Bill Hoffm, [Mastering CMake - A Cross-Platform Build System](https://www.kitware.com/what-we-offer/#books). Kitware, 2010, ISBN 978-1930934313.
-* [GNU Make](https://www.gnu.org/software/make/manual/make.html).
-* [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/).
+* [GNU Make](https://www.gnu.org/software/make/manual/make.html), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/).
 * [PLplot](http://plplot.sourceforge.net/).
 * [VirtualBox](https://www.virtualbox.org/) with [OSBoxes](https://www.osboxes.org/) virtual machines. 
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/), [FreeBSD](https://www.freebsd.org/)...
