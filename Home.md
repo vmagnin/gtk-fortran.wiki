@@ -376,9 +376,11 @@ The following books are a good source to learn GTK. The first one is about GTK 2
 This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
 ) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
 
-Gtk-fortran was soon referenced in the following book: Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
+Gtk-fortran is referenced in the following books: 
+* Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
+* Curcic, Milan. [_Modern Fortran._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
 
-A paper was finally published in the  _Journal of Open Source Software_ in 2019.
+A paper was published in the  _Journal of Open Source Software_ in 2019.
 
 ## Roadmap
 * 2019-2020: working on the future GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
