@@ -296,7 +296,7 @@ If you have made a default install to `/usr/local` you _may_ need to run:
     `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
 (Or
     `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
-if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't.
+if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. With Fedora, you need `export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/`.
 
 ## Advices to lower compilation time
 
