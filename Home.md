@@ -205,37 +205,38 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
 ## FreeBSD
-Tested in FreeBSD 12.0:
 
-`# pkg install git cmake gcc8 gtk2 gtk3`
+Tested in FreeBSD 12.1:
+`# pkg install git cmake pkgconf gcc9 gtk3`
 
-After cloning the directory:
-
+After cloning the gtk-fortran directory:
 ```bash
-$ cmake -D CMAKE_BUILD_TYPE=debug -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran8" ..
+$ cd gtk-fortran
+$ mkdir build && cd build
+$ cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran9" ..
 $ make
-$ export LD_PRELOAD=/usr/local/lib/gcc8/libgcc_s.so.1
 $ cd examples
 $ ./gtkhello
 ```
-
-The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`.
-
 For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
 
-In FreeBSD 12.0, the proposed PLplot version is 5.12. If you want ot use PLplot, you need to install PLplot>=5.13 from source using CMake:
-
+The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`:
 ```bash
-$ export FC=/usr/local/bin/gfortran8
-$ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myplplot ../plplot-5.14.0
+$ export LD_PRELOAD=/usr/local/lib/gcc8/libgcc_s.so.1
 ```
 
-then to build gtk-fortran with that command:
-
+FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from source using CMake:
 ```bash
-$ PKG_CONFIG_PATH=/home/osboxes/myplplot/lib/pkgconfig cmake ..
+$ export FC=/usr/local/bin/gfortran9
+$ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myPLplot ../plplot-5.15.0
+$ make
+$ sudo make install
 ```
 
+and then build gtk-fortran:
+```bash
+$ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake -D CMAKE_BUILD_TYPE=debug ..
+```
 
 ## macOS
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
