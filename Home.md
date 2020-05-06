@@ -184,25 +184,23 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
-  * cmake: `$ pacman -S mingw-w64-x86_64-cmake`
+  * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
   * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
-  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-gd` (optional)
+  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
-* Download gtk-3-fortran: `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2 if you need)
-* Extract gtk-3-fortran files: `$ tar -xvzf gtk3.tar.gz`
+* Install gtk-fortran either by downloading and extracting the .tar.gz:
+  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2)
+  * `$ tar -xvzf gtk3.tar.gz`
+* Either using git:
+  * `$ mkdir .ssh`
+  * Copy your key `id_rsa` in the `.ssh` directory.
+  * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
 * `$ cd gtk-fortran-gtk3`
 * `$ mkdir build && cd build`
 * Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
-* `$ make` 
-* Note that in MSYS2, the building is several times slower than under Linux. But you can accelerate it with `make -j` for parallel building.
+* `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
 * Launch the examples using command line: `$ cd examples` then `$ ./gtkhello2` for example.
-
-You can also use git in MSYS2:
-* In a MSYS2 shell, install git: `pacman -S git` (it will also install openssh and vim)
-* Put your keys in the `.ssh` directory.
-* `git clone git@github.com:vmagnin/gtk-fortran.git`
-* Start a MSYS2-MINGW64 shell to work.
 
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
