@@ -41,6 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2020-05-07: new gtk4 development branch, based on GTK 3.98.2 in Fedora 32. You can build it using `$ cmake -D NO_BUILD_HL=true ..` and `$ make -i`. At this time, the only working examples are gtkzero_gapp and gio_demo.
 * 2020-05-07: gtk-fortran 20.04 released in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
 * 2020-02-04: the "master" branch has been renamed "gtk2".
