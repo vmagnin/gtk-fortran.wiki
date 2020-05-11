@@ -198,7 +198,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * `$ mkdir build && cd build`
 * Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
 * `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
-* Launch the examples using command line: `$ cd examples` then `$ ./gtkhello2` for example.
+* Launch the examples using command line: `$ cd examples` then `$ ./gtkhello` for example.
 
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
@@ -326,7 +326,7 @@ See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issu
 
 # Learning GTK
 
-You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/mandelbrot_pixbuf.f90) is a good starting point.
+You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/mandelbrot_pixbuf.f90) is a good starting point.
 
 To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
 
