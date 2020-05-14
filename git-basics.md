@@ -100,6 +100,7 @@ To undo something:
 
     git commit --amend   # Replace the last commit (just the message if nothing was changed)
     git reset HEAD file.f90   # To unstage the file.f90
+    git reset e7dbb157        # To undo the last commit and go back to the previous one e7dbb157
     git checkout -- file.f90   # Revert file.f90 to the last committed version
 
 To obtain the list of branches (local and remote) and know the active one:
