@@ -376,7 +376,7 @@ This project is based on [Tobias Burnus' post on comp.lang.fortran](http://group
 
 Gtk-fortran is referenced in the following books: 
 * Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
-* Curcic, Milan. [_Modern Fortran._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
+* Curcic, Milan. [_Modern Fortran - Building efficient parallel applications._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
 
 A paper was published in the  _Journal of Open Source Software_ in 2019.
 
