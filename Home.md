@@ -41,6 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2020-05-26: added the `pixbuf_without_gui.f90` example which creates a PNG file without using any GTK window.
 * 2020-05-07: **new gtk4 development branch,** based on GTK 3.98.2 in Fedora 32. You can build it using `$ cmake -D NO_BUILD_HL=true ..`, `$ make -i` then `$ sudo make -i install`. The core of the library is ready to use. A few examples are already running. The High Level sub-library (which includes PLplot and sketcher) will be harder to upgrade. 
 * 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
