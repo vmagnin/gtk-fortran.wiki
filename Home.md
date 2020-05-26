@@ -128,15 +128,7 @@ Useful CMake variables that are specific to gtk-fortran are:
 
 To interactively control the build, use 'ccmake' in place of 'cmake'.
 
-Sometimes it can help to clean out the build directory and re-run cmake:
-```bash
-cd build
-rm -r *   ## MAKE SURE YOU ARE IN THE BUILD DIRECTORY BEFORE DOING THIS
-cmake ..
-```
-A script with something like `if [ "$(pwd | grep -e .*build$)" != '' ]; then rm -r *; else echo "Be careful !"; fi` could be more secure...
-
-Remove also the .mod files that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
+Sometimes it can help to clean out the build directory with `$ make clean`. Remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
 ### Testing gtk-fortran
 
