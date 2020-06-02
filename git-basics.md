@@ -83,7 +83,7 @@ To commit changes:
 
     git commit   # Commit the staged files (open a text editor for the message)
     git commit -a -m "message about the commit"    # stage and commit all the changes
-    git push origin name_of_the_branch
+    git push origin name_of_the_branch    # push a new branch on GitHub
 
 Commands concerning tags:
 
