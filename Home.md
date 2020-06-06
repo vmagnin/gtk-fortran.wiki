@@ -321,7 +321,7 @@ See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issu
 
 You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics. If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/pixbuf_without_gui.f90).
 
-To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
+To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page. Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
 
 You also need to have some knowledge about the Fortran 2003 ISO_C_BINDING module. The first of these link is a good short introduction to this subject:
 * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
