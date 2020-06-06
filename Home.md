@@ -349,7 +349,8 @@ The following books are a good source to learn GTK. The first one is about GTK 2
     * [Cairo documentation](http://cairographics.org/documentation/)
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
-* [A GTK Forum](http://gtk.10911.n7.nabble.com/).
+* [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/).
+* [The GTK official blog](https://blog.gtk.org/).
 * [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 
 
