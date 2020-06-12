@@ -33,7 +33,7 @@ In this video, you will see how to install and build gtk-fortran and its example
 You will find some [[screenshots]] on the wiki and more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[projects using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#some-projects-using-gtk-fortran]].
 
 ## Citing gtk-fortran
-gtk-fortran is entirely free (as in _free beer_ and _freedom_), but you can cite this paper:
+gtk-fortran is entirely free (as in _free beer_ and _freedom_), but please acknowledge the use of gtk-fortran by citing the following publication:
 
 Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", _Journal of Open Source Software,_ 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
 
