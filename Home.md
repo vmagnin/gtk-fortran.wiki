@@ -131,6 +131,12 @@ To interactively control the build, use 'ccmake' in place of 'cmake'.
 
 Sometimes it can help to clean out the build directory with `$ make clean`. Remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
+Note that you can also use `ninja` with CMake:
+```bash
+$ cmake -GNinja ..
+$ ninja
+```
+
 ### Testing gtk-fortran
 
 After building with CMake, you can use CTest to launch and test the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
