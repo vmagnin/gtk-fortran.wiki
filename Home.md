@@ -16,13 +16,13 @@
 
 # Introduction
 
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It offers interfaces to around 10000 GTK 2 and GTK 3 functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Although mainly developed under Linux, you can easily use it under Windows via MSYS2. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
-
-GTK being a huge library, only some hundreds of its functions have been tested: see the list of [[Tested functions]] and the [[Status]] page for more informations.
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING module for interoperability between C and Fortran, which is a part of the Fortran 2003 standard. It offers interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO). Some hundreds of its functions have been tested: see the list of [[Tested functions]] and the [[Status]] page for more informations.
 
 Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
+
+Although mainly developed under Linux, you can easily use it under Windows via MSYS2. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
 
 You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages and make pull requests. Every good will is welcome (see the [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] section at the end of the page).
 
@@ -46,7 +46,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 2020-05-07: **new gtk4 development branch.** You can build it using `$ cmake -D NO_BUILD_HL=true ..`, `$ make -i` then `$ sudo make -i install`. The core of the library is ready to use. 
 * 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
-* 2020-02-04: the "master" branch has been renamed "gtk2".
+* 2020-02-04: the "master" branch has been renamed "gtk2", and should not be used for new projets.
 * 2019-05-30: Experimental and uncomplete `meson.build` files have been added. Meson>=0.53 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. The gtk-fortran library can be inst	alled using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374). **Please use CMake for production !**
 * 2019-05-04: gtk-fortran is running on the Raspberry Pi (ARM CPU). See that post: https://github.com/vmagnin/gtk-fortran/issues/127#issuecomment-489329743
 * 2019-04-24: gtk-fortran 19.04 released. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
@@ -69,9 +69,9 @@ The project offers also some tools, as the gtkf-sketcher, and many examples to h
 
 ## Git branches and tagged releases
 
-You will find the current versions of gtk-fortran in the _gtk3_ branch for GTK 3 and _gtk2_ branch for GTK 2 (use gtk3 for new projects).
+The current and stable branch is for GTK 3. If you are already familiar with GTK, you can already play with the GTK 4 branch that is actively developed (GTK 4.0 could be released at Fall 2020).
 
-If you have an older version of GTK 2 or GTK 3 on your system, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
+To know which GTK and GLib versions were used to generate gtk-fortran, see the CHANGELOG.md file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
 ## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module, i.e. compliant with the Fortran 2003 standard, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver.
@@ -91,7 +91,7 @@ or you can click in your browser on the _Code_ tab (top left), then click on the
 ## Linux
 In a Debian based distribution like Ubuntu you need:
 ```bash
-$ sudo apt install gfortran libgtk2.0-dev libgtk-3-dev
+$ sudo apt install gfortran libgtk-3-dev
 ```
 
 Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
@@ -166,10 +166,9 @@ If you really do not want to install CMake, you can alternatively use the `src/a
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the `src/ directory`:
 ```bash
-$ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-2.0`
+$ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
 $ ./a.out
 ```
-(please replace 2.0 by 3.0 in the gtk3 branch).
 
 ## Windows
 The easiest way is to use MSYS2-MINGW64 and CMake:
@@ -177,12 +176,12 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (and/or gtk2 if you need)
+  * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3`
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
 * Install gtk-fortran either by downloading and extracting the .tar.gz:
-  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz` (or gtk2)
+  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
   * `$ tar -xvzf gtk3.tar.gz`
 * Either using git:
   * `$ mkdir .ssh`
@@ -363,7 +362,7 @@ The following books are a good source to learn GTK. The first one is about GTK 2
 # How can I help ?
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can work on fixing [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
-* You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the applications gtk-demo and gtk3-demo (`gtk-3-examples` and `gtk2.0-examples` Ubuntu packages).
+* You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the application gtk3-demo (`gtk-3-examples` Ubuntu package).
 * We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers. You can post the warnings or error messages obtained when building with `cmake -D CMAKE_BUILD_TYPE=debug ..`
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "GUI" and "graphical user interface" keywords to improve our pagerank in search engines. And cite gtk-fortran in your papers: [![DOI](http://joss.theoj.org/papers/10.21105/joss.01109/status.svg)](https://doi.org/10.21105/joss.01109)
 
@@ -381,7 +380,7 @@ Gtk-fortran is referenced in the following books:
 A paper was published in the  _Journal of Open Source Software_ in 2019.
 
 ## Roadmap
-* 2020: working on the future GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
+* 2020: working on the GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 
 ## Some projects using gtk-fortran
 * "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
