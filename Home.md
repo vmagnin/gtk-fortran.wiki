@@ -49,7 +49,7 @@ $ sudo make install
 ```
 Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some problems are still not fixed. See the overview here: https://github.com/vmagnin/gtk-fortran/issues/189
 * 2020-05-26: added the `pixbuf_without_gui.f90` example which creates a PNG file without using any GTK window.
-* 2020-05-07: **new gtk4 development branch.** You can build it using `$ cmake -D NO_BUILD_HL=true ..`, `$ make -i` then `$ sudo make -i install`. The core of the library is ready to use. 
+* 2020-05-07: **new gtk4 development branch.** The core of the library is ready to use. 
 * 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
 * 2020-02-04: the "master" branch has been renamed "gtk2", and should not be used for new projets.
