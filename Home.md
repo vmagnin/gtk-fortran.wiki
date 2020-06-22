@@ -41,7 +41,8 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:```bash
+* 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:
+```bash
 $ cmake -D CMAKE_BUILD_TYPE=debug ..
 $ make -j
 $ sudo make install
