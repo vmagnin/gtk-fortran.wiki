@@ -41,7 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* gtk-fortran has been presented at FortranCon 2020 (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
+* 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
 * 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:
 ```bash
 $ cmake -D CMAKE_BUILD_TYPE=debug ..
