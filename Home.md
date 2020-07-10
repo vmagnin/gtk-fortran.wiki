@@ -159,6 +159,8 @@ Quickly testing that all examples launch can be done with the following options,
 $ ctest --timeout 3 -j 4 -VV
 ```
 
+Note that in that case, the tests are considered to have failed but it is because they are interrupted after 3 seconds.
+
 You can use a regex to test only the matching examples, e.g. the pixbuf examples:
 
 ```bash
