@@ -208,6 +208,12 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
 * `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
 * Launch the examples using command line: `$ cd examples` then `$ ./gtkhello` for example.
+* Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses C:\Program Files (x86) but the spaces will cause problems with pkg-config):
+```bash
+$ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MINGW_PREFIX
+$ make -j install DESTDIR=/
+```
+That solution was found at https://stackoverflow.com/questions/44282788/cmake-msys2-wrong-install-path-for-library
 
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
