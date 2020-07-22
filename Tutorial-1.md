@@ -1,9 +1,8 @@
-Tutorial 1: my first gtk-fortran application
--------------
+# Tutorial 1: my first gtk-fortran application
 
 At the end of this tutorial, you will know how to write a GTK application with a window, some widgets and how to draw a bitmap image.
 
-# Let's create a GTK application
+## Let's create a GTK application
 
 Let's call our file `my_first_gtk_app.f90`. Its two main parts will be:
 * a module named `handlers` which will contain the functions that will handle the events and global variables like pointers toward widgets. Because writing a Graphical User Interface (GUI) needs events oriented programming: the interface will be composed of widgets and of callback functions that will be called when events occurs. To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page.
@@ -79,7 +78,7 @@ Or if you are under Windows (MSYS2): `./a.exe`
 
 Nothing appears and you get a warning. It is normal because we have not yet defined any widget.
 
-# My first window
+## My first window
 
 Most of the time, your GTK program will be based on a Window widget. And that window must be created when our GTK application is activated. Just before launching our application with `status = g_application_run(app, 0_c_int, c_null_ptr)`, we need to add this line in the main program:
 
@@ -117,7 +116,7 @@ You can change its title using:
 
 At this stage, your code should be similar to that file: [my_first_gtk_app3.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app3.f90)
 
-# Adding a Compute button
+## Adding a Compute button
 
 To place your widgets in the window, you need a widget that will manage the layout, for example a GtkBox where the widgets will be arranged into column or row (code to add into the `activate` subroutine):
 
@@ -160,7 +159,7 @@ And your app should look like this:
 As you can see, the window size was automatically adapted to the only widget inside. We could of course override that behaviour by using:
 https://developer.gnome.org/gtk3/stable/GtkWindow.html#gtk-window-set-default-size
 
-# Adding entry widgets
+## Adding entry widgets
 
 The objective of the next steps is to study the chaotic behaviour of the Logistic Map: https://en.wikipedia.org/wiki/Logistic_map
 We add in our program the following module, with a function that will compute a great number of terms of that sequence, starting from *x0* between 0 and 1 and with *r* in the [0, 4] range:
@@ -224,7 +223,7 @@ At this stage your code should be: [my_first_gtk_app5.f90](https://github.com/vm
 And your app should look like this:
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_3.png)
 
-# Adding a drawing area
+## Adding a drawing area
 
 We have used a `print *` to print the results into the terminal. We could of course also have used a label and its `gtk_label_set_text()` function or more elaborate solutions like a GtkTextView. But our real objective is to draw the final result of the iterations over the *r* value.
 
@@ -285,7 +284,7 @@ In GTK 4, the `draw` signal has been removed. The GTK 4 version of those parts o
 
 Perhaps you have the feeling it was quite fastidious, but you now have a template to use every time you want to draw a bitmap image!
 
-# Drawing the Feigenbaum fractal
+## Drawing the Feigenbaum fractal
 
 The algorithm to draw the bifurcation diagram of the logistic map, also called the Feigenbaum fractal, being short, we will put it directly into the `my_button_clicked` callback function:
 
@@ -331,7 +330,7 @@ And your app should look like this:
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_5.png)
 Note that the computation takes several seconds and that the image appears only when it is finished.
 
-# Conclusion
+## Conclusion
 
 Felicitations, you have learned a lot: you can know create your own GtkApplication in Fortran. You know how to add widgets, you have understood what is a callback function, and you can even draw a bitmap image in Fortran!
 
@@ -340,7 +339,7 @@ Of course, this is just a first step. We could improve some details:
 * Another problem is that the image content appears only at the end of the computation, when we return to the main loop of the GUI. One solution could be to manage directly that main loop (see the `mandelbrot_pixbuf.f90` example) to update the image during the computation.
 * We have not saved our image. See the `pixbuf_without_gui.f90` example: it is easy to save a pixbuf as a PNG file.
 
-# Appendix: GTK 3 -> GTK 4 changes
+## Appendix: GTK 3 -> GTK 4 changes
 
 * replace `gtk_widget_show_all` by `gtk_widget_show`
 * Replace `gtk_container_add` by `gtk_window_set_child` and `gtk_box_append`
