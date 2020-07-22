@@ -152,8 +152,12 @@ But how can you know the interface of that callback function? You can find it by
 https://developer.gnome.org/gtk3/stable/GtkButton.html#GtkButton-clicked
 When you see a star `*` in a prototype, don't bother with the type of the object. You just need to know it's a pointer and declare it as `type(c_ptr)` in your Fortran code.
 
-At this stage your code should be: [my_first_gtk_app4.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app4.f90)
+At this stage your code should be: 
+
+[my_first_gtk_app4.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app4.f90)
+
 And your app should look like this:
+
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_2.png)
 
 As you can see, the window size was automatically adapted to the only widget inside. We could of course override that behaviour by using:
