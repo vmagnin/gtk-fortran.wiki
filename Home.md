@@ -7,7 +7,7 @@
 [[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#using-gtk-fortran]] | 
-[[Learning GTK|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk]] | 
+[[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
 [[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] | 
 [[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]] | 
@@ -41,6 +41,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
 * 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
 * 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:
 ```bash
@@ -290,6 +291,11 @@ Another solution is to remove by hand the files listed in `build/install_manifes
 See https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninstall-with-cmake
 
 
+# Learning gtk-fortran programming
+
+In the [[Tutorials]] you will find many resources for learning gtk-fortran programming.
+
+
 # Using gtk-fortran
 
 ## Which GTK functions can I use ?
@@ -344,52 +350,6 @@ Parsing more than 750 `.h` header files is not an easy task. So gtk-fortran can 
 See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
 
 
-# Learning GTK
-
-You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
-
-Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the gtkzero_gapp.f90 example: in the gtk3 branch, it's the only example using GtkApplication. Try to follow this example for your own programs in order to ease the porting to GTK 4.
-
-If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/pixbuf_without_gui.f90).
-
-To understand the GTK event-driven programming model, read the [Main loop and Events](https://developer.gnome.org/gtk3/stable/gtk3-General.html) documentation page. Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
-
-You also need to have some knowledge about the Fortran 2003 ISO_C_BINDING module. The first of these link is a good short introduction to this subject:
-* John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
-* John Reid, [The New Features of Fortran 2003](https://wg5-fortran.org/N1601-N1650/N1648.pdf).
-* [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
-* Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
-* Arjen Markus, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
-* Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
-
-Some good blogs to learn GTK:
-* The awesome [Michael B. YouTube channel](https://www.youtube.com/channel/UCeZXCNsTodx0EPcAfc6s0Ew/playlists) offers more than two hundreds video tutorials on GTK 3 !
-* [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
-* [GTK Glade C Programming Tutorial](https://prognotes.net/gtk-glade-c-programming/)
-
-The following books are a good source to learn GTK. The first one is about GTK 2, the second one GTK 3:
-* Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $36.99 (eBook). You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
-* David Ashley, Andrew Krause, [Foundations of PyGTK Development - GUI Creation with Python](https://www.apress.com/gp/book/9781484241783), _Apress_, 2019, ISBN-13: 978-1-4842-4178-3, 563pp, $34.31. You can download the Python examples [here](https://github.com/Apress/foundations-of-pygtk-development). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=_QyBDwAAQBAJ&printsec=frontcover&dq=Foundations+of+PyGTK+Development&hl=fr&sa=X&ved=0ahUKEwiUrfzandHnAhVIz4UKHY3uBMUQ6AEIKTAA).
-
-## Some external docs about gtk-fortran:
-* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
-* [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
-
-## Some useful links:
-* [The GTK Project](http://www.gtk.org/)
-    * GTK 3: 
-        * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
-        * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
-        * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
-* Drawing with GTK:
-    * [Cairo documentation](http://cairographics.org/documentation/)
-    * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
-    * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
-* [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/).
-* [The GTK official blog](https://blog.gtk.org/).
-* [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
-
-
 # How can I help ?
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can work on fixing [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
@@ -411,7 +371,8 @@ Gtk-fortran is referenced in the following books:
 A paper was published in the  _Journal of Open Source Software_ in 2019.
 
 ## Roadmap
-* 2020: working on the GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
+* Fall 2020: GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
+* 2020-2021: improve the documentation and write tutorials.
 
 ## Some projects using gtk-fortran
 * "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
