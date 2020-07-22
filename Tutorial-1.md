@@ -244,8 +244,9 @@ Below our GtkSpinButton, we define a GtkDrawingArea:
 The variables `my_drawing_area` and `pixwidth` and `pixheight` will be declared at the top of the `handlers` module, respectively with `type(c_ptr)` and `integer(c_int)`. We will later write the callback function for the `draw` signal.
 
 Following the previous code, we use the GdkPibux library:
-https://developer.gnome.org/gdk-pixbuf/stable/gdk-pixbuf-Image-Data-in-Memory.html  
-https://developer.gnome.org/gdk-pixbuf/stable/gdk-pixbuf-The-GdkPixbuf-Structure.html
+
+* https://developer.gnome.org/gdk-pixbuf/stable/gdk-pixbuf-Image-Data-in-Memory.html  
+* https://developer.gnome.org/gdk-pixbuf/stable/gdk-pixbuf-The-GdkPixbuf-Structure.html
 
 ```fortran
     my_pixbuf = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8_c_int, &
