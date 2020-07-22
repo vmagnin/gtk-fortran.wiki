@@ -1,6 +1,3 @@
-Tutorials for learning gtk-fortran
-------------
-
 Having built and installed gtk-fortran following the wiki instructions, you know need tutorials to learn programming with gtk-fortran.
 
 # Our tutorials
