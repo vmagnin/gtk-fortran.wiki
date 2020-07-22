@@ -226,6 +226,7 @@ If *x0=0* (improbable) the result of the iterations will of course be zero. In t
 
 At this stage your code should be: [my_first_gtk_app5.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app5.f90)
 And your app should look like this:
+
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_3.png)
 
 ## Adding a drawing area
