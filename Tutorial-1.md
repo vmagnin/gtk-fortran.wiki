@@ -105,7 +105,7 @@ Our first widget in our app is an empty window: we have defined a C pointer towa
 Don't forget to add those function names in the `use gtk, only:` statement of the module. **Note that `g_signal_connect` must be added also to the `use gtk` although it is part of GLib (g module): for some reason, it is an exception in gtk-fortran and was placed in the `gtk` module.**
 
 If you run you application, felicitations, you will see your first GTK window!
-![]([CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_1.png)
+![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_1.png)
 
 You can change its title using:
 
