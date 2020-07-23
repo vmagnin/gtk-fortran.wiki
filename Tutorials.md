@@ -13,7 +13,8 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 
 ## Tutorials list
 
-* [[Tutorial 1]]: my first gtk-fortran application. You will learn to create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
+* [[Tutorial 1]] - My first gtk-fortran application. You will learn to create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
+* [[Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 
 # More resources for learning gtk-fortran
 
