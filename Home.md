@@ -9,8 +9,7 @@
 [[Using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#using-gtk-fortran]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
-[[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] | 
-[[Tools used in this project|https://github.com/vmagnin/gtk-fortran/wiki#tools-used-in-this-project]] | 
+[[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] |
 [[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#licenses]]
 
 
