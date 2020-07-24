@@ -28,7 +28,7 @@ You can join our small community to share knowledge, skills and code: just creat
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
 [![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
-You will find some [[screenshots]] on the wiki and more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[projects using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#some-projects-using-gtk-fortran]].
+You will find some [[screenshots]] on the wiki and more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran.md]].
 
 ## Citing gtk-fortran
 gtk-fortran is entirely free (as in _free beer_ and _freedom_), but please acknowledge the use of gtk-fortran by citing the following publication:
@@ -369,16 +369,6 @@ A paper was published in the  _Journal of Open Source Software_ in 2019.
 ## Roadmap
 * Fall 2020: GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 * 2020-2021: improve the documentation and write tutorials.
-
-## Some projects using gtk-fortran
-* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
-* [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
-(2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
-* [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
-* [gPowDi](https://redmine.dorde.de/projects/gpcell): Powder Diffraction GUI.
-* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
-* [GRAFFER](https://github.com/jtappin/graffer/wiki)
-* [Simply Fortran](http://packages.simplyfortran.com/search/index.html) offers some gtk-fortran packages on their package server.
 
 # Licenses
 
