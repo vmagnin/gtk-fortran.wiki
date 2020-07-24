@@ -1,19 +1,19 @@
-## [[Home]]
-## [[Tutorials]]
+### [[Home]]
+### [[Tutorials]]
 * [[Tutorial 1]]
 * [[Tutorial 2]]
-## [[Supplementary routines]]
-## [[gtk_hl: a high level interface for gtk fortran]]
+### [[Supplementary routines]]
+### [[gtk_hl: a high level interface for gtk fortran]]
 * [[Highlevel api]]
 * [[High level drawing api]]
 * [[PLplot integration]]
-## Miscellaneous
+### Miscellaneous
 * [[Screenshots]]
 * [[Alternative to MSYS2]]
 * [[Projects using gtk fortran]]
 * [[History]]
 * [[Older news]]
-## For developers
+### For developers
 * [[git basics]]
 * [[Status]]
 * [[Tested functions]]
