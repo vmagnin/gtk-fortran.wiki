@@ -6,7 +6,6 @@
 [[News|https://github.com/vmagnin/gtk-fortran/wiki#news]] | 
 [[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
-[[Using gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#using-gtk-fortran]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
 [[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] |
@@ -292,10 +291,8 @@ See https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninsta
 
 # Learning gtk-fortran programming
 
+## Tutorials
 In the [[Tutorials]] you will find many resources for learning gtk-fortran programming.
-
-
-# Using gtk-fortran
 
 ## Which GTK functions can I use ?
 
@@ -337,7 +334,7 @@ The gtk-fortran code sketcher gtkf-sketcher aims to be a tool for [rapid applica
 
 The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
 
-## Known issues or limitations
+# Known issues or limitations
 Parsing more than 750 `.h` header files is not an easy task. So gtk-fortran can not implement 100% of GTK functions and constants and have some limitations:
 * Around 135 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But these functions are often also available with an array argument to solve binding problems (for example `gtk_list_store_new` / `gtk_list_store_newv`). See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Very few GTK types are not yet implemented.
