@@ -1,0 +1,10 @@
+# Projects using gtk-fortran
+
+* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/research/nuclear-simulator-lab/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
+* [UncertRadio 2](https://www.thuenen.de/de/fi/arbeitsbereiche/meeresumwelt/leitstelle-umweltradioaktivitaet-in-fisch/uncertradio/). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding"
+(2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
+* [NetworkMaker Editor](http://www.biocenter.helsinki.fi/salazar/NetworkMaker_Users_manual.pdf).
+* [gPowDi](https://redmine.dorde.de/projects/gpcell): Powder Diffraction GUI.
+* [RPN Scientific calculator](https://github.com/jtappin/RPNcalc/wiki)
+* [GRAFFER](https://github.com/jtappin/graffer/wiki)
+* [Simply Fortran](http://packages.simplyfortran.com/search/index.html) offers some gtk-fortran packages on their package server.
