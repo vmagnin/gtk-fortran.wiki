@@ -7,7 +7,7 @@
 [[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
-[[Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] |
+[[Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#Roadmap]] |
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
 [[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#licenses]]
 
