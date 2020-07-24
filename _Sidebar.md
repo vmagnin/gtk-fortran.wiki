@@ -9,6 +9,7 @@
 * [[PLplot integration]]
 ### Miscellaneous
 * [[Screenshots]]
+* [[Known issues and limits]]
 * [[Alternative to MSYS2]]
 * [[Projects using gtk fortran]]
 * [[History]]
