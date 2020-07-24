@@ -210,7 +210,7 @@ The easiest way is to use MSYS2-MINGW64 and CMake:
 * Install gtk-fortran either by downloading and extracting the .tar.gz:
   * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
   * `$ tar -xvzf gtk3.tar.gz`
-* Either using git:
+* Or using git:
   * `$ mkdir .ssh`
   * Copy your key `id_rsa` in the `.ssh` directory.
   * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
