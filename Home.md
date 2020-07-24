@@ -7,8 +7,8 @@
 [[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
+[[Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] |
 [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
-[[History and Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#history-and-roadmap]] |
 [[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#licenses]]
 
 
@@ -334,7 +334,12 @@ The gtk-fortran code sketcher gtkf-sketcher aims to be a tool for [rapid applica
 
 The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
 
-# Known issues or limitations
+# Roadmap
+
+* Fall 2020: GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
+* 2020-2021: improve the documentation and write tutorials.
+
+## Known issues or limitations
 Parsing more than 750 `.h` header files is not an easy task. So gtk-fortran can not implement 100% of GTK functions and constants and have some limitations:
 * Around 135 functions with optional arguments ([variadic fuctions](http://en.wikipedia.org/wiki/Stdarg.h)) are not implemented. But these functions are often also available with an array argument to solve binding problems (for example `gtk_list_store_new` / `gtk_list_store_newv`). See [http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs](http://live.gnome.org/GObjectIntrospection/WritingBindingableAPIs)
 * Very few GTK types are not yet implemented.
@@ -345,30 +350,12 @@ Parsing more than 750 `.h` header files is not an easy task. So gtk-fortran can 
 
 See also the list of [opened issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open).
 
-
 # How can I help ?
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can work on fixing [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
 * You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the application gtk3-demo (`gtk-3-examples` Ubuntu package).
 * We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers. You can post the warnings or error messages obtained when building with `cmake -D CMAKE_BUILD_TYPE=debug ..`
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "GUI" and "graphical user interface" keywords to improve our pagerank in search engines. And cite gtk-fortran in your papers: [![DOI](http://joss.theoj.org/papers/10.21105/joss.01109/status.svg)](https://doi.org/10.21105/joss.01109)
-
-
-# History and Roadmap
-
-## History
-This project is based on [Tobias Burnus' post on comp.lang.fortran](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/8e1f7777544fb580/49403d9bdbef53f9?q=#49403d9bdbef53f9
-) newsgroup (2nd May 2007 13:10) where he gave an example of a Fortran 2003 program creating a minimalist GUI (an empty GTK window) using ISO_C_BINDING. Vincent Magnin posted a [message on the 27th December 2010](http://groups.google.com/group/comp.lang.fortran/browse_thread/thread/0024328717f38eb9) and got into contact with Jerry DeLisle on the 29th. They launched together the project in January 2011. Other contributors then joined: James Tappin, Jens Hunger...
-
-Gtk-fortran is referenced in the following books: 
-* Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
-* Curcic, Milan. [_Modern Fortran - Building efficient parallel applications._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
-
-A paper was published in the  _Journal of Open Source Software_ in 2019.
-
-## Roadmap
-* Fall 2020: GTK 4 migration (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
-* 2020-2021: improve the documentation and write tutorials.
 
 # Licenses
 
