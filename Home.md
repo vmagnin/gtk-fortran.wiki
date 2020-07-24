@@ -175,6 +175,18 @@ $ cd examples
 $ ./gtkhello
 ```
 
+### Compiling your own programs
+
+On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
+
+    gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
+
+If you have made a default install to `/usr/local` you _may_ need to run:
+    `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
+(Or
+    `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
+if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. With Fedora, you need `export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/`.
+
 ### Alternative to CMake
 
 If you really do not want to install CMake, you can alternatively use the `src/alt_build_test.sh` bash script to compile and run all the gtk-fortran files and all examples, using gfortran by default (to use another compiler, use the following syntax: `GFC='mycompiler' ./alt_build_test.sh`). This script was tested in Ubuntu, but you may have to adapt it to your distribution.
@@ -299,18 +311,6 @@ In the [[Tutorials]] you will find many resources for learning gtk-fortran progr
 The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file. It can happen that the function you need is not in gtk-fortran: you can post an issue and we will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
 
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... But all the enumerators of the libraries are placed in the `gtk` module, and also the functions `g_signal_connect*` which can not be wrapped by `cfwrapper.py` because they are defined by C macros using the `g_signal_connect_data` function.
-
-## Building your own GTK application
-
-On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
-
-    gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
-
-If you have made a default install to `/usr/local` you _may_ need to run:
-    `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
-(Or
-    `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
-if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. With Fedora, you need `export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/`.
 
 ## Advices to lower compilation time
 
