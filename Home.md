@@ -144,7 +144,7 @@ $ cmake -GNinja ..
 $ ninja
 ```
 
-You can override the default Fortran compiler, for example to choose a specific gfortran version:
+CMake uses `f95`, which is a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version:
 ```bash
 $ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=`which gfortran-9` ..
 ```
