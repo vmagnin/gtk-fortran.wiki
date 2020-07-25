@@ -144,6 +144,11 @@ $ cmake -GNinja ..
 $ ninja
 ```
 
+You can override the default Fortran compiler, for example to choose a specific gfortran version:
+```bash
+$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=`which gfortran-9` ..
+```
+
 ### Testing gtk-fortran
 
 After building with CMake, you can use CTest to launch and test the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
