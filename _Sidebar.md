@@ -11,6 +11,7 @@
 * [[Screenshots]]
 * [[Known issues and limits]]
 * [[Alternative to MSYS2]]
+* [[Alternatives to CMake]]
 * [[Projects using gtk fortran]]
 * [[History]]
 * [[Older news]]
