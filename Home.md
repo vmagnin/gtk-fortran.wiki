@@ -53,7 +53,7 @@ Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some p
 * 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
 * 2020-02-04: the "master" branch has been renamed "gtk2", and should not be used for new projets.
-* 2019-05-30: Experimental and uncomplete `meson.build` files have been added. Meson>=0.53 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. The gtk-fortran library can be inst	alled using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374). **Please use CMake for production !**
+* 2019-05-30: Experimental and uncomplete `meson.build` files have been added (moved to the gtk4-dev-meson branch on the 2020-08-10). Meson>=0.53 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. The gtk-fortran library can be installed using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374).
 
 
 [[Older news]]
