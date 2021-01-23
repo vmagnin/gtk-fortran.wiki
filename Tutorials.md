@@ -40,6 +40,7 @@ Some good blogs to learn GTK:
 * [GTK Glade C Programming Tutorial](https://prognotes.net/gtk-glade-c-programming/)
 * [Gtk4 Tutorial for beginners](https://github.com/ToshioCP/Gtk4-tutorial): using C language.
 * [GTK4 for Graphical User Interfaces, with the Nim Programming Language](http://ssalewski.de/gtkprogramming.html): a "book" about GTK 4 (around ~67 printed pages).
+* You can launch `gtk3-demo` or `gtk4-demo` to run the official GTK examples and read their source code.
 
 ## Books
 
