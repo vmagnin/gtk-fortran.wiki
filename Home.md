@@ -125,7 +125,7 @@ $ make
 $ sudo make install
 ```
 
-For parallel building use `make -j` or `make --jobs`.
+For parallel building use `make -j` or `make --jobs` (except in the gtk2 branch, where the build system was not yet parallelized).
 
 If some examples causes a building error, you can ignore them with: `make -i`
 
