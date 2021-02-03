@@ -4,14 +4,15 @@
 ### Supplementary material
 
 This module contains some supplementary material useful for writing GTK
-programs in Fortran.
+programs in Fortran. The functions are not listed in the 
+gtk-fortran-index.csv file.
 
 These are mostly definitions that are not (currenty) extracted by the
 automatic tools. There are also some character conversion routines.
 
 
 ####  Gtype
- The various Gtype definitions. 
+ The various Gtype definitions from the gtype.h file. 
 
 
 ####  Iterators and Gvalues
