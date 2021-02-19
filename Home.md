@@ -337,6 +337,8 @@ The design of the GUI can be completely accomplished using the UI Designer [Glad
 
 * Spring 2021: releasing gtk-4-fortran (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 * 2021: improving the documentation and writing tutorials.
+* 2021: updating the HL documentation for GTK 4.
+* gtk-fortran as an fpm package: see issue [[https://github.com/vmagnin/gtk-fortran/issues/229]].
 
 # How can I help ?
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
