@@ -345,7 +345,7 @@ This is a very basic manual for gtkf-sketcher:
 - Compile and execute the example application: 
 ```bash
 $ gfortran example.f90 -o example $(pkg-config --cflags --libs gtk-3-fortran)
-$ ./a.out
+$ ./example
 ```
 You can then add code to manage each event of your GUI into the specified files.
 
