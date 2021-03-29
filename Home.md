@@ -334,6 +334,21 @@ The gtk-fortran code sketcher gtkf-sketcher aims to be a tool for [rapid applica
 
 The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
 
+This is a very basic manual for gtkf-sketcher:
+
+- go into the `gtk-fortran/build/sketcher/` directory and run `./gtkf-sketcher`
+- From its _File>Open_ menu, load the `example.glade` file available in the same directory (do not choose the `gtkf-sketcher.glade` which is the file used to build the GUI of gtkf-sketcher itself!).
+- In the _Info_ tab, the content of the `example.glade` file is analyzed.
+- Keep the default options available in the _Options_ tab and go directly to the _Output_ tab.
+- Click on the _Write Files_ button.
+- In the terminal, go inside the `gtk-fortran/build/sketcher/example` directory where gtkf-sketcher has generated the Fortran files of the example application.
+- Compile and execute the example application: 
+```bash
+$ gfortran example.f90 -o example $(pkg-config --cflags --libs gtk-3-fortran)
+$ ./a.out
+```
+You can then add code to manage each event of your GUI into the specified files.
+
 # Roadmap
 
 * Spring 2021: releasing gtk-4-fortran (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
