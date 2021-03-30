@@ -1,3 +1,5 @@
+* 2020-02-04: the "master" branch has been renamed "gtk2", and should not be used for new projects.
+* 2019-05-30: Experimental and incomplete `meson.build` files have been added (moved to the gtk4-dev-meson branch on the 2020-08-10). Meson>=0.53 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. The gtk-fortran library can be installed using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374).
 * 2019-05-04: gtk-fortran is running on the Raspberry Pi (ARM CPU). See that post: https://github.com/vmagnin/gtk-fortran/issues/127#issuecomment-489329743
 * 2019-04-24: gtk-fortran 19.04 released. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
     * gtk3 branch based on GTK 3.24.8, GLib 2.60.0, generated with Ubuntu 19.04 x86_64, PLplot>=5.13.
