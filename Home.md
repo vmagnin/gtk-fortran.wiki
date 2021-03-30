@@ -40,7 +40,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 # News
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
-* 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around March, when GNOME 40 will be released with probably GTK 4.2. 
+* 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around April, when GTK 4.2 will be available in Fedora. 
 * 2020-12-19: GTK 4.0.0 was released. It is already available in Fedora Rawhide and is used in our gtk4-vmagnin branch: the core of gtk-fortran is ready, although there is still some bugs in the HL library, the examples and GTK 4 itself. Work in progress...
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 * 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
@@ -56,9 +56,6 @@ Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some p
 * 2020-05-07: **new gtk4 development branch.** The core of the library is ready to use. 
 * 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
 * 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
-* 2020-02-04: the "master" branch has been renamed "gtk2", and should not be used for new projets.
-* 2019-05-30: Experimental and uncomplete `meson.build` files have been added (moved to the gtk4-dev-meson branch on the 2020-08-10). Meson>=0.53 is needed. Commands are `meson buildmeson` and `ninja -C buildmeson`. The gtk-fortran library can be installed using `sudo ninja -C buildmeson install`, but there is still some problems for installing the `.mod` files (see https://github.com/mesonbuild/meson/issues/5374).
-
 
 [[Older news]]
 
