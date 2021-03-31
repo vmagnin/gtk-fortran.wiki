@@ -11,7 +11,6 @@
 * [[Screenshots]]
 * [[Known issues and limits]]  
 * [[Migrating to GTK 4]]
-* [[Alternative to MSYS2]]
 * [[Alternatives to CMake]]
 * [[Projects using gtk fortran]]
 * [[History]]
