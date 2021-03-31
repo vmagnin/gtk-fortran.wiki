@@ -61,7 +61,7 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * Drawing with GTK:
     * [Cairo documentation](http://cairographics.org/documentation/)
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
-    * [Gdk-pixbuf](http://openbooks.sourceforge.net/books/wga/graphics-gdk-pixbuf.html)
+    * [Gdk-pixbuf](https://docs.gtk.org/gdk-pixbuf/)
 * [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/).
 * [The GTK official blog](https://blog.gtk.org/).
 * [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
