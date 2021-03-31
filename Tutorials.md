@@ -50,10 +50,13 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 
 ## GTK links
 * [The GTK Project](http://www.gtk.org/)
-    * GTK 3: 
-        * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
-        * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
-        * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+* GTK 3 documentation: 
+    * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
+    * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
+    * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+* GTK 4 documentation:
+    * [All GTK libraries](https://docs.gtk.org/)
+    * [GTK 4 itself](https://docs.gtk.org/gtk4/)
 * Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
 * Drawing with GTK:
     * [Cairo documentation](http://cairographics.org/documentation/)
