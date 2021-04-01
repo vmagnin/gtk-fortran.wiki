@@ -64,7 +64,11 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
     * [Gdk-pixbuf](https://docs.gtk.org/gdk-pixbuf/)
 * [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/).
 * [The GTK official blog](https://blog.gtk.org/).
-* [A french GTK forum (developpez.com)](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
+
+## French ressources - Quelques liens sur GTK en Français
+* [Forum GTK de developpez.com](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
+* [Forum Fortran de developpez.com](https://www.developpez.net/forums/f157/general-developpement/algorithme-mathematiques/programmation-parallele-calcul-scientifique-haute-performance-hpc/fortran/)
+* [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille)
 
 # About ISO_C_BINDING (Fortran 2003)
 
