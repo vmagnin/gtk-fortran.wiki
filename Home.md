@@ -39,7 +39,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 2021-04-04: new [How gtk-fortran is generated](How-gtk-fortran-is-generated.md) documentation page.
+* 2021-04-04: new [[How gtk-fortran is generated]] documentation page.
 * 2021-04-04: [cairo-fortran](https://github.com/brocolis/cairo-fortran) is a derived project by Brocolis for people only interested in using the Cairo library.
 * 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
@@ -65,7 +65,7 @@ Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some p
 # gtk-fortran architecture
 
 gtk-fortran is a three-stage rocket:
-* its developers use the `src/cfwrapper/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. See the [How gtk-fortran is generated](How-gtk-fortran-is-generated.md) page for more details.
+* its developers use the `src/cfwrapper/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. See the [[How gtk-fortran is generated]] page for more details.
 * The `src/gtk.f90` and the `src/*-auto.f90` files constitute the sources of the gtk-fortran interface. You can use all their functions to create your graphical user interface in your own program.
 * But you can also decide to use the gtk_hl high level interface for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
 
