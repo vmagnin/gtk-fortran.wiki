@@ -196,6 +196,9 @@ If you have made a default install to `/usr/local` you _may_ need to run:
     `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
 if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. With Fedora, you need `export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/`.
 
+If you use PLplot, don't forget to add its packages in the `pkg-config` command:
+
+    gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-3-fortran plplot plplot-fortran)
 
 ## Windows
 The easiest way is to use MSYS2-MINGW64 and CMake:
