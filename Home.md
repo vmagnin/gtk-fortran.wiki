@@ -85,7 +85,7 @@ Note also that you can install on your system several gtk-fortran branches, for 
 ## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module (Fortran 2003) and some Fortran 2008 functions, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. 
 
-If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10.
+If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10. Note that if the PLplot package was not compiled with the Fortran compiler you use, the build will fail: for example, if you install the Ubuntu PLplot package (compiled with GCC), you can not build the PLplot examples with the Intel Fortran compiler. In that case, you will have to build PLplot from sources with the same compiler. The `.mod` files are compiler dependant.
 
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
