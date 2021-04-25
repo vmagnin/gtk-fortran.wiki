@@ -28,7 +28,7 @@ You can join our small community to share knowledge, skills and code: just creat
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
 [![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
-You will find some [[screenshots]] on the wiki and more in the screenshots directory (especially in the gtk3 branch). You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran]].
+You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran]].
 
 ## Citing gtk-fortran
 gtk-fortran is entirely free (as in _free beer_ and _freedom_), but please acknowledge the use of gtk-fortran by citing the following publication:
@@ -76,11 +76,11 @@ The project offers also some tools, as the gtkf-sketcher, and many examples to h
 
 ## Git branches and tagged releases
 
-The current and stable branch is for GTK 3. If you are already familiar with GTK, you can already play with the GTK 4 branch that is actively developed (GTK 4.0 could be released at Fall 2020).
+The gtk3 branch is still maintained, although the main developments are now made on the gtk4 branch. The gtk2 branch is not maintained anymore.
 
 To know which GTK and GLib versions were used to generate gtk-fortran, see the CHANGELOG.md file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
-Note also that you can install on your system several gtk-fortran branches, for example gtk-3-fortran and gtk-4-fortran.
+Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
 
 ## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module (Fortran 2003) and some Fortran 2008 functions, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. 
