@@ -44,21 +44,11 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
 * 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around April, when GTK 4.2 will be available in Fedora. 
-* 2020-12-19: GTK 4.0.0 was released. It is already available in Fedora Rawhide and is used in our gtk4-vmagnin branch: the core of gtk-fortran is ready, although there is still some bugs in the HL library, the examples and GTK 4 itself. Work in progress...
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 * 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
 * 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
-* 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:
-```bash
-$ cmake -D CMAKE_BUILD_TYPE=debug ..
-$ make -j
-$ sudo make install
-```
-Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some problems are still not fixed. See the overview here: https://github.com/vmagnin/gtk-fortran/issues/189
 * 2020-05-26: added the `pixbuf_without_gui.f90` example which creates a PNG file without using any GTK window.
-* 2020-05-07: **new gtk4 development branch.** The core of the library is ready to use. 
-* 2020-05-07: **gtk-fortran 20.04 released** in the gtk3 branch based on GTK 3.24.18, GLib 2.64.2, generated under Lubuntu 20.04 x86_64. See the [CHANGELOG file](https://github.com/vmagnin/gtk-fortran/blob/gtk3/CHANGELOG.md) for more details.
-* 2020-05-02: gtk-fortran is listed on the new "home of Fortran on the internet" (https://fortran-lang.org/).
+
 
 [[Older news]]
 
