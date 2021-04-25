@@ -20,7 +20,7 @@ Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
-Although mainly developed under Linux, you can easily use it under Windows via MSYS2. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
+Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
 
 You can join our small community to share knowledge, skills and code: just create a github account and you will be able to post messages and make pull requests. Every good will is welcome (see the [[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] section at the end of the page).
 
@@ -191,7 +191,9 @@ If you use PLplot, don't forget to add its packages in the `pkg-config` command:
     gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-3-fortran plplot plplot-fortran)
 
 ## Windows
-The easiest way is to use MSYS2-MINGW64 and CMake:
+A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
+
+Another solution is to use MSYS2-MINGW64:
 * Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
