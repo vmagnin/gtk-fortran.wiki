@@ -17,7 +17,7 @@
 The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING intrinsic module for interoperability between C and Fortran. It offers interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4). Some hundreds have been used in our examples: see the list of [[Tested functions]] and the [[Status]] page for more informations.
 
 Note that gtk-fortran goes beyond programming GUI:
-* GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, random numbers, hash, strings, input/output...),
+* GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, hash tables, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
 Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
@@ -28,7 +28,7 @@ You can join our small community to share knowledge, skills and code: just creat
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
 [![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
-You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under MacOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran]].
+You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran]].
 
 ## Citing gtk-fortran
 gtk-fortran is entirely free (as in _free beer_ and _freedom_), but please acknowledge the use of gtk-fortran by citing the following publication:
@@ -39,11 +39,11 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2021-04-28: release of gtk-fortran 4.0 and gtk-fortran 3.24.28.
 * 2021-04-04: new [[How gtk-fortran is generated]] documentation page.
 * 2021-04-04: [cairo-fortran](https://github.com/brocolis/cairo-fortran) is a derived project by Brocolis for people only interested in using the Cairo library.
 * 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
-* 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around April, when GTK 4.2 will be available in Fedora. 
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 * 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
 * 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
@@ -75,7 +75,7 @@ Note also that you can install on your system several gtk-fortran major versions
 ## Dependencies
 First, you need a Fortran compiler with the ISO_C_BINDING module (Fortran 2003) and some Fortran 2008 functions, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. 
 
-If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10. Note that if the PLplot package was not compiled with the Fortran compiler you use, the build will fail: for example, if you install the Ubuntu PLplot package (compiled with GCC), you can not build the PLplot examples with the Intel Fortran compiler. In that case, you will have to build PLplot from sources with the same compiler. The `.mod` files are compiler dependant.
+If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10. Note that if the PLplot package was not compiled with the Fortran compiler you use, the build will fail: for example, if you install the Ubuntu PLplot package (compiled with GCC), you can not build the PLplot examples with the Intel Fortran compiler. In that case, you will have to build PLplot from sources with the same compiler. The `.mod` files are compiler dependent.
 
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
@@ -118,9 +118,9 @@ $ sudo make install
 
 For parallel building use `make -j` or `make --jobs` (except in the gtk2 branch, where the build system was not yet parallelized).
 
-If some examples causes a building error, you can ignore them with: `make -i`
+If some examples cause a building error, you can ignore them with: `$ make -i`
 
-CMake variables are set by using `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
+CMake variables are set by using `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
 
 Useful CMake variables that are specific to gtk-fortran are:
 * `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
@@ -128,7 +128,7 @@ Useful CMake variables that are specific to gtk-fortran are:
 * `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
 * `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
 
-To interactively control the build, use 'ccmake' in place of 'cmake'.
+To interactively control the build, use `ccmake` in place of `cmake`.
 
 Sometimes it can help to clean out the build directory with `$ make clean`. Remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
@@ -138,7 +138,7 @@ $ cmake -GNinja ..
 $ ninja
 ```
 
-CMake uses `f95`, which is a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version:
+CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
 ```bash
 $ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=`which gfortran-9` ..
 ```
@@ -178,7 +178,7 @@ $ ./gtkhello
 
 On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
 
-    gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
+    $ gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
 
 If you have made a default install to `/usr/local` you _may_ need to run:
     `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
@@ -188,7 +188,7 @@ if you use csh or one of its derivatives). This will depend on your distribution
 
 If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 
-    gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-3-fortran plplot plplot-fortran)
+    $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-3-fortran plplot plplot-fortran)
 
 ## Windows
 A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
@@ -198,7 +198,7 @@ Another solution is to use MSYS2-MINGW64:
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK 3 and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3`
+  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (or gtk4)
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
@@ -214,7 +214,7 @@ Another solution is to use MSYS2-MINGW64:
 * Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
 * `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
 * Launch the examples using command line: `$ cd examples` then `$ ./gtkhello` for example.
-* Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses C:\Program Files (x86) but the spaces will cause problems with pkg-config):
+* Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses `C:\Program Files (x86)` but the spaces will cause problems with pkg-config):
 ```bash
 $ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MINGW_PREFIX
 $ make -j install DESTDIR=/
@@ -260,26 +260,26 @@ $ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake -D CMAKE_BUILD_TYPE
 ## macOS
 Build gtk-fortran using the following steps (see https://github.com/vmagnin/gtk-fortran/issues/154):
 ```bash
-brew install gcc@7
-ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
-brew install gtk+3
+$ brew install gcc@7
+$ ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
+$ brew install gtk+3
 ```
 
-Then you need to build plplot so that it has been built with the same version of gfortran. The PLD_xcairo setting needs to be off:
+Then you need to build plplot so that it has been built with the same version of gfortran. The `PLD_xcairo` setting needs to be off:
 ```bash
-mkdir build && cd build
-cmake .. -DPLD_xcairo=OFF
-make
-sudo make install
+$ mkdir build && cd build
+$ cmake .. -DPLD_xcairo=OFF
+$ make
+$ sudo make install
 ```
 
 Now you can build gtk-fortran. You need to export the `pkg-config path`:
 ```bash
-export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-mkdir build && cd build
-cmake ..
-make
-sudo make install
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+$ mkdir build && cd build
+$ cmake ..
+$ make
+$ sudo make install
 ```
 
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
@@ -288,7 +288,7 @@ Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=create
 
 It will generally be as easy as:
 ```bash
-sudo make uninstall
+$ sudo make uninstall
 ```
 
 Another solution is to remove by hand the files listed in `build/install_manifest.txt`
@@ -303,7 +303,7 @@ In the [[Tutorials]] you will find many resources for learning gtk-fortran progr
 
 ## Which GTK functions can I use ?
 
-The list of all the functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file. It can happen that the function you need is not in gtk-fortran: you can post an issue and we will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
+The list of all the GTK functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file. It can happen that the function you need is not in gtk-fortran: you can post an issue and we will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
 
 Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... But all the enumerators of the libraries are placed in the `gtk` module, and also the functions `g_signal_connect*` which can not be wrapped by `cfwrapper.py` because they are defined by C macros using the `g_signal_connect_data` function.
 
@@ -320,12 +320,12 @@ use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, &
 
 To help you, the `usemodules.pl` perl script can scan your Fortran source files for GTK and related library functions and generate the required `use` statements. For more informations type:
 ``` bash
-perl usemodules.pl --help
+$ perl usemodules.pl --help
 ```
 
 ## Using Glade and gtkf-sketcher
 
-The gtk-fortran code sketcher gtkf-sketcher aims to be a tool for [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) and is inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html). It can be used to generate/update Fortran source code for an existing Glade3 GUI-XML file via the GTK / Fortran binding gtk-fortran to implement cross-platform GUI widgets.
+The gtk-fortran code sketcher `gtkf-sketcher` aims to be a tool for [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) and is inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html). It can be used to generate/update Fortran source code for an existing Glade3 GUI-XML file via gtk-fortran to implement cross-platform GUI widgets.
 
 The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
 
@@ -346,7 +346,6 @@ You can then add code to manage each event of your GUI into the specified files.
 
 # Roadmap
 
-* Spring 2021: releasing gtk-4-fortran (see issue [[https://github.com/vmagnin/gtk-fortran/issues/101]]).
 * 2021: improving the documentation and writing tutorials.
 * 2021: updating the HL documentation for GTK 4.
 * 2021: exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.

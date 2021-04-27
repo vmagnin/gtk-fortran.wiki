@@ -22,25 +22,27 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 
 You can begin by studying the examples available in the `examples/` directory (gtk3 branch), beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
 
-Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the gtkzero_gapp.f90 example: in the gtk3 branch, it's the only example using GtkApplication. Try to follow this example for your own programs in order to ease the porting to GTK 4.
+Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the gtkzero_gapp.f90 example: in the gtk3 branch, it's the only example using GtkApplication. But try to follow this example for your own programs in order to ease the porting to GTK 4.
 
 If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk3/examples/pixbuf_without_gui.f90).
 
 ## Some external docs about gtk-fortran
-* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
+* [Programming in Modern Fortran](https://cyber.dabamos.de/programming/modernfortran/gtk.html) - A HyperText-based introduction to programming in Fortran 2003, 2008, and 2018 on Unix. In the "User Interfaces, Graphics, and Plotting" chapter, you will find gtk-fortran.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
+* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
 
 # GTK resources
 
 ## GTK tutorials
 
 Some good blogs to learn GTK:
-* The awesome [Michael B. YouTube channel](https://www.youtube.com/channel/UCeZXCNsTodx0EPcAfc6s0Ew/playlists) offers **more than two hundreds video tutorials on GTK 3 (C language) !**
-* [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
-* [GTK Glade C Programming Tutorial](https://prognotes.net/gtk-glade-c-programming/)
+* The awesome [Michael B. YouTube channel](https://www.youtube.com/channel/UCeZXCNsTodx0EPcAfc6s0Ew/playlists) offers **more than two hundreds video tutorials on GTK 3, and now GTK 4 (C language) !**
 * [Gtk4 Tutorial for beginners](https://github.com/ToshioCP/Gtk4-tutorial): using C language.
 * [GTK4 for Graphical User Interfaces, with the Nim Programming Language](http://ssalewski.de/gtkprogramming.html): a "book" about GTK 4 (around ~67 printed pages).
-* You can launch `gtk3-demo` or `gtk4-demo` to run the official GTK examples and read their source code.
+* [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
+* [GTK Glade C Programming Tutorial](https://prognotes.net/gtk-glade-c-programming/)
+
+You can also launch `gtk3-demo` or `gtk4-demo` to run the official GTK examples and read their source code.
 
 ## Books
 
@@ -49,7 +51,6 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * David Ashley, Andrew Krause, [Foundations of PyGTK Development - GUI Creation with Python](https://www.apress.com/gp/book/9781484241783), _Apress_, 2019, ISBN-13: 978-1-4842-4178-3, 563pp, $34.31. You can download the Python examples [here](https://github.com/Apress/foundations-of-pygtk-development). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=_QyBDwAAQBAJ&printsec=frontcover&dq=Foundations+of+PyGTK+Development&hl=fr&sa=X&ved=0ahUKEwiUrfzandHnAhVIz4UKHY3uBMUQ6AEIKTAA).
 
 ## GTK links
-* [The GTK Project](http://www.gtk.org/)
 * GTK 3 documentation: 
     * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
     * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
@@ -57,13 +58,14 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * GTK 4 documentation:
     * [All GTK libraries](https://docs.gtk.org/)
     * [GTK 4 itself](https://docs.gtk.org/gtk4/)
-* Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
 * Drawing with GTK:
     * [Cairo documentation](http://cairographics.org/documentation/)
     * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](https://docs.gtk.org/gdk-pixbuf/)
-* [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/).
+* [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/), to get help about GTK.
 * [The GTK official blog](https://blog.gtk.org/).
+* [The GTK Project](http://www.gtk.org/)
+* Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
 
 ## French ressources - Quelques liens sur GTK en Français
 * [Forum GTK de developpez.com](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
@@ -76,6 +78,7 @@ You also need to have some knowledge about the Fortran 2003 ISO_C_BINDING module
 * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm), an introduction to ISO_C_BINDING.
 * John Reid, [The New Features of Fortran 2003](https://wg5-fortran.org/N1601-N1650/N1648.pdf).
 * [Fortran 2008 Standard Draft (WD 1539-1)](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
+* Metcalf, Michael, John Ker Reid, and Malcolm Cohen. [*Modern Fortran Explained: Incorporating Fortran 2018*](https://oxford.universitypressscholarship.com/view/10.1093/oso/9780198811893.001.0001/oso-9780198811893). Numerical Mathematics and Scientific Computation. Oxford (England): Oxford University Press, 2018. ISBN-13: 9780198811893.	
 * Richard J. Hanson, Tim Hopkins, _Numerical Computing with Modern Fortran._ Philadelphia: SIAM, 2013, ISBN 978-1-611973-11-2
 * Arjen Markus, _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012. http://dx.doi.org/10.1017/CBO9781139084796.
-* Michael Metcalf, John Reid, Malcolm Cohen, _fortran 95/2003 explained._ Oxford: Oxford University Press, 2004, ISBN 978-0-19-852693-3.
+* Milan Curcic. *Modern Fortran - BUILDING EFFICIENT PARALLEL APPLICATIONS*, 2020.  ISBN 9781617295287, https://www.manning.com/books/modern-fortran
