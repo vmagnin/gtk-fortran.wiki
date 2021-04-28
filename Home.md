@@ -39,7 +39,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 2021-04-28: release of gtk-fortran 4.0 and gtk-fortran 3.24.28.
+* 2021-04-28: **release of gtk-fortran 4.0** and gtk-fortran 3.24.28. Starting with the 4.0 release, gtk-fortran will follow a classical semantic versioning: **gtk-fortran 4.0 is based on GTK 4.2 and GLib 2.68.** gtk-fortran 3.24.28 is based on GTK 3.24.28 and GLib 2.68.
 * 2021-04-04: new [[How gtk-fortran is generated]] documentation page.
 * 2021-04-04: [cairo-fortran](https://github.com/brocolis/cairo-fortran) is a derived project by Brocolis for people only interested in using the Cairo library.
 * 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
