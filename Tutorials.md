@@ -67,10 +67,11 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * [The GTK Project](http://www.gtk.org/)
 * Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
 
-## French ressources - Quelques liens sur GTK en Français
+## French ressources - Liens sur GTK ou Fortran en Français
 * [Forum GTK de developpez.com](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
 * [Forum Fortran de developpez.com](https://www.developpez.net/forums/f157/general-developpement/algorithme-mathematiques/programmation-parallele-calcul-scientifique-haute-performance-hpc/fortran/)
 * [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille)
+* [Introduction au fortran 90/95/2003/2008](http://wwwens.aero.jussieu.fr/lefrere/master/mni/f90+c/polyf90.pdf) : polycopié de Master de Jacques Lefrère, Université Pierre et Marie Curie Sorbonne Université, 13 novembre 2019.
 
 # About ISO_C_BINDING (Fortran 2003)
 
