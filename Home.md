@@ -28,7 +28,7 @@ You can join our small community to share knowledge, skills and code: just creat
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
 [![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
 
-You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs) posted by a gtk-fortran user. You can also have a look at the list of [[Projects using gtk-fortran]].
+You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs), or this [video under Windows](https://www.youtube.com/watch?v=WWY3SiVq3V8) posted by gtk-fortran users. You can also have a look at the list of [[Projects using gtk-fortran]].
 
 ## Citing gtk-fortran
 gtk-fortran is entirely free (as in _free beer_ and _freedom_), but please acknowledge the use of gtk-fortran by citing the following publication:
