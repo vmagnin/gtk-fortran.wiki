@@ -42,8 +42,14 @@ $ gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
 ```
 then launch your GTK application. Put the focus on it and press CTRL+SHIFT+D to launch the GtkInspector (or CTRL+SHIFT+I to directly inspect the widget under the mouse cursor).
 
-You can see and edit on the fly the properties of each widget, you can change the graphical theme, you can zoom on a widget, edit the CSS properties, and many other things. See that introduction tutorial: https://blog.gtk.org/tag/inspector/
+You can see and edit on the fly the properties of each widget, you can change the graphical theme, you can zoom on a widget, edit the CSS properties, and many other things.   
+  
+See that introduction tutorial: https://blog.gtk.org/tag/inspector/
 
+and those Michael B.'s videos:
+
+* [ GTK - GtkInspector Part-01](https://www.youtube.com/watch?v=8eaQYnel8QI)
+* [ GTK - GtkInspector Part-02](https://www.youtube.com/watch?v=vIsf3C796Rg)
 
 ## GTK tutorials
 
