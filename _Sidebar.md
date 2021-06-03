@@ -2,6 +2,7 @@
 ### [[Tutorials]]
 * [[Tutorial 1]]
 * [[Tutorial 2]]
+* [[Tutorial 3]]
 ### [[Supplementary routines]]
 ### [[gtk_hl: a high level interface for gtk fortran]]
 * [[Highlevel api]]
