@@ -358,7 +358,7 @@ You can then add code to manage each event of your GUI into the specified files.
 * gtk-fortran as an fpm package: see issue [[https://github.com/vmagnin/gtk-fortran/issues/229]].
 
 # Contributing to gtk-fortran
-* We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially other compilers than gfortran and ifort). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug ..` and running the examples.
+* We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially compilers other than gfortran and ifort). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug ..` and running the examples.
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can work on fixing [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
 * You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the application gtk3-demo (`gtk-3-examples` Ubuntu package), and now gtk4-demo.
