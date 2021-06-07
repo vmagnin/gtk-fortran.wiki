@@ -8,7 +8,7 @@
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
 [[Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#Roadmap]] |
-[[How can I help ?|https://github.com/vmagnin/gtk-fortran/wiki#how-can-i-help-]] | 
+[[Contributing|https://github.com/vmagnin/gtk-fortran/wiki#contributing-to-gtk-fortran]] | 
 [[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#licenses]]
 
 
@@ -357,11 +357,11 @@ You can then add code to manage each event of your GUI into the specified files.
 * 2021: exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
 * gtk-fortran as an fpm package: see issue [[https://github.com/vmagnin/gtk-fortran/issues/229]].
 
-# How can I help ?
+# Contributing to gtk-fortran
+* We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially other compilers than gfortran and ifort). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug ..` and running the examples.
 * You can report issues and ask support in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) tab.
 * You can work on fixing [issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open) and make a Pull request.
 * You can write new examples or improve existing examples and make a Pull request. Note that the GTK official C examples are available in the application gtk3-demo (`gtk-3-examples` Ubuntu package), and now gtk4-demo.
-* We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers. You can post the warnings or error messages obtained when building with `cmake -D CMAKE_BUILD_TYPE=debug ..`
 * Put a link on your site to <https://github.com/vmagnin/gtk-fortran/wiki>, and include the "GUI" and "graphical user interface" keywords to improve our pagerank in search engines. And cite gtk-fortran in your papers: [![DOI](http://joss.theoj.org/papers/10.21105/joss.01109/status.svg)](https://doi.org/10.21105/joss.01109)
 
 # Licenses
