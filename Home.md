@@ -201,18 +201,19 @@ Another solution is to use MSYS2-MINGW64:
 * Install the following packages via MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk3` (or gtk4)
+  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4` (or gtk3)
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start MSYS2-MINGW64 shell.
 * Install gtk-fortran either by downloading and extracting the .tar.gz:
-  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk3.tar.gz`
-  * `$ tar -xvzf gtk3.tar.gz`
+  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk4.tar.gz`
+  * `$ tar -xvzf gtk4.tar.gz`
+  * `$ cd gtk-fortran-gtk4`
 * Or using git:
   * `$ mkdir .ssh`
   * Copy your key `id_rsa` in the `.ssh` directory.
   * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
-* `$ cd gtk-fortran-gtk3`
+  * `$ cd gtk-fortran`
 * `$ mkdir build && cd build`
 * Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
 * `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
