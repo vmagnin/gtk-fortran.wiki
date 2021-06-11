@@ -2,6 +2,7 @@ If you really do not want to install CMake, you can alternatively use the `src/a
 
 And if you know which gtk-fortran files are needed, you can also simply compile and run each example as follow, from the `src/ directory`:
 ```bash
-$ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90 ../examples/julia_pixbuf.f90 `pkg-config --cflags --libs gtk+-3.0`
+$ gfortran glib-auto.f90 cairo-auto.f90 gdk-auto.f90 gdk-pixbuf-auto.f90 gtk.f90 ../examples/julia_pixbuf.f90 $(pkg-config --cflags --libs gtk+-3.0)
 $ ./a.out
 ```
+For GTK 4, it's `--libs gtk4`
