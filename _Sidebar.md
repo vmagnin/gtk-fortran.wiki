@@ -1,5 +1,5 @@
 ### [[Home]]
-### [[Tutorials & how-to]]
+### [[Tutorials & how-to|Tutorials]]
 ### [[Supplementary routines]]
 ### [[gtk_hl: a high level interface for gtk fortran]]
 * [[Highlevel api]]
