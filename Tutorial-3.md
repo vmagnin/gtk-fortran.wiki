@@ -1,4 +1,4 @@
-# Tutorial 3: with or without GUI
+# How to write a program also usable without GUI
 
 This tutorial is available in the https://github.com/vmagnin/gtk-fortran-extra repository. See its `README.md` file.
 

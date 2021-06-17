@@ -1,4 +1,4 @@
-# Tutorial 1: my first gtk-fortran application
+# My first gtk-fortran application
 
 At the end of this tutorial, you will know how to write a GTK application with a window, some widgets and how to draw a bitmap image.
 

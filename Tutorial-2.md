@@ -1,4 +1,4 @@
-# Tutorial 2: drawing an image in a PNG file (without GUI)
+# Drawing an image in a PNG file (without GUI)
 
 Maybe you are frightened to use gtk-fortran because building a GUI is not so easy, or you don't really need it. But you can also make computer graphics in Fortran without any GUI, using the GdkPixbuf library included in GTK.
 
