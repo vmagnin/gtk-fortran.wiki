@@ -1,6 +1,6 @@
-Having built and installed gtk-fortran following the wiki instructions, you know need tutorials to learn programming with gtk-fortran.
+Having built and installed gtk-fortran following the wiki instructions, you know need tutorials and how-to to learn programming with gtk-fortran.
 
-# Our tutorials
+# Our tutorials & how-to
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 * Being familiar with the C language is not compulsory but having some knowledge of the C types and especially C pointers and functions prototypes will help you understanding the GTK documentation and the gtk-fortran programming.
 * Those tutorials are for GTK 3, but the GTK 4 modifications are also given.
 
-## Tutorials list
+## Tutorials & how-to list
 
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will learn to create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
