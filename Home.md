@@ -329,27 +329,6 @@ To help you, the `usemodules.pl` perl script can scan your Fortran source files 
 $ perl usemodules.pl --help
 ```
 
-## Using Glade and gtkf-sketcher
-
-The gtk-fortran code sketcher `gtkf-sketcher` aims to be a tool for [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) and is inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html). It can be used to generate/update Fortran source code for an existing Glade3 GUI-XML file via gtk-fortran to implement cross-platform GUI widgets.
-
-The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
-
-This is a very basic manual for gtkf-sketcher:
-
-- go into the `gtk-fortran/build/sketcher/` directory and run `./gtkf-sketcher`
-- From its _File>Open_ menu, load the `example.glade` file available in the same directory (do not choose the `gtkf-sketcher.glade` which is the file used to build the GUI of gtkf-sketcher itself!).
-- In the _Info_ tab, the content of the `example.glade` file is analyzed.
-- Keep the default options available in the _Options_ tab and go directly to the _Output_ tab.
-- Click on the _Write Files_ button.
-- In the terminal, go inside the `gtk-fortran/build/sketcher/example` directory where gtkf-sketcher has generated the Fortran files of the example application.
-- Compile and execute the example application: 
-```bash
-$ gfortran example.f90 -o example $(pkg-config --cflags --libs gtk-3-fortran)
-$ ./example
-```
-You can then add code to manage each event of your GUI into the specified files.
-
 # Roadmap
 
 * 2021: improving the documentation and writing tutorials.
