@@ -17,6 +17,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 * [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI.
+* [[How to use fpm to build a gtk-fortran project|Tutorial 5]].
 
 # More resources for learning gtk-fortran
 

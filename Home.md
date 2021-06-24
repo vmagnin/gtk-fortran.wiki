@@ -39,6 +39,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2021-06-24: new How-to are available in the tutorials section.
 * 2021-06-03: a new repository https://github.com/vmagnin/gtk-fortran-extra offers more examples (under MIT license) demonstrating how you can obtain an application that can be built with or without its GUI.
 * 2021-04-29: the main branch is now gtk4.
 * 2021-04-28: **release of gtk-fortran 4.0** and gtk-fortran 3.24.28, respectively in the gtk4 and gtk3 branches. Starting with the 4.0 release, gtk-fortran will follow a classical semantic versioning: **gtk-fortran 4.0 is based on GTK 4.2 and GLib 2.68.** gtk-fortran 3.24.28 is based on GTK 3.24.28 and GLib 2.68.
