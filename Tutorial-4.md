@@ -1,8 +1,8 @@
-## How-to use Glade3 and gtkf-sketcher
+# How-to use Glade3 and gtkf-sketcher
 
 **This how-to is for GTK 3 only, Glade being not yet ported to GTK 4 and our gtkf-sketcher being not (yet?) fully ported to GTK 4.**
 
-### The GtkBuilder API
+## The GtkBuilder API
 
 You have three solutions to create a GUI with gtk-fortran:
 
@@ -12,7 +12,7 @@ You have three solutions to create a GUI with gtk-fortran:
 
 Using GtkBuilder maybe be useful if you use many widgets in your API.
 
-### The gtk-fortran code sketcher
+## The gtk-fortran code sketcher
 
 `gtkf-sketcher` aims to be a tool for [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) and is inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html). It can be used to generate/update Fortran source code for an existing Glade3 GUI-XML file via gtk-fortran to implement cross-platform GUI widgets.
 
