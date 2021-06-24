@@ -9,7 +9,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 * You need a text editor and a terminal.
 * You need to be familiar with Fortran basics. If you are not, the Fortran-lang community offers good tutorials: https://fortran-lang.org/learn/
 * Being familiar with the C language is not compulsory but having some knowledge of the C types and especially C pointers and functions prototypes will help you understanding the GTK documentation and the gtk-fortran programming.
-* Those tutorials are for GTK 3, but the GTK 4 modifications are also given.
+* Some tutorials are for GTK 3, but with the GTK 4 modifications given. Others are directly based on GTK 4.
 
 ## Tutorials & how-to list
 
