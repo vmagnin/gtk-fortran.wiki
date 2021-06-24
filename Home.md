@@ -46,12 +46,8 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 2021-04-04: new [[How gtk-fortran is generated]] documentation page.
 * 2021-04-04: [cairo-fortran](https://github.com/brocolis/cairo-fortran) is a derived project by Brocolis for people only interested in using the Cairo library.
 * 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
-* 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
-* 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
 * 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
-* 2020-05-26: added the `pixbuf_without_gui.f90` example which creates a PNG file without using any GTK window.
-
 
 [[Older news]]
 
