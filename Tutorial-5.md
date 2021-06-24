@@ -11,14 +11,14 @@ https://github.com/vmagnin/gtkzero_fpm
 
 ## Creating the fpm project
 
-An hello world project if first created by:
+An hello world project is first created by:
 
 ```bash
 $ fpm new gtkzero_fpm
 $ cd gtkzero_fpm
 ```
 
-The `gtkzero_gapp.f90` is just composed of the main Fortran program and a module named `handlers`. In the *fpm* version, we put the main program into the `app/main.f90` file and the module into `src/handlers.f90` (the file must have the name of the module).
+The `gtkzero_gapp.f90` file is just composed of the main Fortran program and a module named `handlers`. In the *fpm* version, we put the main program into the `app/main.f90` file and the module into `src/handlers.f90` (the file must have the name of the module).
 
 The tree of the project is:
 
@@ -102,4 +102,4 @@ link = [
   "gtk-4-fortran",
 ]
 ```
-* For the moment, gtk-fortran itself can not be build using *fpm*, or used as an *fpm* dependency. See the discussion https://github.com/vmagnin/gtk-fortran/discussions/246
+* For the moment, gtk-fortran itself can not be built using *fpm*, or used as a *fpm* dependency. See https://github.com/vmagnin/gtk-fortran/discussions/246
