@@ -102,4 +102,5 @@ link = [
   "gtk-4-fortran",
 ]
 ```
+* *fpm* is still in alpha stage and could bring better support of `pkg-config` in the future. This how-to will be updated in consequence.
 * For the moment, gtk-fortran itself can not be built using *fpm*, or used as a *fpm* dependency. See https://github.com/vmagnin/gtk-fortran/discussions/246
