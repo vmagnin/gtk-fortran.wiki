@@ -31,8 +31,7 @@ If you want to draw progressively a picture pixel by pixel during a scientific c
 
 ## Some external docs about gtk-fortran
 * [Programming in Modern Fortran](https://cyber.dabamos.de/programming/modernfortran/gtk.html) - A HyperText-based introduction to programming in Fortran 2003, 2008, and 2018 on Unix. In the "User Interfaces, Graphics, and Plotting" chapter, you will find gtk-fortran.
-* [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/)
-* [Fortran Tools - Chapter 16: GTK](http://www.fortran.com/Fortran_Tools.pdf): this document edited by _The Fortran Company_ contains a chapter about programming GTK GUIs using the gtk-fortran High Level interface and shows how to use Glade & GTKBuilder to design a GUI.
+* [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/).
 
 # GTK resources
 
@@ -72,10 +71,7 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * David Ashley, Andrew Krause, [Foundations of PyGTK Development - GUI Creation with Python](https://www.apress.com/gp/book/9781484241783), _Apress_, 2019, ISBN-13: 978-1-4842-4178-3, 563pp, $34.31. You can download the Python examples [here](https://github.com/Apress/foundations-of-pygtk-development). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=_QyBDwAAQBAJ&printsec=frontcover&dq=Foundations+of+PyGTK+Development&hl=fr&sa=X&ved=0ahUKEwiUrfzandHnAhVIz4UKHY3uBMUQ6AEIKTAA).
 
 ## GTK links
-* GTK 3 documentation: 
-    * [Getting Started with GTK+](https://developer.gnome.org/gtk3/stable/gtk-getting-started.html)
-    * [Migrating from previous versions of GTK](http://developer.gnome.org/gtk3/stable/migrating.html)
-    * [GTK 3 Reference Manual](http://developer.gnome.org/gtk3/stable/)
+* [GTK 3 documentation](https://docs.gtk.org/gtk3/)
 * GTK 4 documentation:
     * [All GTK libraries](https://docs.gtk.org/)
     * [GTK 4 itself](https://docs.gtk.org/gtk4/)
@@ -88,7 +84,7 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/), to get help about GTK.
 * [The GTK official blog](https://blog.gtk.org/).
 * [The GTK Project](http://www.gtk.org/)
-* Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/stable/).
+* Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer-old.gnome.org/hig/stable/).
 
 ## French ressources - Liens sur GTK ou Fortran en Français
 * [Forum GTK de developpez.com](http://www.developpez.net/forums/f377/general-developpement/programmation-linux/gtk/gtkp/)
