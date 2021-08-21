@@ -79,7 +79,6 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
     * In a terminal you can also launch the `gtk4-widget-factory` application to see and try all the GTK widgets, in three tabs.
 * Drawing with GTK:
     * [Cairo documentation](http://cairographics.org/documentation/)
-    * [The Cairo graphics tutorial](http://zetcode.com/tutorials/cairographicstutorial/) in C language.
     * [Gdk-pixbuf](https://docs.gtk.org/gdk-pixbuf/)
 * [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/), to get help about GTK.
 * [The GTK official blog](https://blog.gtk.org/).
