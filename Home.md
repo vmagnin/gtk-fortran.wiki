@@ -329,10 +329,10 @@ $ perl usemodules.pl --help
 
 # Roadmap
 
-* 2021: improving the documentation and writing tutorials.
-* 2021: updating the HL documentation for GTK 4.
-* 2021: exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
-* 2021: exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
+* Improving the documentation and writing tutorials.
+* Updating the HL documentation for GTK 4.
+* Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
+* Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
 * gtk-fortran as an fpm package: see issue [[https://github.com/vmagnin/gtk-fortran/issues/229]].
 
 # Contributing to gtk-fortran
