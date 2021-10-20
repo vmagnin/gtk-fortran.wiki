@@ -227,14 +227,14 @@ See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran a
 
 ## FreeBSD
 
-Tested in FreeBSD 12.1:
-`# pkg install git cmake pkgconf gcc9 gtk3`
+`# pkg install git cmake pkgconf gcc11 gtk3`
+(or `gtk4`)
 
 After cloning the gtk-fortran directory:
 ```bash
 $ cd gtk-fortran
 $ mkdir build && cd build
-$ cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran9" ..
+$ cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran11" ..
 $ make
 $ cd examples
 $ ./gtkhello
@@ -243,12 +243,12 @@ For parallel building use `make -j N` or `make --jobs N` where N is the number o
 
 The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`:
 ```bash
-$ export LD_PRELOAD=/usr/local/lib/gcc8/libgcc_s.so.1
+$ export LD_PRELOAD=/usr/local/lib/gcc11/libgcc_s.so.1
 ```
 
 FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from source using CMake:
 ```bash
-$ export FC=/usr/local/bin/gfortran9
+$ export FC=/usr/local/bin/gfortran11
 $ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myPLplot ../plplot-5.15.0
 $ make
 $ sudo make install
