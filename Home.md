@@ -39,6 +39,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2021-11-13: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/unknown_pleasures) has been added in the gtk-fortran-extra repository (MIT license). It is a Fortran generator of figures similar to the iconic Joy Division's _Unknown Pleasures_ cover (CP 1919 pulsar signal), using the Cairo library.
 * 2021-10-22: **release of gtk-fortran 4.1, based on GTK 4.4.0 and GLib 2.70.0.**
 * 2021-09-08: release of gtk-fortran 3.24.30, based on GTK 3.24.30 and GLib 2.68.4. The main change is that interfaces now use the `import ::` statement for ISO_C_BINDING types.
 * 2021-06-24: new How-to are available in the tutorials section.
