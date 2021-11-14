@@ -9,9 +9,9 @@ GtkButton example (Windows 7, GTK+ 2.16) - [gtkhello2.f90](https://github.com/vm
 
 [[gtkhello2.png]] 
 ***
-Cairo vectorial drawing example (Ubuntu 10.10, GTK+ 2.22) - [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk2/examples/cairo-basics.f90):
+Cairo vectorial drawing example (Ubuntu 21.10, GTK 4.4.0) in the [gkt-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra/tree/main/unknown_pleasures) repository:
 
-[[cairo-basics-gtk-fortran.png]]
+[[https://github.com/vmagnin/gtk-fortran-extra/blob/main/screenshots/unknown_pleasures.png]]
 ***
 Notebooks example (Ubuntu 10.10, GTK+ 2.22) - [notebooks.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk2/examples/notebooks.f90):
 
