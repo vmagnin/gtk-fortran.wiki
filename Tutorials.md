@@ -16,7 +16,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will learn to create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 * [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
-* [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI.
+* [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
 * [[How to use fpm to build a gtk-fortran project|Tutorial 5]].
 
 # More resources for learning gtk-fortran
@@ -84,6 +84,7 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 * [The GTK official blog](https://blog.gtk.org/).
 * [The GTK Project](http://www.gtk.org/)
 * Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer-old.gnome.org/hig/stable/).
+* [Cambalache](https://blogs.gnome.org/xjuan/), the new RAD tool for GTK 4 is under active development.
 
 ## French ressources - Liens sur GTK ou Fortran en Français
 * [Forum GTK de developpez.com](https://www.developpez.net/forums/f336/c-cpp/bibliotheques/gtkp/)
