@@ -39,13 +39,13 @@ The recommended way to create a GTK application is to use the GtkApplication cla
 
   app = gtk_application_new("gtk-fortran.my_first_gtk_app"//c_null_char, &
                           & G_APPLICATION_FLAGS_NONE)
-  status = g_application_run(app, 0_c_int, c_null_ptr)
+  status = g_application_run(app, 0_c_int, [c_null_ptr])
   call g_object_unref(app)
 ```
 
 The `gtk_application_new()` function is returning a C pointer. We therefore declare our `app` variable using the `c_ptr` constant defined in the ISO_C_BINDING module. The first argument to pass is the application (unique) identifier: a string composed of alphanumerical characters containing at least one dot (see https://developer.gnome.org/gio/stable/GApplication.html#g-application-id-is-valid). But Fortran strings having a defined length, contrary to C strings terminated by a null character, we must append a `c_null_char` each time we pass a Fortran string to GTK. The second argument, `G_APPLICATION_FLAGS_NONE`, is a flag (see https://developer.gnome.org/gio/stable/GApplication.html for other values).
 
-GTK is based on GLib and a GTK application is therefore a GLib application. We launch our application using the `g_application_run()` function. Here we don't manage the command line arguments: the `0_c_int, c_null_ptr` arguments are the classical `int argc, char **argv` used in C language. Calling that function means your program will enter the main loop of the GUI. That loop is idle most of the time, and waits for something to happen (an *event*). When quitting the application, the function will return the exit status in the `status` variable, whose type must be interoperable with the C `int` type.
+GTK is based on GLib and a GTK application is therefore a GLib application. We launch our application using the `g_application_run()` function. Here we don't manage the command line arguments: the `0_c_int, [c_null_ptr]` arguments are the classical `int argc, char **argv` used in C language. Calling that function means your program will enter the main loop of the GUI. That loop is idle most of the time, and waits for something to happen (an *event*). When quitting the application, the function will return the exit status in the `status` variable, whose type must be interoperable with the C `int` type.
 
 When you read the GTK documentation, be conscious that GTK is using the GLib types instead of the C types: for example, `gint` just stands for `int`, `gdouble` for `double`, etc. See https://developer.gnome.org/glib/stable/glib-Basic-Types.html
 
@@ -80,7 +80,7 @@ Nothing appears and you get a warning. It is normal because we have not yet defi
 
 ## My first window
 
-Most of the time, your GTK program will be based on a Window widget. And that window must be created when our GTK application is activated. Just before launching our application with `status = g_application_run(app, 0_c_int, c_null_ptr)`, we need to add this line in the main program:
+Most of the time, your GTK program will be based on a Window widget. And that window must be created when our GTK application is activated. Just before launching our application with `status = g_application_run(app, 0_c_int, [c_null_ptr])`, we need to add this line in the main program:
 
 ```fortran
   call g_signal_connect(app, "activate"//c_null_char, c_funloc(activate), c_null_ptr)
