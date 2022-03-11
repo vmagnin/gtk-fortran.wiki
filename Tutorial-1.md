@@ -57,7 +57,7 @@ But don't forget to declare in the `handlers` module GTK functions and constants
   use gtk, only: gtk_application_new, G_APPLICATION_FLAGS_NONE
   use g, only: g_application_run, g_object_unref
 ```
-Note that **in gtk-fortran all the enums, like G_APPLICATION_FLAGS_NONE, were placed in the `gtk` module,** whatever library they come from (so don't trust the prefix).
+Note that **in gtk-fortran all the enums, like `G_APPLICATION_FLAGS_NONE`, were placed in the `gtk` module,** whatever library they come from (so don't trust the prefix).
 
 Let's verify that the code compiles:
 
