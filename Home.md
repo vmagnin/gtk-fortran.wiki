@@ -142,9 +142,9 @@ $ ninja
 
 CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
 ```bash
-$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) ..
+$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) -D EXCLUDE_PLPLOT=true ..
 ```
-Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific. And PLplot must also have been compiled with the same compiler (else use `-D EXCLUDE_PLPLOT=true`).
+Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific. The `-D EXCLUDE_PLPLOT=true` option must be used if PLplot was not compiled with that compiler.
 
 ### Testing gtk-fortran
 
