@@ -141,7 +141,14 @@ $ ninja
 
 ### Testing gtk-fortran
 
-After building with CMake, you can use CTest to launch and test the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
+You can test gtk-fortran by running each example in the `build/examples` and `build/plplot` directories:
+
+```bash
+$ cd examples
+$ ./gtkhello
+```
+
+Or you can use CTest to launch and test all the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
 
 ```bash
 $ ctest -VV
@@ -153,7 +160,7 @@ Quickly testing that all examples launch can be done with the following options,
 $ ctest --timeout 3 -j 4 -VV
 ```
 
-Note that in that case, the tests are considered to have failed but it is because they are interrupted after 3 seconds.
+Note that in that case, the tests are considered to have all failed because they are interrupted after 3 seconds (most of the examples are using windows that should normally be closed by the user).
 
 You can use a regex to test only the matching examples, e.g. the pixbuf examples:
 
@@ -163,18 +170,11 @@ $ ctest -VV -j 4 -R pixbuf
 
 You can use the `-I` option to launch a specific example, for example `ctest -I 10` to launch the 10th example, or `ctest -I ,,5` to launch one example over five.
 
-You can also of course simply test gtk-fortran by running each example in the `build/examples` and `build/plplot` directories:
-
-```bash
-$ cd examples
-$ ./gtkhello
-```
-
 ### Compiling your own programs
 
 On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
 
-    $ gfortran my_app.f90 $(pkg-config --cflags --libs gtk-3-fortran)
+    $ gfortran my_app.f90 $(pkg-config --cflags --libs gtk-4-fortran)
 
 If you have made a default install to `/usr/local` you _may_ need to run:
     `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
@@ -184,7 +184,7 @@ if you use csh or one of its derivatives). This will depend on your distribution
 
 If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 
-    $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-3-fortran plplot plplot-fortran)
+    $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-4-fortran plplot plplot-fortran)
 
 ## Windows
 A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
