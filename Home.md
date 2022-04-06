@@ -123,8 +123,6 @@ Useful CMake variables that are specific to gtk-fortran are:
 * `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
 * `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
 
-To interactively control the build, use `ccmake` in place of `cmake`.
-
 Sometimes it can help to clean out the build directory with `$ make clean`. Removing the `CMakeCache.txt` file may help in case of error. And remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
 CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
