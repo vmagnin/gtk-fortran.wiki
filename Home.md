@@ -63,14 +63,14 @@ The project offers also some tools, tutorials and many examples to help you lear
 
 The gtk3 branch is still maintained, although the main developments are now made on the gtk4 branch. The gtk2 branch is not maintained anymore.
 
-To know which GTK and GLib versions were used to generate gtk-fortran, see the CHANGELOG.md file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
+To know which GTK and GLib versions were used to generate gtk-fortran, read the VERSIONS file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older tagged release by choosing one in the "Switch branches/tags" selection window. We create a new tagged release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
 Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
 
 ## Dependencies
 First, you need a modern Fortran compiler (Fortran 2008 standard), for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system (version>=3.7). 
 
-If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10. Note that if the PLplot package was not compiled with the Fortran compiler you use, the build will fail: for example, if you install the Ubuntu PLplot package (compiled with GCC), you can not build the PLplot examples with the Intel Fortran compiler. In that case, you will have to build PLplot from sources with the same compiler. The `.mod` files are compiler dependent.
+If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 and gtk4 branches need PLplot>=5.13. Note that if PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
@@ -87,7 +87,7 @@ or you can click in your browser on the _Code_ tab (top left), then click on the
 ## Linux
 In a Debian based distribution like Ubuntu you need:
 ```bash
-$ sudo apt install gfortran libgtk-3-dev
+$ sudo apt install gfortran libgtk-4-dev
 ```
 
 Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
@@ -111,11 +111,11 @@ $ make
 $ sudo make install
 ```
 
-For parallel building use `make -j` or `make --jobs` (except in the gtk2 branch, where the build system was not yet parallelized).
+For parallel building use `make -j` or `make --jobs`.
 
 If some examples cause a building error, you can ignore them with: `$ make -i`
 
-CMake variables are set by using `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
+CMake variables are set by using the syntax `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
 
 Useful CMake variables that are specific to gtk-fortran are:
 * `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
@@ -125,19 +125,19 @@ Useful CMake variables that are specific to gtk-fortran are:
 
 To interactively control the build, use `ccmake` in place of `cmake`.
 
-Sometimes it can help to clean out the build directory with `$ make clean`. Remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
-
-Note that you can also use `ninja` with CMake:
-```bash
-$ cmake -GNinja ..
-$ ninja
-```
+Sometimes it can help to clean out the build directory with `$ make clean`. Removing the `CMakeCache.txt` file may help in case of error. And remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
 CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
 ```bash
 $ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) -D EXCLUDE_PLPLOT=true ..
 ```
 Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific. The `-D EXCLUDE_PLPLOT=true` option must be used if PLplot was not compiled with that compiler.
+
+Note that you can also use `ninja` with CMake:
+```bash
+$ cmake -GNinja ..
+$ ninja
+```
 
 ### Testing gtk-fortran
 
