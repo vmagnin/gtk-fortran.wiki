@@ -259,8 +259,9 @@ Build gtk-fortran using the following steps (see https://github.com/vmagnin/gtk-
 ```bash
 $ brew install gcc@7
 $ ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
-$ brew install gtk+3
+$ brew install gtk4
 ```
+(or `gtk+3` for GTK 3)
 
 Then you need to build plplot so that it has been built with the same version of gfortran. The `PLD_xcairo` setting needs to be off:
 ```bash
