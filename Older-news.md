@@ -1,7 +1,12 @@
+* 2021-06-24: new How-to are available in the tutorials section.
+* 2021-04-29: the main branch is now gtk4.
+* 2021-04-04: [cairo-fortran](https://github.com/vmagnin/cairo-fortran) is a derived project by Brocolis for people only interested in using the Cairo library.
+* 2021-03-31: with the release of GTK 4.2.0, a brand new documentation site is available for GTK 4: https://docs.gtk.org/
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
 * 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around April, when GTK 4.2 will be available in Fedora.
 * 2020-12-19: GTK 4.0.0 was released. It is already available in Fedora Rawhide and is used in our gtk4-vmagnin branch: the core of gtk-fortran is ready, although there is still some bugs in the HL library, the examples and GTK 4 itself. Work in progress...
 * 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
+* 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
 * 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake:
 ```bash
 $ cmake -D CMAKE_BUILD_TYPE=debug ..
