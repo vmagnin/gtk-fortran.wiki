@@ -190,14 +190,14 @@ If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
 
 Another solution is to use MSYS2-MINGW64:
-* Download, install and update as explained on the site [MSYS2](http://www.msys2.org/) (MSYS2 don't work anymore with Windows XP)
-* Install the following packages via MSYS2-MSYS shell:
+* Download, install and update it as explained on the site [MSYS2](http://www.msys2.org/)
+* Install the following packages via the MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
   * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4` (or gtk3)
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
-* Start MSYS2-MINGW64 shell.
+* Start the MSYS2-MINGW64 shell.
 * Install gtk-fortran either by downloading and extracting the .tar.gz:
   * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk4.tar.gz`
   * `$ tar -xvzf gtk4.tar.gz`
@@ -208,9 +208,9 @@ Another solution is to use MSYS2-MINGW64:
   * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
   * `$ cd gtk-fortran`
 * `$ mkdir build && cd build`
-* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (default on msys or mingw is "NMake Makefiles")
-* `$ make -j` (in MSYS2, the building is several times slower than under Linux. `make -j` for parallel building will accelerate it).
-* Launch the examples using command line: `$ cd examples` then `$ ./gtkhello` for example.
+* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (because default on MSYS or MINGW is "NMake Makefiles")
+* `$ make -j` (in MSYS2, the building can be several times slower than under Linux. `make -j` for parallel building will accelerate it).
+* Test the examples like described in the Linux section.
 * Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses `C:\Program Files (x86)` but the spaces will cause problems with pkg-config):
 ```bash
 $ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MINGW_PREFIX
