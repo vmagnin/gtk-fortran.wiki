@@ -14,7 +14,7 @@
 
 # Introduction
 
-The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, thanks to the ISO_C_BINDING intrinsic module for interoperability between C and Fortran. It offers interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4). Some hundreds have been used in our examples: see the list of [[Tested functions]] and the [[Status]] page for more informations.
+The gtk-fortran project aims to offer scientists programming in Fortran a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. Gtk-fortran is a partial GTK / Fortran binding 100% written in Fortran, using the C interoperability features of modern Fortran. It offers interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4). Some hundreds have been used in our examples: see the list of [[Tested functions]] and the [[Status]] page for more informations.
 
 Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, hash tables, input/output...),
@@ -75,7 +75,7 @@ To know which GTK and GLib versions were used to generate gtk-fortran, see the C
 Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
 
 ## Dependencies
-First, you need a Fortran compiler with the ISO_C_BINDING module (Fortran 2003) and some Fortran 2008 functions, for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system. 
+First, you need a modern Fortran compiler (Fortran 2008 standard), for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system (version>=3.7). 
 
 If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 branch needs PLplot>=5.13 and the gtk2 branch PLplot<=5.10. Note that if the PLplot package was not compiled with the Fortran compiler you use, the build will fail: for example, if you install the Ubuntu PLplot package (compiled with GCC), you can not build the PLplot examples with the Intel Fortran compiler. In that case, you will have to build PLplot from sources with the same compiler. The `.mod` files are compiler dependent.
 
