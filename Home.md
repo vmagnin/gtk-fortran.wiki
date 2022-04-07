@@ -307,7 +307,7 @@ Concerning the names of the modules you need, you can generally just look at the
 
 ## Advices to lower compilation time
 
-gtk-fortran offering interfaces to 10000 functions, you should add to your `use` statements the `only:` option to accelerate the compilation, and list only what you need:
+gtk-fortran offering interfaces to 10000 functions, you should add to your `use` statements the `only:` option and list only what you need. The compilation will be 10 to 20 times faster!
 ```fortran
 use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, &
       & gtk_window_set_title, gtk_container_set_border_width, &
