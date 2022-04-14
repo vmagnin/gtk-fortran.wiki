@@ -283,6 +283,11 @@ You may also need:
 $ export LIBRARY_PATH=/usr/local/lib/
 ```
 
+If you have not installed PLplot, don't forget to use:
+```
+$ cmake -D EXCLUDE_PLPLOT=true ..
+```
+
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
 
 ## Uninstalling gtk-fortran
