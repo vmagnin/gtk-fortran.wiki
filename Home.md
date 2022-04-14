@@ -278,6 +278,11 @@ $ make
 $ sudo make install
 ```
 
+You may also need:
+```bash
+$ export LIBRARY_PATH=/usr/local/lib/
+```
+
 Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
 
 ## Uninstalling gtk-fortran
