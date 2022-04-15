@@ -197,7 +197,8 @@ contains
 
     ! Tell the "extcairo" driver where the context is located. This must be
     ! done AFTER the plstar or plinit call.
-
+    ! The constant is defined in plplot.h:
+    ! #define PLESC_DEVINIT    26 // alternate device initialization
     call pl_cmd(PLESC_DEVINIT, cc)
 
     ! Actual plotting code
