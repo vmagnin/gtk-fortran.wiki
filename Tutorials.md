@@ -4,7 +4,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 
 ## Prerequisites
 
-* As you have built the gtk-fortran library, we can already suppose you have a quite "recent" Fortran compiler, i.e. implementing the ISO_C_BINDING module (Fortran 2003) and some Fortran 2008 functions. In those tutorials, we will use `gfortran`. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
+* As you have built the gtk-fortran library, we can already suppose you have a modern Fortran compiler implementing the `iso_c_binding` module (Fortran 2003) and some Fortran 2008 functions. In those tutorials, we will use `gfortran`. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
 * You need `pkg-config` (or `pkgconf`) because GTK is composed of many libraries. Such a tool will make easier writing the compilation command.
 * You need a text editor and a terminal.
 * You need to be familiar with Fortran basics. If you are not, the Fortran-lang community offers good tutorials: https://fortran-lang.org/learn/
@@ -17,7 +17,7 @@ Having built and installed gtk-fortran following the wiki instructions, you know
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 * [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
-* [[How to use fpm to build a gtk-fortran project|Tutorial 5]].
+* [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
 
 # More resources for learning gtk-fortran
 
