@@ -1,4 +1,4 @@
-Having built and installed gtk-fortran following the wiki instructions, you know need tutorials and how-to to learn programming with gtk-fortran.
+Having built and installed gtk-fortran following the wiki instructions, you now need tutorials and how-to to learn programming with gtk-fortran.
 
 # Our tutorials & how-to
 
@@ -96,7 +96,7 @@ Books about GTK are rare. There is especially the Andrew Krause's book: the firs
 
 # About modern Fortran interoperability with C features
 
-You also need to have some knowledge about the interoperability with C of modern Fortran. The first of these link is a good short introduction to this subject:
+You also need to have some knowledge about the interoperability with C of modern Fortran. The first of these link is a good short introduction on this subject:
 
 * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm).
 * John Reid, [The New Features of Fortran 2003](https://wg5-fortran.org/N1601-N1650/N1648.pdf).
