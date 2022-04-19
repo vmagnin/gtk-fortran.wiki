@@ -14,13 +14,14 @@
 
 # Introduction
 
-gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding 100% written in Fortran, using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4). Some hundreds have been used in our examples: see the list of [[Tested functions]] and the [[Status]] page for more informations.
+gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding 100% written in Fortran, using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
 
 Note that gtk-fortran goes beyond programming GUI:
+
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, hash tables, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
-Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi.
+Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi. It can either be built and installed with CMake or be used as a fpm dependency.
 
 # Quick start guide video
 In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
@@ -37,6 +38,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
+* 2022-04-19 : gtk-fortran 4.2 will soon be released.
 * 2021-11-13: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/unknown_pleasures) has been added in the gtk-fortran-extra repository (MIT license). It is a Fortran generator of figures similar to the iconic Joy Division's _Unknown Pleasures_ cover (CP 1919 pulsar signal), using the Cairo library.
 * 2021-10-22: **release of gtk-fortran 4.1, based on GTK 4.4.0 and GLib 2.70.0.**
 * 2021-09-08: release of gtk-fortran 3.24.30, based on GTK 3.24.30 and GLib 2.68.4. The main change is that interfaces now use the `import ::` statement for ISO_C_BINDING types.
@@ -50,6 +52,7 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 # gtk-fortran architecture
 
 gtk-fortran is a three-stage rocket:
+
 * I use the `src/cfwrapper/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. See the [[How gtk-fortran is generated]] page for more details.
 * The `src/gtk.f90` and the `src/*-auto.f90` files constitute the sources of the gtk-fortran interface. You can use all their functions to create your graphical user interface in your own program.
 * But you can also decide to use the gtk_hl high level interface for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
@@ -68,9 +71,13 @@ To know which GTK and GLib versions were used to generate gtk-fortran, read the 
 Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
 
 ## Dependencies
-First, you need a modern Fortran compiler (Fortran 2008 standard), for example gfortran which is mainly used to develop gtk-fortran. You also need the GTK development files and the CMake building system (version>=3.7). 
+You need:
 
-If you want to build the PLplot examples, you need the PLplot development files and the PLplot Cairo driver. Note that the gtk3 and gtk4 branches need PLplot>=5.13. Note that if PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
+* a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran,
+* the GTK development files,
+* a build system: either CMake (version>=3.7) to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) to use gtk-fortran as a dependency. 
+
+If you want to build the PLplot examples, you need the PLplot development files (PLplot>=5.13) and the PLplot Cairo driver. If PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 
 ## Downloading gtk-fortran
 If you have a github account, you can simply clone the repository using git:
@@ -83,6 +90,22 @@ else you can use git with https:
 
 or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
+If you don't want to build and install the whole gtk-fortran project with CMake, you can just use gtk-fortran as a fpm dependency by putting in the `fpm.toml` manifest of your project the local path to gtk-fortran:
+
+```toml
+[dependencies]
+gtk-fortran = { path = "../gtk-fortran" }
+```
+
+Your project can then be built and run very simply:
+
+```bash
+$ fpm run
+```
+
+See the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5) for more information.
+
+But first, you will of course need to install the GTK development files, as stated in the next section. 
 
 ## Linux
 In a Debian based distribution like Ubuntu you need:
@@ -188,6 +211,7 @@ If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
 
 Another solution is to use MSYS2-MINGW64:
+
 * Download, install and update it as explained on the site [MSYS2](http://www.msys2.org/)
 * Install the following packages via the MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
@@ -253,9 +277,9 @@ $ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake -D CMAKE_BUILD_TYPE
 ```
 
 ## macOS
-Build gtk-fortran using the following steps (see https://github.com/vmagnin/gtk-fortran/issues/154):
+Build gtk-fortran using the following steps (see https://github.com/vmagnin/gtk-fortran/issues/154) where you will adapt the `ln` command to you gcc version:
 ```bash
-$ brew install gcc@7
+$ brew install gcc
 $ ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
 $ brew install gtk4
 ```
@@ -333,11 +357,9 @@ $ perl usemodules.pl --help
 
 # Roadmap
 
-* Improving the documentation and writing tutorials.
 * Updating the HL documentation for GTK 4.
-* Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
 * Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
-* gtk-fortran as an fpm package: see issue [[https://github.com/vmagnin/gtk-fortran/issues/229]].
+* Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
 
 # Contributing to gtk-fortran
 * We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially compilers other than gfortran and Intel ifort/ifx). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug ..` and running the examples.
