@@ -1,6 +1,6 @@
 # The Fortran Package Manager fpm
 
-gtk-fortran (>=4.2) can be used as a [fpm](https://github.com/fortran-lang/fpm) dependency. See the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5). **This is the easiest way to discover gtk-fortran.**
+gtk-fortran (>=4.2) can be used as a [fpm](https://fpm.fortran-lang.org/en/index.html) dependency. See the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5). **This is the easiest way to discover gtk-fortran.**
 
 # The `alt_build_test.sh` script
 

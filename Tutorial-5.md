@@ -7,7 +7,7 @@ https://github.com/vmagnin/gtkzero_fpm
 ## Prerequisites
 
 * gtk-fortran >= 4.2.
-* The Fortran Package Manager [fpm](https://github.com/fortran-lang/fpm).
+* The Fortran Package Manager [fpm](https://fpm.fortran-lang.org/en/index.html).
 * GTK 4 and its development files.
 * The git version control system.
 
