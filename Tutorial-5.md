@@ -65,3 +65,19 @@ If you have several projects using gtk-fortran, it would be a better solution to
 [dependencies]
 gtk-fortran = { path = "../gtk-fortran" }
 ```
+
+## How to use PLplot?
+
+If your fpm project also uses the PLplot features of gtk-fortran, you need to add in the `fpm.toml` manifest:
+
+```toml
+[build]
+link = ["plplot", "plplotfortran"]
+external-modules = ["plplot"]
+```
+
+and you will build and run it with:
+
+```bash
+$  fpm run --flag '$(pkg-config --cflags --libs plplot plplot-fortran)'
+```
