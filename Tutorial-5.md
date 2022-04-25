@@ -59,7 +59,7 @@ That's all folks!
 
 ## A local fpm dependency
 
-If you have several projects using gtk-fortran, it would be a better solution to clone the gtk-fortran repository alongside your projects and replace in their `fpm.toml` manifest the git dependency by the local path to gtk-fortran:
+If you have several projects using gtk-fortran, it would be a better solution to clone the gtk-fortran repository alongside your projects and replace in their `fpm.toml` manifests the git dependency by the local path to gtk-fortran:
 
 ```toml
 [dependencies]
