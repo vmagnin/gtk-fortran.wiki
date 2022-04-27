@@ -15,7 +15,7 @@ A lot of great tools, most of them free software, are used in this project:
 * [fpm](https://fpm.fortran-lang.org/), the Fortran Package Manager.
 * [PLplot](http://plplot.sourceforge.net/).
 * [VirtualBox](https://www.virtualbox.org/) with [OSBoxes](https://www.osboxes.org/) virtual machines. 
-* [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/), [FreeBSD](https://www.freebsd.org/)...
+* [Linux Ubuntu](http://www.ubuntulinux.org/), [Fedora](http://fedoraproject.org/), [FreeBSD](https://www.freebsd.org/)...
 * [MSYS2](http://www.msys2.org/) and Windows, macOS.
 * [Meld](http://meld.sourceforge.net/): a visual diff and merge tool.
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
