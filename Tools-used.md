@@ -16,7 +16,7 @@ A lot of great tools, most of them free software, are used in this project:
 * [PLplot](http://plplot.sourceforge.net/).
 * [VirtualBox](https://www.virtualbox.org/) with [OSBoxes](https://www.osboxes.org/) virtual machines. 
 * [Linux Ubuntu](http://www.ubuntulinux.org/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/), [Arch Linux](https://www.archlinux.org/), [Pardus](http://www.pardus.org.tr/), [FreeBSD](https://www.freebsd.org/)...
-* [MSYS2](http://www.msys2.org/) and Windows.
+* [MSYS2](http://www.msys2.org/) and Windows, macOS.
 * [Meld](http://meld.sourceforge.net/): a visual diff and merge tool.
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
 * The video tutorial was made using [recordMyDesktop](http://recordmydesktop.sourceforge.net/about.php), [Kdenlive](https://kdenlive.org/) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) with a [MBROLA](http://espeak.sourceforge.net/mbrola.html) voice.
