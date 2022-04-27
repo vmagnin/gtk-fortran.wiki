@@ -3,7 +3,7 @@
 A lot of great tools, most of them free software, are used in this project:  
 
 * [GTK](http://www.gtk.org/) of course...
-* [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/).
+* The compiler [GNU Fortran (gfortran)](http://gcc.gnu.org/fortran/) and the [Intel® Fortran Compiler (ifx)](https://www.intel.com/content/www/us/en/developer/articles/technical/fortran-language-and-openmp-features-in-ifx.html).
 * Scripting languages: [Python](http://www.python.org/), [Perl](http://www.perl.org/), [GNU Bash](https://www.gnu.org/software/bash/).
     * To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/). See also the [Pythex](https://pythex.org/) online Python regular expression editor.
     * Code checkers: [Pylint](https://www.pylint.org/), [ShellCheck](https://www.shellcheck.net/).
