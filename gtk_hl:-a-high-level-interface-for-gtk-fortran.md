@@ -106,7 +106,7 @@ Character (`gchar` or `guchar`) arguments are not seen by C in at all the same w
 
 If a function or subroutine is to be passed as an argument (e.g. a signal callback routine) then it must be defined with the `bind(c)` attribute, and it is passed as `c_funloc(procedure)`.
 
-When a high-level routine provides an argument to set a signal handler, the argument name is just the signal name with hyphens (`-`) replaced with underscores (`_`). The user data argument is simply `data` if only a single signal is handled, and `data_`*&lt;signal name&gt;* when several are present.
+When a high-level routine provides an argument to set a signal handler, the argument name is just the signal name with hyphens (`-`) replaced with underscores (`_`). The user data argument is simply `data` if only a single signal is handled, and `data_<signal name>` when several are present.
 
 ### Callbacks
 
@@ -160,7 +160,7 @@ There is a separate high level drawing interface `gtk_draw_hl` that provides a b
 
 in your program. If you want to do more than very basic event processing you will also need `gdk_events`.
 
-If the [`plplot`](http://plplot.sourceforge.net/index.php) libraries are installed with Fortran support, then an integration module is provided to allow them to draw to a GTK drawing area. See [[Plplot integration]].
+If the [PLplot](http://plplot.sourceforge.net/index.php) library is installed with Fortran support, then an integration module is provided to allow it to draw to a GTK drawing area. See [[Plplot integration]].
 
 ## Routines
 
