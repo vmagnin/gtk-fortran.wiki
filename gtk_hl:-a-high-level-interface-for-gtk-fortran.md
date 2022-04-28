@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes a higher-level interface to the gtk-fortran package. The aim of this module to to make the development of widget interfaces somewhat less intimidating to the typical scientific programmer. The two main drivers of this have been: the widget routines in IDL ([Interactive Data Language](https://www.ittvis.com/idl/)) which allow the development of complex GUIs with a much simpler interface than that in plain GTK; and the Pilib project (web site now defunct) which was an earlier attempt to build a widget toolkit for Fortran but which is now essentially defunct.
+This document describes a higher-level interface to the gtk-fortran package. The aim of this module to to make the development of widget interfaces somewhat less intimidating to the typical scientific programmer. The two main drivers of this have been: the widget routines in IDL ([Interactive Data Language](https://www.ittvis.com/idl/)) which allow the development of complex GUIs with a much simpler interface than that in plain GTK; and the [Pilib project](https://sourceforge.net/projects/pilib/) which was an earlier attempt to build a widget toolkit for Fortran but is now defunct since 2008.
 
 The intent is not to replace the lower-level GTK calls, but to supplement them by bundled routines that allow widget elements to be constructed in fewer lines of code. The majority of the routines provided are constructors, however when setting or getting values involves multiple calls, then such routines are also provided.
 
@@ -11,34 +11,30 @@ The following simple example shows the comparison between the standard interface
 **Standard:**
 
 ```fortran
-abut = gtk_button_new_with_label("Apply"//cnull)
-call g_signal_connect(abut, "clicked", c_funloc(run_it), &
-     & NULL)
-call gtk_widget_set_tooltip_text(abut, "Run the analysis"//cnull)
+abut = gtk_button_new_with_label("Apply"//c_null_char)
+call g_signal_connect(abut, "clicked", c_funloc(run_it), c_null_ptr)
+call gtk_widget_set_tooltip_text(abut, "Run the analysis"//c_null_char)
 call gtk_widget_set_sensitive(abut, FALSE)
 ```
 
 **High Level:**
 
 ```fortran
-abut = hl_gtk_button_new("Apply"//cnull, sensitive=FALSE, &
-   & clicked=c_funloc(run_it), tooltip="Run the analysis"//cnull)
+abut = hl_gtk_button_new("Apply"//c_null_char, sensitive=FALSE, &
+   & clicked=c_funloc(run_it), tooltip="Run the analysis"//c_null_char)
 ```
 
 While this example only reduces four calls to one, in other cases (particularly where the GtkTreeView is involved) many tens of lines may be saved.
 
 It will be seen that this interface makes heavy use of Fortran's optional argument system to allow the user to set those properties he needs while letting others take their default values without having to pass large numbers of unnecessary dummy values.
 
-## Usage
-
 ## Requirements
 
-The `gtk_hl` interface depends on the low-level gtk-fortran interfaces and on GTK (currently it's being developed against version 2.24 and 3.4). While there may be differences between the low-level calls between GTK versions 2 and 3, these should be papered-over by the high level interface.
+The `gtk_hl` interface depends on the low-level gtk-fortran interfaces and on GTK. While there may be differences between the low-level calls between GTK major versions, these should be papered-over by the high level interface.
 
 ## Including gtk_hl in your program
 
-
-To use the high level interface in your program, it is necessary to include the `gtk_hl` module in your code. Note that because this already includes `gtk_sup` and `iso_c_binding` you do not need to include them explicitly, doing so will only slow down compilation. The example below shows the essential elements to make `gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code. The `gtk-2-fortran-modscan` or `gtk-3-fortran-modscan` command can be used to scan the code, or it may be easier just to try compiling and linking and add the missing definitions as the compiler finds them (depends on the size of the code).
+To use the high level interface in your program, it is necessary to include the `gtk_hl` module in your code. Note that because this already includes `gtk_sup` and `iso_c_binding` you do not need to include them explicitly. The example below shows the essential elements to make `gtk_hl` available. Because it only includes those items from `gtk` that it needs internally, you will still need to include the relevant items from `gtk` in your code. The `gtk-?-fortran-modscan` command (where ? is the GTK major version) can be used to scan the code, or it may be easier just to try compiling and linking and add the missing definitions as the compiler finds them (depends on the size of the code).
 
 ```fortran
 module handlers
@@ -96,11 +92,11 @@ Real variables are declared as either `real(kind=c_double)` for `gdouble` argume
 
 ### Booleans
 
-The boolean type used by GTK (`gboolean`) is **NOT** the same thing as a C `bool` type, therefore any boolean variable should be declared as `integer(kind=c_int)` but only be given the pre-defined values `TRUE` or `FALSE`. Fortran logical types should not be used.
+The boolean type used by GTK (`gboolean`) is **NOT** the same thing as a C `bool` type, therefore any boolean variable should be declared as `integer(kind=c_int)` but only be given the pre-defined values `TRUE` or `FALSE`. **Fortran logical types should not be used.**
 
 ### Strings
 
-Character strings are handled in very different ways in Fortran and C. In C, they are just an array of characters terminated by a null character, in Fortran a length value is passed as well and there is no terminator. If a character constant is passed to a routine it should be written as `"I am a compatible string"//CNULL`, and a character variable should be passed as `trim(string)//CNULL`. String arguments to handler routines should be declared as `character(kind=c_char),    dimension(*)`. A normal character variable passed to a dummy argument with the C-compatible form is accepted by the interface-matching rules, but it will confuse the selection of overloaded names (at least in `gfortran`), for this reason character arguments to overloaded routines are declared in the "Fortran" way. Character arrays, are declared internally in the _Fortran_ way, and the high-level interface routines handle the conversions.
+Character strings are handled in very different ways in Fortran and C. In C, they are just an array of characters terminated by a null character, in Fortran a length value is passed as well and there is no terminator. If a character constant is passed to a routine it should be written as `"I am a compatible string"//c_null_char`, and a character variable should be passed as `trim(string)//c_null_char`. String arguments to handler routines should be declared as `character(kind=c_char),    dimension(*)`. A normal character variable passed to a dummy argument with the C-compatible form is accepted by the interface-matching rules, but it will confuse the selection of overloaded names (at least in `gfortran`), for this reason character arguments to overloaded routines are declared in the "Fortran" way. Character arrays, are declared internally in the _Fortran_ way, and the high-level interface routines handle the conversions.
 
 ### Characters
 
@@ -114,7 +110,7 @@ When a high-level routine provides an argument to set a signal handler, the argu
 
 ### Callbacks
 
-Callback routines (also known as signal handlers or event handlers) are called when an action is performed on a widget (e.g. clicking a button). They are usually (though not always) subroutines (details of all signals and their requirements can be found in the [GTK documentation](https://docs.gtk.org/).
+*Callback routines* (also known as *signal handlers* or *event handlers*) are called when an action is performed on a widget (e.g. clicking a button). They are usually (though not always) subroutines (details of all signals and their requirements can be found in the [GTK documentation](https://docs.gtk.org/)).
 
 Generally callbacks fall into 2 categories:
 
@@ -143,9 +139,9 @@ The `gdata` argument is the data that was passed when the signal was attached, i
 
 Note that you don't need to re-attach the Fortran values in any way after manipulating them.
 
-#### Gdk Events
+#### GDK Events
 
-Signals passed from the Gdk drawing system (including GdkPixbuf and Cairo) have associated event structures which are passed as a second argument to the callback, so the declaration becomes:
+Signals passed from the GDK drawing system (including GdkPixbuf and Cairo) have associated event structures which are passed as a second argument to the callback, so the declaration becomes:
 
 ```fortran
   subroutine my_event_handler(widget, event, gdata) bind(c)
@@ -164,7 +160,7 @@ There is a separate high level drawing interface `gtk_draw_hl` that provides a b
 
 in your program. If you want to do more than very basic event processing you will also need `gdk_events`.
 
-If the [`plplot`](http://plplot.sourceforge.net/index.php) libraries are installed with Fortran95 support, then an integration module is provided to allow them to draw to a gtk drawing surface. [[Plplot integration]].
+If the [`plplot`](http://plplot.sourceforge.net/index.php) libraries are installed with Fortran support, then an integration module is provided to allow them to draw to a GTK drawing area. See [[Plplot integration]].
 
 ## Routines
 
@@ -173,4 +169,3 @@ The interfaces to the individual routines are listed on the [[Highlevel-API]] pa
 The supplemental routines and definitions are described in the [[Supplementary routines]] page.
 
 The high level drawing interface is described in the [[High level drawing api]] page.
-		
