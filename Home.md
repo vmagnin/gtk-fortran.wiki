@@ -14,7 +14,7 @@
 
 # Introduction
 
-gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding 100% written in Fortran, using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
+gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
 
 Note that gtk-fortran goes beyond programming GUI:
 
@@ -23,11 +23,7 @@ Note that gtk-fortran goes beyond programming GUI:
 
 Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi. It can either be built and installed with CMake or be used as a fpm dependency.
 
-# Quick start guide video
-In this video, you will see how to install and build gtk-fortran and its examples in five minutes:
-[![gtk-fortran video tutorial](https://github.com/vmagnin/gtk-fortran/blob/gtk3/screenshots/Screenshot_video_tutorial.png)](https://www.youtube.com/watch?v=2da95SDUs9I)
-
-You will find some [[screenshots]] on the wiki and more in the screenshots directory. You can also watch this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs), or this [video under Windows](https://www.youtube.com/watch?v=WWY3SiVq3V8) posted by gtk-fortran users. You can also have a look at the list of [[Projects using gtk-fortran]].
+You will find some [[screenshots]] on the wiki and more in the `screenshots` directory. You can also watch this [gtk-fortran Quick start guide video](https://www.youtube.com/watch?v=2da95SDUs9I), this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs), or this [video under Windows](https://www.youtube.com/watch?v=WWY3SiVq3V8) posted by gtk-fortran users.
 
 ## Citing gtk-fortran
 gtk-fortran is entirely free (as in _free beer_ and _freedom_), but you can acknowledge the use of gtk-fortran by citing the following publication:
@@ -38,7 +34,8 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 
 
 # News
-* 2022-04-24 : **release of gtk-fortran 4.2.1, with interfaces to GTK 4.6.2 and GLib 2.72.1. Can now be used as a fpm dependency** (see [Tutorial 5](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5)). Also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock).
+* 2022-04-28: the HL documentation has been entirely updated.
+* 2022-04-24: **release of gtk-fortran 4.2.1, with interfaces to GTK 4.6.2 and GLib 2.72.1. Can now be used as a fpm dependency** (see [Tutorial 5](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5)). Also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock).
 * 2021-11-13: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/unknown_pleasures) has been added in the gtk-fortran-extra repository (MIT license). It is a Fortran generator of figures similar to the iconic Joy Division's _Unknown Pleasures_ cover (CP 1919 pulsar signal), using the Cairo library.
 * 2021-06-03: a new repository https://github.com/vmagnin/gtk-fortran-extra offers more examples (under MIT license) demonstrating how you can obtain an application that can be built with or without its GUI.
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
@@ -51,16 +48,16 @@ gtk-fortran is a three-stage rocket:
 
 * I use the `src/cfwrapper/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. See the [[How gtk-fortran is generated]] page for more details.
 * The `src/gtk.f90` and the `src/*-auto.f90` files constitute the sources of the gtk-fortran interface. You can use all their functions to create your graphical user interface in your own program.
-* But you can also decide to use the gtk_hl high level interface for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
+* But you can also use the *gtk_hl high level interface* for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
 
-The project offers also some tools, tutorials and many examples to help you learn and use gtk-fortran and GTK.
+The project offers also tools, tutorials and many examples to help you learn and use gtk-fortran and GTK.
 
 
 # Installation and building
 
 ## Git branches and tagged releases
 
-The gtk3 branch is still maintained, although the main developments are now made on the gtk4 branch. The gtk2 branch is not maintained anymore.
+The main developments are now made on the gtk4 branch. The gtk3 branch can still receive bug fixes. The gtk2 branch is not maintained anymore.
 
 To know which GTK and GLib versions were used to generate gtk-fortran, read the VERSIONS file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older release by choosing one in the "Switch branches/tags" selection window. We create a new release each time the `cfwrapper.py` script is used to wrap a new GTK version.
 
@@ -329,7 +326,7 @@ In the [[Tutorials]] you will find many resources for learning gtk-fortran progr
 
 You may also be interested by the https://github.com/vmagnin/gtk-fortran-extra repository which offers more examples (under MIT license), especially demonstrating how you can obtain an application that can be built with or without its GUI.
 
-## Which GTK functions can I use ?
+## Modules and functions
 
 The list of all the GTK functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file. It can happen that the function you need is not in gtk-fortran: you can post an issue and I will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
 
@@ -337,13 +334,12 @@ Concerning the names of the modules you need, you can generally just look at the
 
 ## Advices to lower compilation time
 
-gtk-fortran offering interfaces to 10000 functions, you should add to your `use` statements the `only:` option and list only what you need. The compilation will be 10 to 20 times faster!
+gtk-fortran offering interfaces to 10000 functions, you should add to your `use` statements the `only:` option and list only what you need. The compilation will be 10 to 20 times faster! For example:
 ```fortran
 use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, &
       & gtk_window_set_title, gtk_container_set_border_width, &
-      & g_signal_connect, gtk_hbox_new, gtk_container_add, &
-      & gtk_button_new_with_label, gtk_box_pack_start, &
-      & gtk_widget_show, gtk_main, FALSE, CNULL, TRUE
+      & g_signal_connect, gtk_hbox_new, gtk_button_new_with_label, &
+      & gtk_box_pack_start, gtk_widget_show, gtk_main, FALSE, TRUE
 ```
 
 To help you, the `usemodules.pl` perl script can scan your Fortran source files for GTK and related library functions and generate the required `use` statements. For more informations type:
@@ -353,12 +349,12 @@ $ perl usemodules.pl --help
 
 # Roadmap
 
-* Updating the HL documentation for GTK 4.
 * Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
 * Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
 
 # Contributing to gtk-fortran
-* We need people building gtk-fortran under the more OS versions possible (particularly for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially compilers other than gfortran and Intel ifort/ifx). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug ..` and running the examples.
+* We need people building gtk-fortran under the more OS versions possible (especially for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially compilers other than gfortran and Intel ifort/ifx). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true ..` and running the examples.
+* You can write new examples in your repositories.
 
 # Licenses
 
