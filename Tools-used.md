@@ -8,9 +8,7 @@ A lot of great tools, most of them free software, are used in this project:
     * To test [regular expressions](http://en.wikipedia.org/wiki/Regular_expression): [regexxer](http://regexxer.sourceforge.net/). See also the [Pythex](https://pythex.org/) online Python regular expression editor.
     * Code checkers: [Pylint](https://www.pylint.org/), [ShellCheck](https://www.shellcheck.net/).
 * [git](http://git-scm.com/), the fast version control system.
-    * Scott Chacon, [Pro Git](https://git-scm.com/book/en/v2), APress, 2009, a Creative Commons book.
 * [CMake](http://www.cmake.org/), the cross-platform, open-source build system.
-    * Ken Martin, Bill Hoffm, [Mastering CMake - A Cross-Platform Build System](https://www.kitware.com/what-we-offer/#books). Kitware, 2010, ISBN 978-1930934313.
 * [GNU Make](https://www.gnu.org/software/make/manual/make.html), [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/).
 * [fpm](https://fpm.fortran-lang.org/), the Fortran Package Manager.
 * [PLplot](http://plplot.sourceforge.net/).
