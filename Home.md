@@ -51,7 +51,6 @@ gtk-fortran is a three-stage rocket:
 
 The project offers also tools, tutorials and many examples to help you learn and use gtk-fortran and GTK.
 
-
 # Installation and building
 
 ## Git branches and tagged releases
@@ -128,31 +127,13 @@ $ make
 $ sudo make install
 ```
 
-For parallel building use `make -j` or `make --jobs`.
-
-If some examples cause a building error, you can ignore them with: `$ make -i`
-
-CMake variables are set by using the syntax `-D <variable>=<value>`. For example to change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` And you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
-
-Useful CMake variables that are specific to gtk-fortran are:
+CMake variables are set by using the syntax `-D <variable>=<value>`. Useful CMake variables that are specific to gtk-fortran are:
 * `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
-* `EXCLUDE_PLPLOT` Set this to disable building the PLplot integration even if PLplot is found.
+* `EXCLUDE_PLPLOT` Set this to disable building the PLplot integration even if PLplot is found: `-D EXCLUDE_PLPLOT=true`. It is necessary if PLplot was not compiled with your Fortran compiler.
 * `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
 * `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
 
-Sometimes it can help to clean out the build directory with `$ make clean`. Removing the `CMakeCache.txt` file may help in case of error. And remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
-
-CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
-```bash
-$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) -D EXCLUDE_PLPLOT=true ..
-```
-Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific. The `-D EXCLUDE_PLPLOT=true` option must be used if PLplot was not compiled with that compiler.
-
-Note that you can also use `ninja` with CMake:
-```bash
-$ cmake -GNinja ..
-$ ninja
-```
+See [[CMake basics]] for other useful options and advices.
 
 ### Testing gtk-fortran
 
@@ -163,27 +144,7 @@ $ cd examples
 $ ./gtkhello
 ```
 
-Or you can use CTest to launch and test all the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
-
-```bash
-$ ctest -VV
-``` 
-
-Quickly testing that all examples launch can be done with the following options, to launch 4 examples simultaneously and close them after 3 seconds:
-
-```bash
-$ ctest --timeout 3 -j 4 -VV
-```
-
-Note that in that case, the tests are considered to have all failed because they are interrupted after 3 seconds (most of the examples are using windows that should normally be closed by the user).
-
-You can use a regex to test only the matching examples, e.g. the pixbuf examples:
-
-```bash
-$ ctest -VV -j 4 -R pixbuf
-```
-
-You can use the `-I` option to launch a specific example, for example `ctest -I 10` to launch the 10th example, or `ctest -I ,,5` to launch one example over five.
+or you can use CTest to launch and test all the examples sequentially (see [[CMake basics]]).
 
 ### Compiling your own programs
 
@@ -250,7 +211,6 @@ $ make
 $ cd examples
 $ ./gtkhello
 ```
-For parallel building use `make -j N` or `make --jobs N` where N is the number of jobs.
 
 The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`:
 ```bash
@@ -282,7 +242,7 @@ $ brew install gtk4
 Then you need to build plplot so that it has been built with the same version of gfortran. The `PLD_xcairo` setting needs to be off:
 ```bash
 $ mkdir build && cd build
-$ cmake .. -DPLD_xcairo=OFF
+$ cmake -D PLD_xcairo=OFF ..
 $ make
 $ sudo make install
 ```

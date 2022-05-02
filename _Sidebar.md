@@ -16,6 +16,7 @@
 ### Development
 * [[How gtk fortran is generated]]
 * [[git basics]]
+* [[CMake basics]]
 * [[Status]]
 * [[Tested functions]]
 * [[Tools used]]
