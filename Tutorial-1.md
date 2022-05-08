@@ -6,7 +6,7 @@ At the end of this tutorial, you will know how to write a GTK application with a
 
 Let's call our file `my_first_gtk_app.f90`. Its two main parts will be:
 
-* a module named `handlers` which will contain the functions that will handle the events and global variables like pointers toward widgets. Because writing a Graphical User Interface (GUI) needs events oriented programming: the interface will be composed of *widgets* and of *callback functions* that will be called when events occurs. To understand fully the GTK event-driven programming model, you may read the [The Main Event Loop](https://docs.gtk.org/glib/main-loop.html) documentation page.
+* a module named `handlers` which will contain the functions that will handle the events and global variables like pointers toward widgets. Because writing a Graphical User Interface (GUI) needs events oriented programming: the interface will be composed of *widgets* and of *callback functions* that will be called when events occur. To understand fully the GTK event-driven programming model, you may read the [The Main Event Loop](https://docs.gtk.org/glib/main-loop.html) documentation page.
 * The main program which will declare the GtkApplication.
 
 Let's write the skeleton of our application:
