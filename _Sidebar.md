@@ -7,6 +7,7 @@
 * [[PLplot integration]]
 ### Miscellaneous
 * [[Screenshots]]
+* [[Licenses]]
 * [[Projects using gtk fortran]]
 * [[Known issues and limits]]
 * [[Migrating to GTK 4]]
@@ -14,6 +15,8 @@
 * [[History]]
 * [[Older news]]
 ### Development
+* [[Roadmap]]
+* [[Contributing to gtk fortran]]
 * [[How gtk fortran is generated]]
 * [[git basics]]
 * [[CMake basics]]

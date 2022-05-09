@@ -310,33 +310,3 @@ To help you, the `usemodules.pl` perl script can scan your Fortran source files 
 ``` bash
 $ perl usemodules.pl --help
 ```
-
-# Roadmap
-
-```mermaid
-gantt
-    dateFormat  YYYY-MM-DD
-    title       gtk-fortran roadmap
-
-    section Fedora and GTK
-    Fedora 36, GTK 4.6 : milestone, m1, 2022-04-26, 0d
-    Fedora 37, GTK 4.8 : milestone, m2, 2022-10-25, 0d
-
-    section gtk-fortran
-    4.2 release                           : milestone, 2022-04-24, 0d
-    Improving documentation and tutorials : active, 2022-04-28, 70d
-    4.3 release                           : milestone, after m1, 2022-11-11, 0d
-```
-
-* Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
-* Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
-
-# Contributing to gtk-fortran
-* We need people building gtk-fortran under the more OS versions possible (especially for Windows and macOS), for various architectures (32/64 bits, ARM...) and with various Fortran compilers (especially compilers other than gfortran and Intel ifort/ifx). You can post the warnings or error messages obtained when building the project with `cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true ..` and running the examples.
-* You can write new examples in your repositories.
-
-# Licenses
-
-* gtk-fortran is licensed under the [GNU General Public License version 3](http://www.gnu.org/licenses/gpl.html), with the additional permissions described in the [GCC Runtime Library Exception version 3.1](https://www.gnu.org/licenses/gcc-exception-3.1.en.html).
-* The wiki documentation is under the [GNU Free Documentation License 1.3](http://www.gnu.org/licenses/fdl.html). 
-* The gtk-fortran logo uses the [GTK logo](http://commons.wikimedia.org/wiki/File:New_Gtk%2B.svg) (by Andreas Nilsson) and so is also under GNU Free Documentation License Version 1.2 or later & Creative Commons Attribution-Share Alike 3.0 Unported license. Its font is [DejaVu Sans](https://dejavu-fonts.github.io/), a font under a free license.
