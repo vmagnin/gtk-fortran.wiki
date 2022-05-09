@@ -18,3 +18,4 @@ A lot of great tools, most of them free software, are used in this project:
 * [Meld](http://meld.sourceforge.net/): a visual diff and merge tool.
 * [Scrot](https://en.wikipedia.org/wiki/Scrot): a command line screen capturing tool.
 * The video tutorial was made using [recordMyDesktop](http://recordmydesktop.sourceforge.net/about.php), [Kdenlive](https://kdenlive.org/) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) with a [MBROLA](http://espeak.sourceforge.net/mbrola.html) voice.
+* [The Diátaxis framework](https://diataxis.fr/) to organize the wiki documentation.
