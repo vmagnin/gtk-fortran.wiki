@@ -1,17 +1,10 @@
 [[logo-gtk-fortran.png]]
 
-[[Introduction|https://github.com/vmagnin/gtk-fortran/wiki#introduction]] | 
 [[Citing gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#citing-gtk-fortran]] | 
 [[News|https://github.com/vmagnin/gtk-fortran/wiki#news]] | 
 [[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
 [[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
 [[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
-[[Roadmap|https://github.com/vmagnin/gtk-fortran/wiki#Roadmap]] |
-[[Contributing|https://github.com/vmagnin/gtk-fortran/wiki#contributing-to-gtk-fortran]] | 
-[[Licenses|https://github.com/vmagnin/gtk-fortran/wiki#licenses]]
-
-
-# Introduction
 
 gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
 
