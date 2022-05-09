@@ -18,6 +18,7 @@ Having built and installed gtk-fortran following the wiki instructions, you now 
 * [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
+* [[How to start my own project from a gtk-fortran example?|Tutorial 6]].
 
 # More resources for learning gtk-fortran
 
