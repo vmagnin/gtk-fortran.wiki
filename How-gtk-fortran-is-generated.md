@@ -1,6 +1,6 @@
 # How gtk-fortran is generated
 
-When we want to make a release of gtk-fortran with new GTK libraries versions, we use the `src/cfwrapper/cfwrapper.py` script to parse all the GTK `.h` header files in `/usr/include/` and automatically generate the `src/*-auto.f90` files containing interfaces to the C functions. It also writes the list of all those functions with informations on the required files and the C prototypes in the `src/gtk-fortran-index.csv` file.
+When we want to make a release of gtk-fortran with new GTK libraries versions, we use the `src/cfwrapper/cfwrapper.py` script to parse all the GTK `.h` header files in `/usr/include/` and automatically generate the `src/*-auto.f90` files containing interfaces to the C functions. It also writes the list of all those functions with information on the required files and the C prototypes in the `src/gtk-fortran-index.csv` file.
 
 The most important option of the Python script is `-g` to choose the GTK major version to use:
 
@@ -69,5 +69,6 @@ Now, when building the project, two things can happen:
 * The build process runs flawlessly :-) The new gtk-fortran release can be pushed!
 * The build fails because some `*-auto.f90` files contain weird things. It occurs when some new coding conventions are introduced in  some `.h` file of a GTK library, or when some new C preprocessor constants appear is some files (for example https://github.com/vmagnin/gtk-fortran/issues/234). In that case, one or more regex must be updated or added in the wrapper scripts. That's why you should not use `cfwrapper.py` except if you know what you do.
 
+It can happen that the function you need is not in gtk-fortran: you can post an issue and I will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
 
 See the [Known issues and limits](https://github.com/vmagnin/gtk-fortran/wiki/Known-issues-and-limits) page to know more about what the wrapper limits.

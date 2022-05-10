@@ -258,32 +258,3 @@ $ sudo make uninstall
 Another solution is to remove by hand the files listed in `build/install_manifest.txt`
 
 See https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninstall-with-cmake
-
-
-# Learning gtk-fortran programming
-
-## Tutorials
-In the [[Tutorials]] you will find many resources for learning gtk-fortran programming.
-
-You may also be interested by the https://github.com/vmagnin/gtk-fortran-extra repository which offers more examples (under MIT license), especially demonstrating how you can obtain an application that can be built with or without its GUI.
-
-## Modules and functions
-
-The list of all the GTK functions available in gtk-fortran, with informations on the required files and the C prototype of the function, is in the `src/gtk-fortran-index.csv` file. It can happen that the function you need is not in gtk-fortran: you can post an issue and I will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
-
-Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... But all the enumerators of the libraries are placed in the `gtk` module, and also the functions `g_signal_connect*` which can not be wrapped by `cfwrapper.py` because they are defined by C macros using the `g_signal_connect_data` function.
-
-## Advices to lower compilation time
-
-gtk-fortran offering interfaces to 10000 functions, you should add to your `use` statements the `only:` option and list only what you need. The compilation will be 10 to 20 times faster! For example:
-```fortran
-use gtk, only: gtk_init, gtk_window_new, GTK_WINDOW_TOPLEVEL, &
-      & gtk_window_set_title, gtk_container_set_border_width, &
-      & g_signal_connect, gtk_hbox_new, gtk_button_new_with_label, &
-      & gtk_box_pack_start, gtk_widget_show, gtk_main, FALSE, TRUE
-```
-
-To help you, the `usemodules.pl` perl script can scan your Fortran source files for GTK and related library functions and generate the required `use` statements. For more informations type:
-``` bash
-$ perl usemodules.pl --help
-```

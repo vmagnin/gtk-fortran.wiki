@@ -30,7 +30,9 @@ program my_first_gtk_app
 
 end program
 ```
-The `iso_c_binding` module, available since Fortran 2003, offers the Fortran kinds for types interoperable between Fortran and C and functions to interoperate pointers. The `gtk` module is the main module of gtk-fortran, defined in the `src/gtk.f90` file (which includes `src/gtk-auto.inc`). The `g` module is the GLib module (`src/glib-auto.f90` file). The `only` statement is highly recommended to lower the compilation time, because the `gtk` and `g` modules contain thousands of functions.
+The `iso_c_binding` module, available since Fortran 2003, offers the Fortran kinds for types interoperable between Fortran and C and functions to interoperate pointers. The `gtk` module is the main module of gtk-fortran, defined in the `src/gtk.f90` file (which includes `src/gtk-auto.inc`). The `g` module is the GLib module (`src/glib-auto.f90` file).
+
+You should always add to your `use` statements the `only:` option and list only what you need, because the `gtk` and `g` modules contain thousands of functions. **The compilation will be 10 to 20 times faster if you follow that advice!**
 
 The recommended way to create a GTK application is to use the [GtkApplication class](https://gnome.pages.gitlab.gnome.org/gtk/gtk4/class.Application.html), which will initialize the library and manage various operations to integrate the application in the system. Let's add in our main program the following lines :
 
@@ -87,6 +89,8 @@ Most of the time, your GTK program will be based on a Window widget. And that wi
   call g_signal_connect(app, "activate"//c_null_char, c_funloc(activate), c_null_ptr)
 ```
 We connect our `app` to a function named `activate` that will be called by the main loop when the "activate" signal is emitted. It is a *callback function.* Don't forget to append the `c_null_char` to the signal name. The `c_funloc()` function of the `iso_c_binding` module returns a C pointer toward the Fortran callback function. The `c_null_ptr` means no particular data will be passed to the callback function.
+
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... But all the enumerators of the libraries are placed in the `gtk` module, and also the functions `g_signal_connect*` which can not be wrapped by `cfwrapper.py` because they are defined by C macros using the `g_signal_connect_data` function.
 
 Now, let's write an `activate` function in our `handlers` module, just after the `contains` statement:
 
