@@ -13,8 +13,9 @@ Having built and installed gtk-fortran following the wiki instructions, you now 
 
 ## Tutorials & how-to list
 
-* [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will learn to create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
-* [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will learn to draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
+* [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
+* [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
+* [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 * [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
