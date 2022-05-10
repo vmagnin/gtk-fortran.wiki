@@ -2,7 +2,8 @@ Back to [[Home]]
 
 # Some examples built with gtk-fortran
 
-You will find more examples screenshots in the [screenshots directory](https://github.com/vmagnin/gtk-fortran/tree/gtk3/screenshots) of the project.
+You will find more screenshots in the `screenshots` directory of the project. You can also watch this [gtk-fortran Quick start guide video](https://www.youtube.com/watch?v=2da95SDUs9I), this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs), or this [video under Windows](https://www.youtube.com/watch?v=WWY3SiVq3V8) posted by gtk-fortran users.
+
 
 ***
 GtkButton example (Windows 7, GTK+ 2.16) - [gtkhello2.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk2/examples/gtkhello2.f90):

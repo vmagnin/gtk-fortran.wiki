@@ -11,8 +11,6 @@ Although mainly developed under Linux, you can easily use it under Windows via M
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
 
-You will find some [[screenshots]] on the wiki and more in the `screenshots` directory. You can also watch this [gtk-fortran Quick start guide video](https://www.youtube.com/watch?v=2da95SDUs9I), this [short video under macOS](https://www.youtube.com/watch?v=eVtvsHUMhPs), or this [video under Windows](https://www.youtube.com/watch?v=WWY3SiVq3V8) posted by gtk-fortran users.
-
 # In this documentation
 
 |     |     |
