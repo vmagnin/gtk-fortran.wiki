@@ -1,4 +1,4 @@
-# [[Explanation]]
+Our *explanation* section will bring you a deeper understanding of gtk-fortran: where it came from, its architecture, how the Fortran interfaces for GTK are generated, what are the limits of gtk-fortran, etc.
 
 * [[History]]
 * [[Architecture]]
