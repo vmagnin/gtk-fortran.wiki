@@ -1,11 +1,5 @@
 [[logo-gtk-fortran.png]]
 
-[[Citing gtk-fortran|https://github.com/vmagnin/gtk-fortran/wiki#citing-gtk-fortran]] | 
-[[News|https://github.com/vmagnin/gtk-fortran/wiki#news]] | 
-[[gtk-fortran architecture|https://github.com/vmagnin/gtk-fortran/wiki#gtk-fortran-architecture]] | 
-[[Installation and building|https://github.com/vmagnin/gtk-fortran/wiki#installation-and-building]] | 
-[[Tutorials|https://github.com/vmagnin/gtk-fortran/wiki#learning-gtk-fortran-programming]] | 
-
 gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
 
 Note that gtk-fortran goes beyond programming GUI:
@@ -13,7 +7,7 @@ Note that gtk-fortran goes beyond programming GUI:
 * GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, hash tables, input/output...),
 * and gtk-fortran offers also an interface to PLplot.
 
-Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi. It can either be built and installed with CMake or be used as a fpm dependency.
+Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi. It can either be built and installed with CMake or be used as a fpm dependency. The documentation and the examples will help you learn and use gtk-fortran and GTK.
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
 
@@ -36,16 +30,6 @@ Vincent MAGNIN, James TAPPIN, Jens HUNGER, Jerry DE LISLE, "gtk-fortran: a GTK+ 
 * 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 
 [[Older news]]
-
-# gtk-fortran architecture
-
-gtk-fortran is a three-stage rocket:
-
-* I use the `src/cfwrapper/cfwrapper.py` script to parse the GTK `.h` header files and automatically generate the `src/*-auto.f90` files containing interfaces to the functions of the GTK libraries. See the [[How gtk-fortran is generated]] page for more details.
-* The `src/gtk.f90` and the `src/*-auto.f90` files constitute the sources of the gtk-fortran interface. You can use all their functions to create your graphical user interface in your own program.
-* But you can also use the *gtk_hl high level interface* for gtk-fortran (`src/hl-*.f90` files) which offers a simplified interface to the most useful GTK functions.
-
-The project offers also tools, tutorials and many examples to help you learn and use gtk-fortran and GTK.
 
 # Installation and building
 
