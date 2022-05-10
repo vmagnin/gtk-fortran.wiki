@@ -15,11 +15,10 @@ You will find some [[screenshots]] on the wiki and more in the `screenshots` dir
 
 # In this documentation
 
-* [[Tutorials]] : get started with gtk-fortran (installation, writing your first application, etc.)
-* [[How-to]] : guides for common tasks.
-* [[Reference]] : technical information, APIs...
-* [[Explanation]] : what is gtk-fortran.
-
+|     |     |
+| --- | --- |
+| [[Tutorials]] <br> Get started with gtk-fortran <br> (installation, writing your first application, etc.) | [[How-to]] <br> Guides for common tasks |
+| [[Explanation]] <br> What is gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
 * 2022-05-10: the wiki documentation is being refactored using the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
