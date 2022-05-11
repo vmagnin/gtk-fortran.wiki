@@ -7,11 +7,11 @@
 * [[How to write a program also usable without GUI|Tutorial 3]]
 * [[How to use Glade3 and gtkf-sketcher|Tutorial 4]]
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]]
-* [[How to start my own project from a gtk-fortran example?|Tutorial 6]]
 * [[Debugging with GtkInspector]]
 * [[Learning from examples]]
 
 ### [[How-to]]
+* [[How to start my own project from a gtk-fortran example|Tutorial 6]]
 * [[git basics]]
 * [[CMake basics]]
 * [[Alternatives to CMake]]
