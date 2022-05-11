@@ -39,6 +39,3 @@
 * [[Projects using gtk-fortran|Projects using gtk fortran]]
 * [[Archived news]]
 * [[Roadmap]]
-
-### Miscellaneous
-* [[Screenshots]]
