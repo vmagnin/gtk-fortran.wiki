@@ -1,6 +1,6 @@
 In this section of the documentation, you will find tutorials to get started with gtk-fortran and GTK. Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
 
-# Our tutorials
+## Our tutorials
 
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
@@ -11,12 +11,12 @@ In this section of the documentation, you will find tutorials to get started wit
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]].
 * [[Debugging with GtkInspector]]: inspect and edit your GUI on the fly.
 
-# External gtk-fortran tutorials 
+## External gtk-fortran tutorials 
 
 * [Programming in Modern Fortran](https://cyber.dabamos.de/programming/modernfortran/gtk.html) - A HyperText-based introduction to programming in Fortran 2003, 2008, and 2018 on Unix. In the "User Interfaces, Graphics, and Plotting" chapter, you will find gtk-fortran.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/).
 
-# External GTK tutorials 
+## External GTK tutorials 
 
 * The awesome [Michael B. YouTube channel](https://www.youtube.com/channel/UCeZXCNsTodx0EPcAfc6s0Ew/playlists) offers **more than two hundreds video tutorials on GTK 3, and now GTK 4 (C language) !**
 * [Gtk4 Tutorial for beginners](https://github.com/ToshioCP/Gtk4-tutorial): using C language.
@@ -27,7 +27,7 @@ In this section of the documentation, you will find tutorials to get started wit
  
 You can also launch the `gtk4-demo` command (`gtk-4-examples` package) to run the official GTK examples and read their source code.
 
-# The gtk-fortran examples
+## The gtk-fortran examples
 
 You can study the examples available in the `examples/` directory, beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
 
