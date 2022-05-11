@@ -8,14 +8,16 @@ To know which GTK and GLib versions were used to generate gtk-fortran, read the 
 
 Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
 
-## Dependencies
+## Requirements and dependencies
+
 You need:
 
-* a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran,
-* the GTK development files,
-* a build system: either CMake (version>=3.7) and pkg-config to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) to use gtk-fortran as a dependency.
+* a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
+* The GTK development files,
+* A build system: either CMake (version>=3.7) and pkg-config (or `pkgconf`) to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) to use gtk-fortran as a dependency.
 
 Remarks:
+
 * If you want to build the PLplot examples, you need the PLplot development files (PLplot>=5.13) and the PLplot Cairo driver. If PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 * A few programs in the project use the `g_get_os_info()` function introduced in GLib 2.64, but they are not essential and you can ignore them with `$ make -i` if your GLib is older.
 

@@ -1,17 +1,8 @@
 Having built and installed gtk-fortran following the wiki instructions, you now need tutorials and how-to to learn programming with gtk-fortran.
 
-# Our tutorials & how-to
+# Our tutorials
 
-## Prerequisites
-
-* As you have built the gtk-fortran library, we can already suppose you have a modern Fortran compiler implementing the `iso_c_binding` module (Fortran 2003) and some Fortran 2008 functions. In those tutorials, we will use `gfortran`. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
-* You need `pkg-config` (or `pkgconf`) because GTK is composed of many libraries. Such a tool will make easier writing the compilation command.
-* You need a text editor and a terminal.
-* You need to be familiar with Fortran basics. If you are not, the Fortran-lang community offers good tutorials: https://fortran-lang.org/learn/
-* Being familiar with the C language is not compulsory but having some knowledge of the C types and especially C pointers and functions prototypes will help you understanding the GTK documentation and the gtk-fortran programming.
-* Most tutorials are for GTK 4, but with the GTK 3 modifications given.
-
-## Tutorials
+Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
 
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
