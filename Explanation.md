@@ -7,4 +7,5 @@ Our *explanation* section will bring you a deeper understanding of gtk-fortran: 
 * [[gtk_hl: a high level interface for gtk fortran]]
 * [[PLplot integration]]
 * [[Migrating to GTK 4]]
+* [[Archived news]]
 * [[Roadmap]]
