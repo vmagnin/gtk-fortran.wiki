@@ -15,6 +15,7 @@
 * [[git basics]]
 * [[CMake basics]]
 * [[Alternatives to CMake]]
+* [[How to contribute to gtk-fortran|How to contribute to gtk fortran]]
 
 ### [[Reference]]
 * [[Highlevel api]]
@@ -38,7 +39,6 @@
 
 ### Miscellaneous
 * [[Screenshots]]
-* [[Contributing to gtk fortran]]
 * [[Roadmap]]
 * [[Projects using gtk fortran]]
 * [[Older news]]
