@@ -9,6 +9,7 @@
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]]
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]]
 * [[Debugging with GtkInspector]]
+* [[Learning from examples]]
 
 ### [[How-to]]
 * [[git basics]]

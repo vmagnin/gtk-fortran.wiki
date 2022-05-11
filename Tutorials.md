@@ -9,7 +9,8 @@ In this section of the documentation, you will find tutorials to get started wit
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]].
-* [[Debugging with GtkInspector]]: inspect and edit your GUI on the fly.
+* [[Debugging with GtkInspector]] : inspect and edit your GUI on the fly.
+* [[Learning from examples]].
 
 ## External gtk-fortran tutorials 
 
@@ -24,13 +25,3 @@ In this section of the documentation, you will find tutorials to get started wit
 * [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
 * (fr) [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille).
 * Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer-old.gnome.org/hig/stable/).
- 
-You can also launch the `gtk4-demo` command (`gtk-4-examples` package) to run the official GTK examples and read their source code.
-
-## The gtk-fortran examples
-
-You can study the examples available in the `examples/` directory, beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
-
-Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the `gtkzero_gapp.f90` example: in the gtk3 branch, it's the only example using GtkApplication. But if you use GTK 3, try to follow this example for your own programs in order to ease the porting to GTK 4.
-
-If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/pixbuf_without_gui.f90).
