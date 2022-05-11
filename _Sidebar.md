@@ -19,6 +19,7 @@
 * [[High level drawing api]]
 * [[Supplementary routines]]
 * [[Licenses]]
+* [[Fortran interoperability with C]]
 * [[Tools used]]
 * [[Status]]
 * [[Tested functions]]
