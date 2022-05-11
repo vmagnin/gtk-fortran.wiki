@@ -36,9 +36,9 @@
 * [[gtk_hl: a high level interface for gtk fortran]]
 * [[PLplot integration]]
 * [[Migrating to GTK 4]]
+* [[Archived news]]
 * [[Roadmap]]
 
 ### Miscellaneous
 * [[Screenshots]]
 * [[Projects using gtk fortran]]
-* [[Older news]]
