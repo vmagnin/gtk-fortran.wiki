@@ -1,13 +1,10 @@
 [[logo-gtk-fortran.png]]
 
-gtk-fortran is a cross-platform library to build Graphical User Interfaces (GUI), licensed under GNU GPL 3 with the additional permissions described in the GCC Runtime Library Exception version 3.1. It is a partial GTK / Fortran binding using the C interoperability features of modern Fortran to offer interfaces to around 10000 GTK functions (GTK, GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO... and also GSK and graphene in GTK 4).
+The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, MSYS2/Windows). It is licensed under GNU GPL 3 (see Licenses for more details).
 
-Note that gtk-fortran goes beyond programming GUI:
+With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vectorial drawing and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, input/output...).
 
-* GTK includes the crossplatform GLib library which offers a lot of generic functions (regular expressions, hash, strings, hash tables, input/output...),
-* and gtk-fortran offers also an interface to PLplot.
-
-Although mainly developed under Linux, you can easily use it under Windows via MSYS2 or WSL. It runs also under UNIX systems like BSD, macOS and Raspbian on the Raspberry Pi. It can either be built and installed with CMake or be used as a fpm dependency. The documentation and the examples will help you learn and use gtk-fortran and GTK.
+The gtk-fortran library can either be built and installed with CMake or be used as a simple Fortran Package Manager fpm dependency. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
 
