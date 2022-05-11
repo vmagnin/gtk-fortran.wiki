@@ -24,6 +24,7 @@
 * [[Tools used]]
 * [[Status]]
 * [[Tested functions]]
+* [[GTK resources]]
 
 ### [[Explanation]]
 * [[History]]

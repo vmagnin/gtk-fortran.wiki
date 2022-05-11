@@ -1,5 +1,7 @@
 In this section of the documentation, you will find tutorials to get started with gtk-fortran and GTK. Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
 
+# Our tutorials
+
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
@@ -9,59 +11,26 @@ In this section of the documentation, you will find tutorials to get started wit
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]].
 * [[Debugging with GtkInspector]]: inspect and edit your GUI on the fly.
 
-# More resources for learning gtk-fortran
+# External gtk-fortran tutorials 
 
-## The gtk-fortran examples
-
-You can begin by studying the examples available in the `examples/` directory, beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
-
-Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the `gtkzero_gapp.f90` example: in the gtk3 branch, it's the only example using GtkApplication. But if you use GTK 3, try to follow this example for your own programs in order to ease the porting to GTK 4.
-
-If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/pixbuf_without_gui.f90).
-
-## Some external docs about gtk-fortran
 * [Programming in Modern Fortran](https://cyber.dabamos.de/programming/modernfortran/gtk.html) - A HyperText-based introduction to programming in Fortran 2003, 2008, and 2018 on Unix. In the "User Interfaces, Graphics, and Plotting" chapter, you will find gtk-fortran.
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/).
 
-# GTK resources
-
-## GTK tutorials
-
-Some good blogs to learn GTK:
+# External GTK tutorials 
 
 * The awesome [Michael B. YouTube channel](https://www.youtube.com/channel/UCeZXCNsTodx0EPcAfc6s0Ew/playlists) offers **more than two hundreds video tutorials on GTK 3, and now GTK 4 (C language) !**
 * [Gtk4 Tutorial for beginners](https://github.com/ToshioCP/Gtk4-tutorial): using C language.
 * [GTK4 for Graphical User Interfaces, with the Nim Programming Language](http://ssalewski.de/gtkprogramming.html): a "book" about GTK 4 (around ~67 printed pages).
 * [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
-* [GTK Glade C Programming Tutorial](https://prognotes.net/gtk-glade-c-programming/)
-
-You can also launch `gtk4-demo` to run the official GTK examples and read their source code.
-
-## Books
-
-Books about GTK are rare. There is especially the Andrew Krause's book: the first one is about GTK 2 (excellent but now obsolete, oriented toward the C language), the second one is the GTK 3 edition but for Python:
-
-* Andrew Krause, [Foundations of GTK+ Development](http://www.apress.com/9781590597934), _Apress_, 2007, ISBN-13: 978-1-59059-793-4, 630pp, $36.99 (eBook). You can download the C examples [here](http://www.apress.com/downloadable/download/sample/sample_id/537/). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=HG445pffavYC&printsec=frontcover&hl=fr#v=onepage&q&f=false).
-* David Ashley, Andrew Krause, [Foundations of PyGTK Development - GUI Creation with Python](https://www.apress.com/gp/book/9781484241783), _Apress_, 2019, ISBN-13: 978-1-4842-4178-3, 563pp, $34.31. You can download the Python examples [here](https://github.com/Apress/foundations-of-pygtk-development). And you can have a look at [the book on Google Books](https://books.google.fr/books?id=_QyBDwAAQBAJ&printsec=frontcover&dq=Foundations+of+PyGTK+Development&hl=fr&sa=X&ved=0ahUKEwiUrfzandHnAhVIz4UKHY3uBMUQ6AEIKTAA).
-
-## GTK links
-* GTK 4 documentation:
-    * [All GTK libraries](https://docs.gtk.org/)
-    * [GTK 4 itself](https://docs.gtk.org/gtk4/)
-    * [The Widget Gallery](https://docs.gtk.org/gtk4/visual_index.html), to visually choose a widget.
-    * In a terminal you can also launch the `gtk4-widget-factory` application to see and try all the GTK widgets, in three tabs.
-* Drawing with GTK:
-    * [Cairo documentation](http://cairographics.org/documentation/)
-    * [Gdk-pixbuf](https://docs.gtk.org/gdk-pixbuf/)
-* [GTK 3 documentation](https://docs.gtk.org/gtk3/)
-* [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/), to get help about GTK.
-* [The GTK official blog](https://blog.gtk.org/).
-* [The GTK Project](http://www.gtk.org/)
+* (fr) [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille).
 * Concerning designing a GUI, see [GNOME Human Interface Guidelines](https://developer-old.gnome.org/hig/stable/).
-* [Cambalache](https://blogs.gnome.org/xjuan/), the new RAD tool for GTK 4 is under active development.
+ 
+You can also launch the `gtk4-demo` command (`gtk-4-examples` package) to run the official GTK examples and read their source code.
 
-## French ressources - Liens sur GTK et Fortran en Français
-* [Forum GTK de developpez.com](https://www.developpez.net/forums/f336/c-cpp/bibliotheques/gtkp/)
-* [Forum Fortran de developpez.com](https://www.developpez.net/forums/f157/general-developpement/algorithme-mathematiques/programmation-parallele-calcul-scientifique-haute-performance-hpc/fortran/)
-* [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille)
-* [Introduction au fortran 90/95/2003/2008](http://wwwens.aero.jussieu.fr/lefrere/master/mni/f90+c/polyf90.pdf) : polycopié de Master de Jacques Lefrère, Université Pierre et Marie Curie Sorbonne Université, 13 novembre 2019.
+# The gtk-fortran examples
+
+You can study the examples available in the `examples/` directory, beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
+
+Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the `gtkzero_gapp.f90` example: in the gtk3 branch, it's the only example using GtkApplication. But if you use GTK 3, try to follow this example for your own programs in order to ease the porting to GTK 4.
+
+If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) is a good starting point. You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/pixbuf_without_gui.f90).

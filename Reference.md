@@ -8,3 +8,4 @@ Our *reference* section is the place to find precise technical information conce
 * [[Tools used]]
 * [[Status]]
 * [[Tested functions]]
+* [[GTK resources]]
