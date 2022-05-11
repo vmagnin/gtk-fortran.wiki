@@ -4,6 +4,7 @@ Our *reference* section is the place to find precise technical information conce
 * [[High Level drawing API|High level drawing api]]
 * [[Supplementary routines]]
 * [[Licenses]]
+* [[Fortran interoperability with C]]
 * [[Tools used]]
 * [[Status]]
 * [[Tested functions]]
