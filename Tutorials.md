@@ -1,8 +1,4 @@
-Having built and installed gtk-fortran following the wiki instructions, you now need tutorials and how-to to learn programming with gtk-fortran.
-
-# Our tutorials
-
-Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
+In this section of the documentation, you will find tutorials to get started with gtk-fortran and GTK. Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
 
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
