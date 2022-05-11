@@ -11,7 +11,7 @@ Having built and installed gtk-fortran following the wiki instructions, you now 
 * Being familiar with the C language is not compulsory but having some knowledge of the C types and especially C pointers and functions prototypes will help you understanding the GTK documentation and the gtk-fortran programming.
 * Most tutorials are for GTK 4, but with the GTK 3 modifications given.
 
-## Tutorials & how-to list
+## Tutorials
 
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
 * [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
@@ -20,6 +20,7 @@ Having built and installed gtk-fortran following the wiki instructions, you now 
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]].
+* [[Debugging with GtkInspector]]: inspect and edit your GUI on the fly.
 
 # More resources for learning gtk-fortran
 
@@ -36,24 +37,6 @@ If you want to draw progressively a picture pixel by pixel during a scientific c
 * [How to use GTK-Fortran with Code::Blocks IDE](http://cbfortran.sourceforge.net/gtk-fortran/).
 
 # GTK resources
-
-## GtkInspector
-
-[GtkInspector](https://wiki.gnome.org/Projects/GTK/Inspector) is an incredible interactive debugging tool for your GTK applications. Type:
-
-```bash
-$ gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
-```
-then launch your GTK application. Put the focus on it and press CTRL+SHIFT+D to launch the GtkInspector (or CTRL+SHIFT+I to directly inspect the widget under the mouse cursor).
-
-You can see and edit on the fly the properties of each widget, you can change the graphical theme, you can zoom on a widget, edit the CSS properties, and many other things.   
-  
-See that introduction tutorial: https://blog.gtk.org/tag/inspector/
-
-and those Michael B.'s videos:
-
-* [ GTK - GtkInspector Part-01](https://www.youtube.com/watch?v=8eaQYnel8QI)
-* [ GTK - GtkInspector Part-02](https://www.youtube.com/watch?v=vIsf3C796Rg)
 
 ## GTK tutorials
 

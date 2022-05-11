@@ -8,6 +8,7 @@
 * [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]]
 * [[How to use gtk-fortran as a fpm dependency|Tutorial 5]]
 * [[How to start my own project from a gtk-fortran example?|Tutorial 6]]
+* [[Debugging with GtkInspector]]
 
 ### [[How-to]]
 * [[git basics]]
