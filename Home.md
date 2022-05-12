@@ -1,10 +1,10 @@
 [[logo-gtk-fortran.png]]
 
-The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, MSYS2/Windows). It is licensed under GNU GPL 3 (see Licenses for more details).
+The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...) and is licensed under GNU GPL 3 (see [[Licenses]] for more details). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, MSYS2/Windows).
 
-With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vectorial drawing and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, input/output...).
+With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vectorial drawing and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, file utilities...).
 
-The gtk-fortran library can either be built and installed with CMake or be used as a simple Fortran Package Manager fpm dependency. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
+The gtk-fortran library can either be built and installed with CMake or be used as a simple Fortran Package Manager fpm dependency. It is also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock). Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
 
