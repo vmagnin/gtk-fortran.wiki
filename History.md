@@ -11,7 +11,7 @@ gtk-fortran was soon cited in a footnote in the following book (page 100) as a p
 
 ## The maintenance years
 
-The library was maintained during the 2010's, following Ubuntu releases when my workload made it possible.
+The library was maintained during the 2010's, following Ubuntu releases when our workload made it possible.
 
 
 ## A new impetus
