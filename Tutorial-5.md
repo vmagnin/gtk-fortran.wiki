@@ -1,28 +1,26 @@
 # Using gtk-fortran as a fpm dependency
 
-We demonstrate how the Fortran Package Manager *fpm* can be used to build and run a gtk-fortran program, starting from the [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) example, which just opens an empty GTK 4 window. The source of the resulting *fpm* project is available in the following repository:
-
-https://github.com/vmagnin/gtkzero_fpm
+In this tutorial, you will transform a the most simple gtk-fortran example (it just opens an empty GTK 4 window) into a Fortran Package Manager *fpm* project. The source of the resulting *fpm* project is available in the [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) repository.
 
 ## Prerequisites
 
+I suppose you have already installed:
+
 * gtk-fortran >= 4.2.
-* The Fortran Package Manager [fpm](https://fpm.fortran-lang.org/en/index.html).
+* The Fortran Package Manager [fpm](https://fpm.fortran-lang.org/en/how-to/installation.html).
 * GTK 4 and its development files.
 * The git version control system.
 
 ## Creating the fpm project
 
-An hello world project is first created by:
+You will first create a "hello world" fpm project named `gtkzero_fpm`:
 
 ```bash
 $ fpm new gtkzero_fpm
 $ cd gtkzero_fpm
 ```
 
-The `gtkzero_gapp.f90` file is just composed of the main Fortran program and a module named `handlers`. In the *fpm* version, we put the main program into the `app/main.f90` file and the module into `src/handlers.f90` (the file must have the name of the module).
-
-The tree of the project is:
+The tree of the project created by fpm is:
 
 ```bash
 ├── app
@@ -36,9 +34,14 @@ The tree of the project is:
     └── check.f90
 ```
 
+## Copying the Fortran code
+
+Now open the [examples/gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) gtk-fortran example in your text editor. That file just contains the main Fortran program and a module named `handlers`. Copy the main program into the `app/main.f90` file and the module into `src/handlers.f90` (although it is a good practice to use the same name for file the and the module, don't care about that now).
+
+
 ## Configuring the fpm project
 
-The `fpm.toml` manifest must contain a dependencies section with the needed branch of gtk-fortran:
+The `fpm.toml` manifest must contain a dependencies section with the needed branch of gtk-fortran. Open the manifest in your editor and add those two lines:
 
 ```toml
 [dependencies]
@@ -48,14 +51,21 @@ gtk-fortran = { git = "https://github.com/vmagnin/gtk-fortran.git", branch = "gt
 
 ## Building and running the project
 
-The project can then be built and run very simply:
+Now you can build and run the project very simply thanks to fpm:
 
 ```bash
 $ fpm run
 ```
-After having cloned gtk-fortran in the `build/dependencies/` directory of the project, fpm will build everything and run the executable. You should see on screen an empty GTK window with an "hello world" title.
 
-That's all folks!
+After having automatically cloned gtk-fortran in the `build/dependencies/` directory of the project, fpm will build everything and run the executable. You should see on screen an empty GTK window with an "hello world" title:
+
+![The gtkzero_fpm gtk-fortran example](https://github.com/vmagnin/gtkzero_fpm/blob/main/screenshots/gtkzero_fpm.png)
+
+That's all folks! You have successfully created your first gtk-fortran fpm project.
+
+----------------
+
+Let's just finish with two useful remarks:
 
 ## A local fpm dependency
 
