@@ -18,7 +18,7 @@ The library was maintained during the 2010's, following Ubuntu releases when my 
 
 Preparing for the future GTK 4 was a motivation to improve the whole library. A [software paper](https://doi.org/10.21105/joss.01109) was published in the  _Journal of Open Source Software_ in 2019. 
 
-gtk-fortran was cited in Milan Curcic's book:
+gtk-fortran was cited in Milan Curcic's book in a list of examples of libraries using the modern Fortran interoperability with C:
 
 * Curcic, Milan. [_Modern Fortran - Building efficient parallel applications._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
 
