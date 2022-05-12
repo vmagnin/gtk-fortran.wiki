@@ -23,12 +23,21 @@ gtkf-sketcher comes with an example XML file named `example.glade`. You can lear
 - In the _Info_ tab, the content of the `example.glade` file is analyzed.
 - Keep the default options available in the _Options_ tab and go directly to the _Output_ tab.
 - Click on the _Write Files_ button.
-- In the terminal, go inside the `gtk-fortran/build/sketcher/example` directory where gtkf-sketcher has generated the Fortran files of the example application.
+- In the terminal, go inside the `gtk-fortran/build/sketcher/example` directory where gtkf-sketcher has generated the Fortran files of the example application:
+```bash
+gtk-fortran/build/sketcher/example$ ls -1 *.f90
+example.f90
+handler_button2clicked.f90
+handler_delete_event.f90
+handler_destroy.f90
+handler_hello.f90
+```
+
 - Compile and execute the example application: 
 ```bash
 $ gfortran example.f90 -o example $(pkg-config --cflags --libs gtk-3-fortran)
 $ ./example
 ```
-- Of course, the GUI is not responding because you now need to add code to manage each event of the GUI into the specified files.
+- You can see a basic application with three buttons: Button1, Button2, Exit. Of course, you will see some warnings like `(example:12807): Gtk-WARNING **: 15:06:45.542: Could not find signal handler 'destroy'.  Did you compile with -rdynamic?` and the GUI does nothing because you now need to add code to manage each event into the specified files.
 
 Now you can start your application starting from this example !
