@@ -1,6 +1,6 @@
 # Using gtk-fortran as a fpm dependency
 
-In this tutorial, you will transform a the most simple gtk-fortran example (it just opens an empty GTK 4 window) into a Fortran Package Manager *fpm* project. The source of the resulting *fpm* project is available in the [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) repository.
+In this tutorial, you will transform the most simple gtk-fortran example (it just opens an empty GTK 4 window) into a Fortran Package Manager *fpm* project. The source of the resulting *fpm* project is available in the [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) repository.
 
 ## Prerequisites
 
