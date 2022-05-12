@@ -1,4 +1,4 @@
-# How-to use Glade3 and gtkf-sketcher
+# Using Glade3 and gtkf-sketcher
 
 **This how-to is for GTK 3 only.** Be patient, a RAD tool for GTK 4 is under active development: the [Cambalache](https://blogs.gnome.org/xjuan/) project was already in 0.8.1 version in December 2021. And concerning gtkf-sketcher, it was not fully ported to GTK 4.
 
