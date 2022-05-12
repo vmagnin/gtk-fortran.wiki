@@ -32,7 +32,7 @@
 * [[History]]
 * [[Architecture]]
 * [[How gtk-fortran is generated|How gtk fortran is generated]]
-* [[Known issues and limits]]
+* [[Known issues and limitations]]
 * [[gtk_hl: a High Level interface for gtk-fortran|gtk_hl: a high level interface for gtk fortran]]
 * [[PLplot integration]]
 * [[Migrating to GTK 4]]

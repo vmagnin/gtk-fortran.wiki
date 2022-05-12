@@ -71,4 +71,4 @@ Now, when building the project, two things can happen:
 
 It can happen that the function you need is not in gtk-fortran: you can post an issue and I will try to tune the `cfwrapper.py` to detect it, but in the meanwhile you can of course write your own Fortran / C interface for that function in your program.
 
-See the [Known issues and limits](https://github.com/vmagnin/gtk-fortran/wiki/Known-issues-and-limits) page to know more about what the wrapper limits.
+See [[Known issues and limitations]] to know more about our wrapper limitations.
