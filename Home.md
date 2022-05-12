@@ -12,8 +12,8 @@ The gtk-fortran library can either be built and installed with CMake or be used 
 
 |     |     |
 | --- | --- |
-| [[Tutorials]] <br> Get started with gtk-fortran <br> (installation, writing your first application, etc.) | [[How-to]] <br> Guides for common tasks |
-| [[Explanation]] <br> What is gtk-fortran | [[Reference]] <br> Technical information, APIs... |
+| [[Tutorials]] <br> Get started with gtk-fortran <br> (install it, write your first application...) | [[How-to]] <br> Step by step guides for common tasks |
+| [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
 * 2022-05-10: the wiki documentation is being refactored using the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
