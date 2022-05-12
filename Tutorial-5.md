@@ -1,4 +1,4 @@
-# How to use fpm to build a gtk-fortran project
+# Using gtk-fortran as a fpm dependency
 
 We demonstrate how the Fortran Package Manager *fpm* can be used to build and run a gtk-fortran program, starting from the [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) example, which just opens an empty GTK 4 window. The source of the resulting *fpm* project is available in the following repository:
 
