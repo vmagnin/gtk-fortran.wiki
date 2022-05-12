@@ -1,13 +1,13 @@
-In this section of the documentation, you will find tutorials to get started with gtk-fortran and GTK. Most tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
+In this section of the documentation, you will find tutorials to get started with gtk-fortran and GTK. Most of our tutorials are for GTK 4, but with the GTK 3 modifications given when possible.
 
 ## Our tutorials
 
 * [[Installation]]: everything needed to install gtk-fortran on your machine (branches, dependencies) with detailed instructions for Linux, Windows, macOS and FreeBSD.
-* [[My first gtk-fortran application|Tutorial 1]] - My first gtk-fortran application. You will create a GtkApplication with a window, some widgets and how to draw a bitmap image in Fortran.
-* [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] - Drawing an image in a PNG file (without GUI). You will draw in a PNG file using only the GdkPixbuf library: only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
-* [[How to write a program also usable without GUI|Tutorial 3]] - How to write a gtk-fortran application that can be build with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
-* [[How-to use Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
-* [[How to use gtk-fortran as a fpm dependency|Tutorial 5]].
+* [[My first gtk-fortran application|Tutorial 1]] : you will create a GtkApplication with a window, some widgets and you will draw a bitmap image in Fortran.
+* [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] : you will draw in a PNG file using the GdkPixbuf library. Only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
+* [[A program also usable without GUI|Tutorial 3]] : you can write a gtk-fortran application that can be built with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
+* [[Using Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
+* [[Using gtk-fortran as a fpm dependency|Tutorial 5]].
 * [[Debugging with GtkInspector]] : inspect and edit your GUI on the fly.
 * [[Learning from examples]].
 
