@@ -40,4 +40,4 @@ $ ./example
 ```
 - You can see a basic application with three buttons: Button1, Button2, Exit. Of course, you will see some warnings like `(example:12807): Gtk-WARNING **: 15:06:45.542: Could not find signal handler 'destroy'.  Did you compile with -rdynamic?` and the GUI does nothing because you now need to add code to manage each event into the specified files.
 
-Now you can start your application starting from this example !
+Now you can start your application starting from this example!
