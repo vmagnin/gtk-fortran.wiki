@@ -1,24 +1,22 @@
 # Using Glade3 and gtkf-sketcher
 
-**This how-to is for GTK 3 only.** Be patient, a RAD tool for GTK 4 is under active development: the [Cambalache](https://blogs.gnome.org/xjuan/) project was already in 0.8.1 version in December 2021. And concerning gtkf-sketcher, it was not fully ported to GTK 4.
-
-## The GtkBuilder API
+> **This tutorial is for GTK 3 only.** Concerning GTK 4, be patient, a new [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) tool is under active development: the [Cambalache](https://blogs.gnome.org/xjuan/) project was already in 0.8.1 version in December 2021. Note also that our gtkf-sketcher tool was not fully ported to GTK 4.
 
 You have three solutions to create a GUI with gtk-fortran:
 
-- hard-coding the GUI in Fortran, inspiring yourself with the gtk-fortran examples. In my opinion, it's better to first learn this way, in order to understand the GTK concepts.
-- Using Glade to create a `.ui` XML file and use the GtkBuilder API,
-- or write yourself your `.ui` file and use the [GtkBuilder API](https://developer.gnome.org/gtk3/stable/ch01s03.html)
+1. hard-coding the GUI in Fortran, inspiring yourself with the gtk-fortran examples. In my opinion, it's better to first learn this way, in order to understand the GTK concepts.
+2. Using Glade to create a `.ui` XML file and use the GtkBuilder API,
+3. or write yourself your `.ui` file and use the [GtkBuilder API](https://docs.gtk.org/gtk3/class.Builder.html).
 
-Using GtkBuilder maybe be useful if you use many widgets in your API.
+This tutorial is about the solutions 2) and 3): you will discover how our gtkf-sketcher tool can help.
 
-## The gtk-fortran code sketcher
+## The GtkBuilder API
 
-`gtkf-sketcher` aims to be a tool for [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) and is inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html). It can be used to generate/update Fortran source code for an existing Glade3 GUI-XML file via gtk-fortran to implement cross-platform GUI widgets.
+Using GtkBuilder maybe be useful if you use many widgets in your API: you can design your GUI using the UI Designer [Glade3](http://glade.gnome.org/), then save it in a GktBuilder XML-file. In you gtk-fortran application, you will use the [gtk_builder_new_from_file()](https://docs.gtk.org/gtk3/ctor.Builder.new_from_file.html) function to build the GUI on the fly. Of course, the callback functions of your GUI will not be in the XML file: is up to you to code them in Fortran, using the same names as defined in the XML-file. Our `gtkf-sketcher` tool (inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html)) can ease the pain by automatically generating sketches of those Fortran callback functions.
 
-The design of the GUI can be completely accomplished using the UI Designer [Glade3](http://glade.gnome.org/), where the GUI is saved as an GktBuilder XML-file. gtkf-sketcher can load and analyze this file and generates cross platform Fortran source code to show and handle the GUI-widgets.
+## Playing with gtkf-sketcher
 
-This is a very basic manual for gtkf-sketcher:
+gtkf-sketcher comes with an example XML file named `example.glade`. You can learn to use gtkf-sketcher by playing with it:
 
 - go into the `gtk-fortran/build/sketcher/` directory and run `./gtkf-sketcher`
 - From its _File>Open_ menu, load the `example.glade` file available in the same directory (do not choose the `gtkf-sketcher.glade` which is the file used to build the GUI of gtkf-sketcher itself!).
@@ -31,4 +29,6 @@ This is a very basic manual for gtkf-sketcher:
 $ gfortran example.f90 -o example $(pkg-config --cflags --libs gtk-3-fortran)
 $ ./example
 ```
-You can then add code to manage each event of your GUI into the specified files.
+- Of course, the GUI is not responding because you now need to add code to manage each event of the GUI into the specified files.
+
+Now you can start your application starting from this example !
