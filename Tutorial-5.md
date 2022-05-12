@@ -36,7 +36,7 @@ The tree of the project created by fpm is:
 
 ## Copying the Fortran code
 
-Now open the [examples/gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) gtk-fortran example in your text editor. That file just contains the main Fortran program and a module named `handlers`. Copy the main program into the `app/main.f90` file and the module into `src/handlers.f90` (although it is a good practice to use the same name for file the and the module, don't care about that now).
+Now open the [examples/gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) gtk-fortran example in your text editor. That file just contains the main Fortran program and a module named `handlers`. Copy the main program into the `app/main.f90` file and the module into `src/handlers.f90` (although it is a good practice to use the same name for the file and the module, don't care about that now).
 
 
 ## Configuring the fpm project
