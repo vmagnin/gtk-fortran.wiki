@@ -26,7 +26,7 @@ If you want to draw progressively a picture pixel by pixel during a long scienti
 
 The simplest example to learn to make vectorial drawing is the [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/cairo-basics.f90) example, which just open a window and draws lines, circles, bezier curves and text using the [Cairo library](https://www.cairographics.org/):
 
-<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/cairo-basics_MacOSX.tiff" alt="gtk-fortran Cairo basics example (macOS)" width="250">
+<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/cairo-basics-gtk-fortran.png" alt="gtk-fortran Cairo basics example (Ubuntu)" width="250">
 
 The `cairo-tests.f90` example demonstrates it is possible to mix bitmap and vectorial drawing on the same GtkDrawingArea.
 
