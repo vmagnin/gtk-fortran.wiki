@@ -15,6 +15,7 @@
 * [[git basics]]
 * [[CMake basics]]
 * [[Alternatives to CMake]]
+* [[How to migrate to GTK 4]]
 * [[How to contribute to gtk-fortran|How to contribute to gtk fortran]]
 
 ### [[Reference]]
@@ -35,7 +36,6 @@
 * [[Known issues and limitations]]
 * [[gtk_hl: a High Level interface for gtk-fortran|gtk_hl: a high level interface for gtk fortran]]
 * [[PLplot integration]]
-* [[Migrating to GTK 4]]
 * [[Projects using gtk-fortran|Projects using gtk fortran]]
 * [[Archived news]]
 * [[Roadmap]]
