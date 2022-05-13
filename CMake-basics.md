@@ -1,5 +1,3 @@
-Back to [[Home]]
-
 CMake is the powerful cross-platform build system used in gtk-fortran. Each directory of the project containing source code also contains a `CMakeLists.txt` script. The gtk-fortran user don't need to know that script language but needs to know a few CMake options to build, test and install gtk-fortran.
 
 * [CMake documentation](https://cmake.org/cmake/help/latest/index.html) (latest release).
@@ -7,7 +5,7 @@ CMake is the powerful cross-platform build system used in gtk-fortran. Each dire
     * [Mastering CMake](https://cmake.org/cmake/help/book/mastering-cmake/index.html) (online updated version).
 
 
-# Basic usage
+## Basic usage
 
 Atfer downloading gtk-fortran, in the root of the project you will generally type the following commands to configure, build and install the project:
 ```bash
@@ -21,7 +19,7 @@ $ sudo make install
 The `cmake ..` means CMake must use the main `CMakeLists.txt` at the root of the gtk-fortran project.
 
 
-# Useful CMake options
+## Useful CMake options
 
 CMake variables are set by using the syntax `-D <variable>=<value>` where `-D` means define.
 
@@ -33,13 +31,23 @@ $ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) -D EXCLUDE_PLPLOT=true
 ```
 Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific.
 
-# Make options useful to build gtk-fortran
+### gtk-fortran CMake variables
+
+A few CMake variables are defined in gtk-fortran:
+
+* `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
+* `EXCLUDE_PLPLOT` Set this to disable building the PLplot integration even if PLplot is found: `-D EXCLUDE_PLPLOT=true`. It is necessary if PLplot was not compiled with your Fortran compiler.
+* `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
+* `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
+
+
+## Make options useful to build gtk-fortran
 
 * For parallel building use `make -j` or `make --jobs`. In some systems, like FreeBSD, you must give explicitly the number of jobs: `make -j 4`
 * If some examples cause a building error, you can ignore them with: `$ make -i`
 * Sometimes it can help to clean out the build directory with `$ make clean`. Removing the `CMakeCache.txt` file may help in case of error. And remove also any `.mod` file that could lie around in the gtk-fortran subdirectories if you have compiled something without using CMake.
 
-# Using Ninja instead of make
+## Using Ninja instead of make
 
 Note that you can also use `ninja` with CMake:
 ```bash
@@ -47,7 +55,7 @@ $ cmake -GNinja ..
 $ ninja
 ```
 
-# Testing all the examples with CTest
+## Testing all the examples with CTest
 
 You can use CTest to launch and test all the examples from the `build` directory (with `-VV` to read all the outputs of the examples):
 
