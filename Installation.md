@@ -1,19 +1,11 @@
-# Installing and building gtk-fortran
-
-## Git branches and tagged releases
-
-The main developments are now made on the gtk4 branch. The gtk3 branch can still receive bug fixes. The gtk2 branch is not maintained anymore.
-
-To know which GTK and GLib versions were used to generate gtk-fortran, read the VERSIONS file of that branch. If the GTK version on your system is older, you should have no problem because deprecated functions are removed only in the next major versions of GTK. But in GLib, deprecated functions are sometimes removed from one minor version to another, which can prevent building gtk-fortran on your machine. In that case, you can test an older release by choosing one in the "Switch branches/tags" selection window. We create a new release each time the `cfwrapper.py` script is used to wrap a new GTK version.
-
-Note also that you can install on your system several gtk-fortran major versions, for example gtk-3-fortran and gtk-4-fortran.
+Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive bug fixes but is at its end of life).
 
 ## Requirements and dependencies
 
 You need:
 
 * a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
-* The GTK development files,
+* The GTK development files (in Ubuntu the package name is `libgtk-4-dev`),
 * A build system: either CMake (version>=3.7) and pkg-config (or `pkgconf`) to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) to use gtk-fortran as a dependency.
 
 Remarks:
@@ -22,7 +14,8 @@ Remarks:
 * A few programs in the project use the `g_get_os_info()` function introduced in GLib 2.64, but they are not essential and you can ignore them with `$ make -i` if your GLib is older.
 
 ## Downloading gtk-fortran
-If you have a github account, you can simply clone the repository using git:
+
+If you have a github account, just clone the repository:
 
 `$ git clone git@github.com:vmagnin/gtk-fortran.git`
 
@@ -32,43 +25,26 @@ else you can use git with https:
 
 or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
-If you don't want to build and install the whole gtk-fortran project with CMake, you can just use gtk-fortran as a fpm dependency by putting in the `fpm.toml` manifest of your project the local path to gtk-fortran:
-
-```toml
-[dependencies]
-gtk-fortran = { path = "../gtk-fortran" }
-```
-
-Your project can then be built and run very simply:
-
-```bash
-$ fpm run
-```
-
-See the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5) for more information.
-
-But first, you will of course need to install the GTK development files, as stated in the next section. 
+Note that if you are a Fortran Package Manager fpm user and don't want to use CMake, you can read the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5).
 
 ## Linux
-In a Debian based distribution like Ubuntu you need:
+
+First, you need to install a Fortran compiler, the GTK development files, CMake and pkg-config. In a Debian based distribution like Ubuntu just type:
+
 ```bash
-$ sudo apt install gfortran libgtk-4-dev
+$ sudo apt install gfortran libgtk-4-dev cmake pkg-config
 ```
 
-Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, ATK, GLib, GObject, GIO...
+Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO...
 
 If you want to use PLplot in gtk-fortran:
 ```bash
 $ sudo apt install libplplot-dev plplot-driver-cairo
 ```
 
-Now, the best way to fully build gtk-fortran and install its libraries on your system is to use CMake:
+You can then build and install gtk-fortran by typing:
 ```bash
-$ sudo apt install cmake
-```
-
-You can then build the project from its top-level directory by typing:
-```bash
+$ cd gtk-fortran
 $ mkdir build
 $ cd build
 $ cmake ..
