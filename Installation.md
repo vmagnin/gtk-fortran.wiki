@@ -224,7 +224,7 @@ $ make
 $ sudo make install
 ```
 
-and then in you gtk-fortran build directory:
+and then in your gtk-fortran build directory:
 ```bash
 $ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake ..
 ```
