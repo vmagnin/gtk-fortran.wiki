@@ -91,11 +91,16 @@ $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-4-fortran plplot p
 
 If you have made a default install to `/usr/local` you _may_ need to run:
 
-    `$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
+```bash
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+```
 
 or
 
-    `$ setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
+```bash
+$ setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig
+```
+
 if you use csh or one of its derivatives.
 
 This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. Just look the messages of the `sudo make install` command to know that directory, for example in Ubuntu you will find that line:
@@ -188,7 +193,7 @@ $ sudo make install
 Install the packages:
 
 ```bash
-# pkg install git cmake pkgconf gcc11 gtk4`
+# pkg install git cmake pkgconf gcc11 gtk4
 ```
 
 After cloning the gtk-fortran directory:
