@@ -1,4 +1,4 @@
-Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive bug fixes but is at its end of life).
+Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive bug fixes but is near its end of life).
 
 ## Requirements and dependencies
 
@@ -13,6 +13,8 @@ Remarks:
 * If you want to build the PLplot examples, you need the PLplot development files (PLplot>=5.13) and the PLplot Cairo driver. If PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 * A few programs in the project use the `g_get_os_info()` function introduced in GLib 2.64, but they are not essential and you can ignore them with `$ make -i` if your GLib is older.
 
+Note that if you are a Fortran Package Manager fpm user and don't want to use CMake, you can read the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5).
+
 ## Downloading gtk-fortran
 
 If you have a github account, just clone the repository:
@@ -25,8 +27,6 @@ else you can use git with https:
 
 or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
-Note that if you are a Fortran Package Manager fpm user and don't want to use CMake, you can read the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5).
-
 ## Linux
 
 First, you need to install a Fortran compiler, the GTK development files, CMake and pkg-config. In a Debian based distribution like Ubuntu just type:
@@ -35,12 +35,12 @@ First, you need to install a Fortran compiler, the GTK development files, CMake 
 $ sudo apt install gfortran libgtk-4-dev cmake pkg-config
 ```
 
-Depending on your distribution, you may also need other packages, for example the development files for other GTK libraries like GDK, GdkPixbuf, Cairo, Pango, GLib, GObject, GIO...
-
 If you want to use PLplot in gtk-fortran:
 ```bash
 $ sudo apt install libplplot-dev plplot-driver-cairo
 ```
+
+Note that depending on your distribution, you may also need other packages and the names of the packages may be different.
 
 You can then build and install gtk-fortran by typing:
 ```bash
@@ -52,11 +52,13 @@ $ make
 $ sudo make install
 ```
 
-CMake variables are set by using the syntax `-D <variable>=<value>`. Useful CMake variables that are specific to gtk-fortran are:
-* `NO_BUILD_HL` Set this to disable building the High Level sub-library (includes PLplot and sketcher).
-* `EXCLUDE_PLPLOT` Set this to disable building the PLplot integration even if PLplot is found: `-D EXCLUDE_PLPLOT=true`. It is necessary if PLplot was not compiled with your Fortran compiler.
-* `INSTALL_EXAMPLES` Set this to install the source code of the examples into   `${CMAKE_INSTALL_DATAROOTDIR/gtk-fortran/examples<gtkversion>`, this would for example be useful if you were making a binary package of gtk-fortran.
-* `NO_BUILD_EXAMPLES` Set this to prevent compiling the example programs, also mostly useful for packagers.
+If PLplot is not installed on your machine or was not compiled with the same Fortran compiler, you must tell CMake to exclude the PLplot gtk-fortran examples before calling `make`:
+
+```bash
+$ cmake -D EXCLUDE_PLPLOT=true ..
+$ make
+$ sudo make install
+```
 
 See [[CMake basics]] for other useful options and advices.
 
@@ -75,17 +77,34 @@ or you can use CTest to launch and test all the examples sequentially (see [[CMa
 
 On Linux and Unix systems the build system generates a pkg-config file and installs it. So building a single source file application should be as simple as:
 
-    $ gfortran my_app.f90 $(pkg-config --cflags --libs gtk-4-fortran)
-
-If you have made a default install to `/usr/local` you _may_ need to run:
-    `export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
-(Or
-    `setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
-if you use csh or one of its derivatives). This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. With Fedora, you need `export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/`.
+```bash
+$ gfortran my_app.f90 $(pkg-config --cflags --libs gtk-4-fortran)
+```
 
 If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 
-    $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-4-fortran plplot plplot-fortran)
+```bash
+$ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-4-fortran plplot plplot-fortran)
+```
+
+### Solving pkg-config problems
+
+If you have made a default install to `/usr/local` you _may_ need to run:
+
+    `$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
+
+or
+
+    `$ setenv PKG_CONFIG_PATH /usr/local/lib/pkgconfig`
+if you use csh or one of its derivatives.
+
+This will depend on your distribution, Ubuntu looks there by default, Pardus and Manjaro don't. Just look the messages of the `sudo make install` command to know that directory, for example in Ubuntu you will find that line:
+
+```bash
+-- Installing: /usr/local/lib/pkgconfig/gtk-4-fortran.pc
+```
+
+In Fedora it's `/usr/local/lib64/pkgconfig`.
 
 ## Windows
 A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
@@ -96,21 +115,24 @@ Another solution is to use MSYS2-MINGW64:
 * Install the following packages via the MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4` (or gtk3)
+  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start the MSYS2-MINGW64 shell.
-* Install gtk-fortran either by downloading and extracting the .tar.gz:
-  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk4.tar.gz`
-  * `$ tar -xvzf gtk4.tar.gz`
-  * `$ cd gtk-fortran-gtk4`
-* Or using git:
+* Install gtk-fortran either with git:
   * `$ mkdir .ssh`
   * Copy your key `id_rsa` in the `.ssh` directory.
   * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
   * `$ cd gtk-fortran`
-* `$ mkdir build && cd build`
-* Generate make files with cmake: `$ cmake -G "MSYS Makefiles" ..` (because default on MSYS or MINGW is "NMake Makefiles")
+* or by downloading and extracting the .tar.gz:
+  * `$ wget https://github.com/vmagnin/gtk-fortran/archive/gtk4.tar.gz`
+  * `$ tar -xvzf gtk4.tar.gz`
+  * `$ cd gtk-fortran-gtk4`
+* Create a `build` directory:
+  * `$ mkdir build && cd build`
+* Generate make files with:
+  * `$ cmake -G "MSYS Makefiles" ..`
+  * The reason is the default on MSYS or MINGW is "NMake Makefiles".
 * `$ make -j` (in MSYS2, the building can be several times slower than under Linux. `make -j` for parallel building will accelerate it).
 * Test the examples like described in the Linux section.
 * Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses `C:\Program Files (x86)` but the spaces will cause problems with pkg-config):
@@ -122,16 +144,58 @@ That solution was found at https://stackoverflow.com/questions/44282788/cmake-ms
 
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
+## macOS
+
+You need the [Homebrew package manager](https://brew.sh/).
+
+Follow those steps (see https://github.com/vmagnin/gtk-fortran/issues/154) where you will adapt the `ln` command to you gcc version:
+
+```bash
+$ brew install gcc
+$ ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
+$ brew install gtk4
+```
+
+Download gtk-fortran as explained for Linux and open a terminal in the source directory. Then export the `pkg-config path` and build gtk-fortran:
+```bash
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+$ mkdir build && cd build
+$ cmake -D EXCLUDE_PLPLOT=true ..
+$ make
+$ sudo make install
+```
+
+You may also need:
+```bash
+$ export LIBRARY_PATH=/usr/local/lib/
+```
+
+
+### Installing PLplot in macOS
+ 
+You need to download the sources (see the FreeBSD section) then build PLplot so that it has been built with the same version of gfortran. The `PLD_xcairo` setting needs to be off:
+
+```bash
+$ mkdir build && cd build
+$ cmake -D PLD_xcairo=OFF ..
+$ make
+$ sudo make install
+```
+
+
 ## FreeBSD
 
-`# pkg install git cmake pkgconf gcc11 gtk3`
-(or `gtk4`)
+Install the packages:
+
+```bash
+# pkg install git cmake pkgconf gcc11 gtk4`
+```
 
 After cloning the gtk-fortran directory:
 ```bash
 $ cd gtk-fortran
 $ mkdir build && cd build
-$ cmake -D CMAKE_BUILD_TYPE=debug -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran11" ..
+$ cmake -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran11" ..
 $ make
 $ cd examples
 $ ./gtkhello
@@ -142,60 +206,27 @@ The environment variable `LD_PRELOAD` is necessary if you have an error concerni
 $ export LD_PRELOAD=/usr/local/lib/gcc11/libgcc_s.so.1
 ```
 
-FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from source using CMake:
+### Installing PLplot in FreeBSD
+
+FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from sources using CMake:
 ```bash
+$ wget https://downloads.sourceforge.net/project/plplot/plplot/5.15.0 Source/plplot-5.15.0.tar.gz
+$ tar -xf plplot-5.15.0.tar.gz
+$ mkdir build_plplot && cd build_plplot
 $ export FC=/usr/local/bin/gfortran11
 $ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myPLplot ../plplot-5.15.0
 $ make
 $ sudo make install
 ```
 
-and then build gtk-fortran:
+and then in you gtk-fortran build directory:
 ```bash
-$ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake -D CMAKE_BUILD_TYPE=debug ..
+$ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake ..
 ```
-
-## macOS
-Build gtk-fortran using the following steps (see https://github.com/vmagnin/gtk-fortran/issues/154) where you will adapt the `ln` command to you gcc version:
-```bash
-$ brew install gcc
-$ ln -s /usr/local/Cellar/gcc@7/7.5.0/bin/gfortran-7 /usr/local/bin/gfortran
-$ brew install gtk4
-```
-(or `gtk+3` for GTK 3)
-
-Then you need to build plplot so that it has been built with the same version of gfortran. The `PLD_xcairo` setting needs to be off:
-```bash
-$ mkdir build && cd build
-$ cmake -D PLD_xcairo=OFF ..
-$ make
-$ sudo make install
-```
-
-Now you can build gtk-fortran. You need to export the `pkg-config path`:
-```bash
-$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-$ mkdir build && cd build
-$ cmake ..
-$ make
-$ sudo make install
-```
-
-You may also need:
-```bash
-$ export LIBRARY_PATH=/usr/local/lib/
-```
-
-If you have not installed PLplot, don't forget to use:
-```
-$ cmake -D EXCLUDE_PLPLOT=true ..
-```
-
-Search in the [Issues](https://github.com/vmagnin/gtk-fortran/issues?sort=created&direction=desc&state=open+mac) tab to find messages from macOS users.
 
 ## Uninstalling gtk-fortran
 
-It will generally be as easy as:
+It will generally be as easy as typing from the build directory:
 ```bash
 $ sudo make uninstall
 ```
