@@ -13,7 +13,7 @@ $ git diff gtk3 gtk4 -- gtkhello.f90
 
 - And search in the GTK 4 closed issues in the *Issues* tab. You will find most of the problems we had to solve to migrate the whole project to GTK 4.
 
-- The GTK 3 & 4 documentation being available on the same site https://docs.gtk.org/, you can easily compare the GTK 3 and GTK 4 versions of an API by changing the 3 to a 4 in the URL. For example:
+- The GTK 3 & 4 documentation being hosted on the same site https://docs.gtk.org/, you can easily compare the GTK 3 and GTK 4 versions of an API by changing the 3 to a 4 in the URL. For example:
 	+ https://docs.gtk.org/gtk3/class.Window.html
 	+ https://docs.gtk.org/gtk4/class.Window.html
 
