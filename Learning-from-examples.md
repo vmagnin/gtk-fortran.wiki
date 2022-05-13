@@ -2,17 +2,40 @@ Once you will have created your first gtk-fortran toy applications, you will nee
 
 ## The gtk-fortran examples
 
-You can study the examples available in the `examples/` and `plplot/` directories, beginning by [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) (just creates an empty GTK window) and [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) (a window with two buttons). Those simple examples are heavily commented in order to help you learn the GTK basics.
+Let's have a look at some gtk-fortran examples available in the `examples/` and `plplot/` directories.
 
-Note that in GTK 4, the recommended way to write a GTK program is using GtkApplication like in the `gtkzero_gapp.f90` example: in the gtk3 branch, it's the only example using GtkApplication. But if you use GTK 3, try to follow this example for your own programs in order to ease the porting to GTK 4.
+### The most basic examples
 
-If you want to draw progressively a picture pixel by pixel during a scientific computation, [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) is a good starting point:
+Take [gtkzero_gapp.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkzero_gapp.f90) as a starting point. It just creates an empty GTK window with around 30 lines of Fortran code:
 
-<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/mandelbrot-gtk-fortran.png" alt="Mandelbrot set plotted with gtk-fortran on macOS" width="350">
+![An empty gtk-fortran window](https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/gtkzero-kubuntu_19.10.png)
 
-You can even simply create a PNG file without creating any GUI, by using the GdkPixbuf library: see [pixbuf_without_gui.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/pixbuf_without_gui.f90).
+Then have a look at [gtkhello.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/gtkhello.f90) which opens a window with two buttons. You will see how you can create buttons, arrange them in a box container and link them to callback functions.
 
-You may also be interested by the [gtk-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra) repository which offers more examples (under MIT license), especially demonstrating how you can obtain an application that can be built with or without its GUI.
+![A gtk-fortran window with two buttons](https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/gtkhello-kubuntu_19.10.png)
+
+These two examples are heavily commented in order to help you learn the GTK basics.
+
+### Bitmap drawing examples
+
+If you want to draw progressively a picture pixel by pixel during a long scientific computation, you should first work on the [[Drawing an image in a PNG file (without GUI)|Tutorial 2] short tutorial to discover the GdkPixbuf library. Then the [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) will show you how a GdkPixbuf can be drawn on a [GtkDrawingArea](https://docs.gtk.org/gtk4/class.DrawingArea.html) via Cairo.
+
+<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/mandelbrot-gtk-fortran.png" alt="Mandelbrot set plotted with gtk-fortran on macOS" width="250">
+
+### Cairo vectorial drawing examples
+
+The simplest example to learn to make vectorial drawing is the [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/cairo-basics.f90) example, which just open a window and draws lines, circles, bezier curves and text using the [Cairo library](https://www.cairographics.org/):
+
+<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/cairo-basics_MacOSX.tiff" alt="gtk-fortran Cairo basics example (macOS)" width="250">
+
+The `cairo-tests.f90` example demonstrates it is possible to mix bitmap and vectorial drawing on the same GtkDrawingArea.
+
+### Graphical User Interface
+
+When you will feel ready to work on more complicated graphical user interfaces, the [julia_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/julia_pixbuf.f90) will be a good starting point. It combines bitmap drawing, buttons, combo-boxes, spin buttons, grid layout, text view, tabs, etc.
+
+<img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/julia_pixbuf_fedora15.png" alt="The julia_pixbuf gtk-fortran example" width="250">
+
 
 ## The GTK examples
 
