@@ -1,6 +1,7 @@
 * 2021-10-22: release of gtk-fortran 4.1, based on GTK 4.4.0 and GLib 2.70.0.
 * 2021-09-08: release of gtk-fortran 3.24.30, based on GTK 3.24.30 and GLib 2.68.4. The main change is that interfaces now use the `import ::` statement for ISO_C_BINDING types.
 * 2021-06-24: new How-to are available in the tutorials section.
+* 2021-06-03: a new repository https://github.com/vmagnin/gtk-fortran-extra offers more examples (under MIT license) demonstrating how you can obtain an application that can be built with or without its GUI.
 * 2021-04-29: the main branch is now gtk4.
 * 2021-04-28: release of gtk-fortran 4.0 and gtk-fortran 3.24.28, respectively in the gtk4 and gtk3 branches. Starting with the 4.0 release, gtk-fortran will follow a classical semantic versioning: gtk-fortran 4.0 is based on GTK 4.2 and GLib 2.68. gtk-fortran 3.24.28 is based on GTK 3.24.28 and GLib 2.68.
 * 2021-04-04: new [[How gtk-fortran is generated]] documentation page.
@@ -9,6 +10,7 @@
 * 2021-02-25: a new menubar.f90 example demonstrates a GTK 4 menubar based on GMenu and GAction. It also uses CSS styles.
 * 2021-01-22: the gtk4 branch is now based on GTK 4.0.2 and GLib 2.66.4. You can use it, most of the remaining bugs in the examples are GTK 4 bugs and should disappear in next GTK releases. GTK 4 is already available in Fedora 33. We plan an official release of gtk-fortran 4.0 around April, when GTK 4.2 will be available in Fedora.
 * 2020-12-19: GTK 4.0.0 was released. It is already available in Fedora Rawhide and is used in our gtk4-vmagnin branch: the core of gtk-fortran is ready, although there is still some bugs in the HL library, the examples and GTK 4 itself. Work in progress...
+* 2020-09-03: the video of our presentation at _FortranCon 2020_ is now online: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 * 2020-07-22: a new [[Tutorials]] page was added with a first tutorial and all the resources to learn gtk-fortran programming.
 * 2020-07-03: gtk-fortran has been presented at _FortranCon 2020_ (first International Conference targeting the development for and with the Fortran programming language): https://tcevents.chem.uzh.ch/event/12/contributions/52/
 * 2020-06-22: work is in good progress in the gtk4 branch: it can now be built fully with CMake. Nearly all the examples are now running with GTK 3.98.4 in Fedora 32, but some problems are still not fixed. See the overview here: https://github.com/vmagnin/gtk-fortran/issues/189
