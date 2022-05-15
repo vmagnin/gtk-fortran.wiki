@@ -8,6 +8,8 @@ The first example, [gtkhello2.f90](https://github.com/vmagnin/gtk-fortran/blob/g
 
 The first interfaces were written by hand, one by one, then I soon realized it could be automatized as I had just learned Python and regular expressions. The first version of the `cfwrapper.py` script is dated from the 28th January 2011. It was then developed to parse all GTK libraries, until around 10000 interfaces could be automatically generated.
 
+In March 2011, J. Tappin began working on the High Level library. And in April-May, J. Hunger explored the GtkBuilder API and began working on the gtkf-sketcher application.
+
 gtk-fortran was soon cited in a footnote in the following book (page 100) as a platform-independent solution in development: 
 * Markus, Arjen. _Modern Fortran in Practice._ 1st ed. Cambridge: Cambridge University Press, 2012, http://dx.doi.org/10.1017/CBO9781139084796.
 
