@@ -120,7 +120,7 @@ Another solution is to use MSYS2-MINGW64:
 * Install the following packages via the MSYS2-MSYS shell:
   * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
   * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4
+  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4`
   * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
 * Your MSYS2 directory size will be around 2 Gio.
 * Start the MSYS2-MINGW64 shell.
@@ -215,7 +215,7 @@ $ export LD_PRELOAD=/usr/local/lib/gcc11/libgcc_s.so.1
 
 FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from sources using CMake:
 ```bash
-$ wget https://downloads.sourceforge.net/project/plplot/plplot/5.15.0 Source/plplot-5.15.0.tar.gz
+$ wget "https://downloads.sourceforge.net/project/plplot/plplot/5.15.0 Source/plplot-5.15.0.tar.gz"
 $ tar -xf plplot-5.15.0.tar.gz
 $ mkdir build_plplot && cd build_plplot
 $ export FC=/usr/local/bin/gfortran11
