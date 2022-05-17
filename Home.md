@@ -12,7 +12,7 @@ The gtk-fortran library can either be built and installed with CMake or be used 
 
 |     |     |
 | --- | --- |
-| [[Tutorials]] <br> Get started with gtk-fortran <br> (install it, write your first application...) | [[How-to]] <br> Step by step guides for common tasks |
+| [[Tutorials]] <br> Get started with gtk-fortran <br> (install it, write your first application...) | [[How-to]] <br> Step by step guides <br> for common tasks |
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
