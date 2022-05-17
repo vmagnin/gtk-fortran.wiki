@@ -202,7 +202,7 @@ Note that we use a real type interoperable with the C `double` type.
                                     & 0.1_dp, 0._dp, 0._dp), 0.0_dp, 15_c_int)
     call gtk_box_append(box, r_spin_button)
 ```
-In fact, two widgets: a [label](https://docs.gtk.org/gtk4/class.Label.html) to show the name of the parameter and a [GtkSpinButton](https://docs.gtk.org/gtk4/class.SpinButton.html) as an entry field. The last argument of the spin button is the number of decimals to display. The first argument is a [GtkAdjustment](https://docs.gtk.org/gtk4/class.Adjustment.html) object: the default value is 3.0, the min is 0.0 and the max 4.0, the step is 0.1.
+In fact, two widgets: a [GtkLabel](https://docs.gtk.org/gtk4/class.Label.html) to show the name of the parameter and a [GtkSpinButton](https://docs.gtk.org/gtk4/class.SpinButton.html) as an entry field. The last argument of the spin button is the number of decimals to display. The first argument is a [GtkAdjustment](https://docs.gtk.org/gtk4/class.Adjustment.html) object: the default value is 3.0, the min is 0.0 and the max 4.0, the step is 0.1.
 
 For GTK 3, don't forget to use `gtk_container_add` instead of `gtk_box_append`.
 
