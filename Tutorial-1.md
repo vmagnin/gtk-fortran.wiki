@@ -1,6 +1,6 @@
 # My first gtk-fortran application
 
-At the end of this tutorial, you will know how to write a GTK application with a window, some widgets and how to draw a bitmap image. This tutorial is for GTK 4, but the modifications needed for GTK 3 are also given.
+At the end of this tutorial, you will know how to write a GTK application with a window, some widgets and how to draw a bitmap image, using around 110 lines of Fortran code. This tutorial is for GTK 4, but the modifications needed for GTK 3 are also given.
 
 ## Let's create a GTK application
 
@@ -48,21 +48,21 @@ The recommended way to create a GTK application is to use the [GtkApplication cl
 
 The `gtk_application_new()` function is returning a C pointer. We therefore declare our `app` variable using the `c_ptr` constant defined in the `iso_c_binding` module. The first argument to pass is the application (unique) identifier: a string composed of alphanumerical characters containing at least one dot (see https://docs.gtk.org/gio/type_func.Application.id_is_valid.html). But Fortran strings having a defined length, contrary to C strings terminated by a null character, we must append a `c_null_char` each time we pass a Fortran string to GTK. The second argument, `G_APPLICATION_FLAGS_NONE`, is the default flag (see https://docs.gtk.org/gio/flags.ApplicationFlags.html for other values).
 
-GTK is based on GLib and a GTK application is therefore a GLib application. We launch our application using the `g_application_run()` function. Here we don't manage the command line arguments: the `0_c_int, [c_null_ptr]` arguments are the classical `int argc, char **argv` used in C language. Calling that function means your program will enter the *main loop* of the GUI. That loop is idle most of the time, and waits for something to happen: an *event*. When quitting the application, the function will return the exit status in the `status` variable, whose type must be interoperable with the C `int` type.
+GTK is based on GLib and a GTK application is therefore a GLib application. We launch our application using the `g_application_run()` function. Here we don't manage the command line arguments: the `0_c_int, [c_null_ptr]` arguments are the classical `int argc, char **argv` used in C language. Calling that function causes your program to enter the *main loop* of the GUI. That loop is idle most of the time, and waits for something to happen: an *event*. When quitting the application, the function will return the exit status in the `status` variable, whose type must be interoperable with the C `int` type.
 
-When you read the GTK documentation, be conscious that GTK is using the GLib types instead of the C types: for example, `gint` just stands for `int`, `gdouble` for `double`, etc.
+When you read the GTK documentation, be conscious that GTK is using the GLib types instead of using directly the C types: for example, `gint` just stands for `int`, `gdouble` for `double`, etc.
 
-The `call g_object_unref(app)` line will free the memory. Note that C functions which return nothing (`void`) are interfaced in Fortran by subroutines and therefore called by `call`.
+The final `call g_object_unref(app)` line will free the memory. Note that C functions which return nothing (`void`) are interfaced in Fortran by subroutines and therefore called by `call`.
 
-Don't forget to declare in the `handlers` module GTK functions and constants you are using:
+Don't forget to declare in the `handlers` module the GTK functions and constants you are using:
 
 ```fortran
   use gtk, only: gtk_application_new, G_APPLICATION_FLAGS_NONE
   use g, only: g_application_run, g_object_unref
 ```
-Note that **in gtk-fortran all the enums, like `G_APPLICATION_FLAGS_NONE`, were placed in the `gtk` module,** whatever library they come from (so don't trust the prefix for constants).
+Note that **in gtk-fortran all the enums, like `G_APPLICATION_FLAGS_NONE`, were placed in the `gtk` module,** whatever library they come from (so don't trust the prefix for constants). You can consult their declarations in the `src/gtkenums-auto.inc` file.
 
-Let's verify that the code compiles:
+Let's verify that the code compiles (we use GFortran in this tutorial but any modern Fortran compiler should work):
 
 ```bash
 $ gfortran my_first_gtk_app.f90 $(pkg-config --cflags --libs gtk-4-fortran)
@@ -88,9 +88,11 @@ Most of the time, your GTK program will be based on a Window widget. And that wi
 ```fortran
   call g_signal_connect(app, "activate"//c_null_char, c_funloc(activate), c_null_ptr)
 ```
-We connect our `app` to a function named `activate` that will be called by the main loop when the "activate" signal is emitted. It is a *callback function.* Don't forget to append the `c_null_char` to the signal name. The `c_funloc()` function of the `iso_c_binding` module returns a C pointer toward the Fortran callback function. The `c_null_ptr` means no particular data will be passed to the callback function.
+We connect our `app` to a function named `activate` that will be called by the main loop when the "activate" signal is emitted. It is a *callback function.* Don't forget to append the `c_null_char` to the signal name. The `c_funloc()` function of the `iso_c_binding` module returns a C pointer toward our Fortran callback function. The `c_null_ptr` means that no data will be passed to the callback function.
 
-Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... But all the enumerators of the libraries are placed in the `gtk` module, and also the functions `g_signal_connect*` which can not be wrapped by `cfwrapper.py` because they are defined by C macros using the `g_signal_connect_data` function.
+Concerning the names of the modules you need, you can generally just look at the beginning of the names of the functions you use: `gtk_window_new` is in the `gtk` module, `cairo_curve_to` is in `cairo`... If you have a doubt, you can consult the `src/gtk-fortran-index.csv` file which lists all the GTK functions available in gtk-fortran (Fortran module, name, Fortran file, C header file, C prototype).
+
+**But note that all the enumerators of the GTK libraries are placed in the `gtk` module, and also the functions `g_signal_connect*`** (they can not be wrapped by our wrapper because they are defined by C macros).
 
 Now, let's write an `activate` function in our `handlers` module, just after the `contains` statement:
 
@@ -103,13 +105,13 @@ Now, let's write an `activate` function in our `handlers` module, just after the
     call gtk_widget_show(window)
   end subroutine activate
 ```
-This subroutine `activate()` will be called by the GTK main loop when you launch your application. You will define there all the widgets of your GUI. The input arguments are two C pointers toward the GTK application and the data defined in the `g_signal_connect()` function (i.e. `c_null_ptr` in our case). Note firstly the `bind(c)` statement (this Fortran subroutine will be called by a C function in GTK) and secondly that **the C pointers are passed by value.**
+This subroutine `activate()` will be called by the GTK main loop when you launch your application. You will define there all the widgets of your GUI. The input arguments are two C pointers toward the GTK application and the data defined in the `g_signal_connect()` function (i.e. `c_null_ptr` in our case). Note firstly the `bind(c)` statement (this Fortran subroutine will be called by a C function from the GTK main loop) and secondly that **the C pointers are passed by value (memory addresses).**
 
 Our first widget in our app is an empty window: we have defined a C pointer toward that object and we have created it using `gtk_application_window_new(app)`. Don't forget to call the `gtk_widget_show()` function if you want your window to appear on screen! In GTK 4, the widgets inside a window are all shown by default. It was the contrary in GTK 3, where the `gtk_widget_show_all()` function should be used instead.
 
-Don't forget to add those function names in the `use gtk, only:` statement of the module. **Note that `g_signal_connect` must be added also to the `use gtk` although it is part of GLib (g module): for some reason, it is an exception in gtk-fortran and was placed in the `gtk` module.**
+Don't forget to add those function names in the `use gtk, only:` statement of the module.
 
-If you run you application, felicitations, you will see your first GTK window!
+If you run your application, felicitations, you will see your first GTK window!
 
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_1.png)
 
@@ -130,15 +132,16 @@ To place your widgets in the window, you need a widget that will manage the layo
 ```fortran
     type(c_ptr) :: box, my_button
 ```
+
 ```fortran
     box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10_c_int)
     call gtk_window_set_child(window, box)
 ```
 Here, we have chosen to arrange them vertically and separated by 10 pixels (note the `_c_int` suffix to be sure the integer will be interoperable with the C `int` type).
 
-Our box is then added to the window. In GTK 3, `gtk_container_add` must be used instead of `gtk_window_set_child`. A GtkBox is indeed what it called a *container.*
+Our box is then added to the parent window as a "child". In GTK 3, `gtk_container_add` must be used instead of `gtk_window_set_child`. A GtkBox is indeed what it called a *container.*
 
-Now, we define our button and add it to the box. We connect it to the `my_button_clicked` subroutine that we want to be called when it is clicked:
+Now, we define our button and add it to the box: the button is therefore contained in a box which is in the window. We connect that button to the `my_button_clicked` subroutine that we want to be called when it is clicked:
 
 ```fortran
     my_button = gtk_button_new_with_label("Compute"//c_null_char)
@@ -155,7 +158,7 @@ Let's add that callback function into the `handlers` module:
     print *, "Button clicked!"
   end subroutine
 ```
-But how can you know the interface of that callback function? You can find it by looking in the GTK documentation for the ["clicked" signal of a button](https://docs.gtk.org/gtk4/signal.Button.clicked.html). When you see a star `*` in a prototype, don't bother with the type of the object. You just need to know it's a pointer and declare it as `type(c_ptr)` in your Fortran code.
+But how can you know the interface of that callback function? You can find it by looking in the GTK documentation for the ["clicked" signal of a button](https://docs.gtk.org/gtk4/signal.Button.clicked.html). When you see a star `*` in a prototype, don't bother with the type of the object. You generally just need to know it's a pointer and declare it as `type(c_ptr)` in your Fortran code.
 
 At this stage your code should be: 
 
@@ -165,11 +168,11 @@ And your app should look like this:
 
 ![](https://github.com/vmagnin/gtk-fortran/blob/gtk3/tutorials/my_first_gtk_app_2.png)
 
-As you can see, the window size was automatically adapted to the only widget inside. We could of course override that behaviour by using the [`gtk_window_set_default_size()`](https://docs.gtk.org/gtk4/method.Window.set_default_size.html) function.
+As you can see, the window size was automatically adapted to the only widget inside. We could of course override that behaviour by using the [`gtk_window_set_default_size()`](https://docs.gtk.org/gtk4/method.Window.set_default_size.html) function. But it would be useless as we are now going to add bigger widgets in our window.
 
 ## Adding entry widgets
 
-The objective of the next steps is to study the chaotic behaviour of the [Logistic Map](https://en.wikipedia.org/wiki/Logistic_map). We add in our program the following module, with a function that will compute a great number of terms of that sequence, starting from *x0* between 0 and 1 and with *r* in the [0, 4] range:
+The objective of the next steps is to study the chaotic behaviour of the [Logistic Map](https://en.wikipedia.org/wiki/Logistic_map), a seemingly simple recurrence relation. We add in our program the following module, with a function that will compute a great number of terms of that sequence, starting from *x0* between 0 and 1 and with *r* in the [0, 4] range:
 
 ```fortran
 module math
@@ -191,7 +194,7 @@ end module math
 ```
 Note that we use a real type interoperable with the C `double` type.
 
-*x0* will be chosen randomly between 0 and 1. We will study the effect of the *r* parameter. We will therefore add into the `activate` subroutine a widget to enter the *r* value:
+*x0* will be chosen randomly between 0 and 1. And we will study the effect of the *r* parameter. We will therefore add into the `activate` subroutine a widget to enter the *r* value:
 
 ```fortran
     label_r = gtk_label_new("r parameter"//c_null_char)
@@ -201,13 +204,11 @@ Note that we use a real type interoperable with the C `double` type.
                                     & 0.1_dp, 0._dp, 0._dp), 0.0_dp, 15_c_int)
     call gtk_box_append(box, r_spin_button)
 ```
-In fact, two widgets: a label to show the name of the parameter and a [GtkSpinButton](https://docs.gtk.org/gtk4/class.SpinButton.html) as an entry field.
-
-The last argument is the number of decimals to display. The first argument is a GtkAdjustment object: the default value is 3.0, the min is 0.0 and the max 4.0, the step is 0.1.
+In fact, two widgets: a [label](https://docs.gtk.org/gtk4/class.Label.html) to show the name of the parameter and a [GtkSpinButton](https://docs.gtk.org/gtk4/class.SpinButton.html) as an entry field. The last argument of the spin button is the number of decimals to display. The first argument is a [GtkAdjustment](https://docs.gtk.org/gtk4/class.Adjustment.html) object: the default value is 3.0, the min is 0.0 and the max 4.0, the step is 0.1.
 
 For GTK 3, don't forget to use `gtk_container_add` instead of `gtk_box_append`.
 
-We update the `my_button_clicked` callback function to choose randomly *x0*, get *r* from the the GtkSpinButton and print the results in the terminal:
+We update the `my_button_clicked` callback function to choose randomly *x0*, get *r* from the GtkSpinButton and print the results in the terminal:
 
 ```fortran
   subroutine my_button_clicked(widget, gdata) bind(c)
@@ -219,13 +220,13 @@ We update the `my_button_clicked` callback function to choose randomly *x0*, get
     print *, r, x0, iterate(x0, r)
   end subroutine
 ```
-The `r_spin_button` pointer must therefore be declared as a global variable in the `handlers` module:
+The `r_spin_button` pointer must be declared as a global variable in the `handlers` module:
 
 ```fortran
   type(c_ptr) :: r_spin_button
 ```
 
-If *x0=0* (improbable) the result of the iterations will of course be zero. In the other cases, depending on the *r* value, if you press several times the Compute button, you will see that the iterations can be attracted toward one value, two values, four values, etc. And when *r>3.569946...*, it becomes chaotic (except in a few values ranges).
+If *x0=0* the result of the iterations will of course be zero. In the other cases, depending on the *r* value, if you press several times the Compute button, you will see that the iterations can be attracted toward one value, two values, four values, etc. And when *r>3.569946...*, it becomes chaotic (except in a few values ranges).
 
 At this stage your code should be: [my_first_gtk_app5.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/tutorials/my_first_gtk_app5.f90). And your app should look like this:
 
@@ -235,7 +236,7 @@ At this stage your code should be: [my_first_gtk_app5.f90](https://github.com/vm
 
 We have used a `print *` to print the results into the terminal. We could of course also have used a label and its `gtk_label_set_text()` function or more elaborate solutions like a GtkTextView. But our real objective is to draw the final result of the iterations over the *r* value.
 
-Below our GtkSpinButton, we define a GtkDrawingArea:
+Below our GtkSpinButton, we define a [GtkDrawingArea](https://docs.gtk.org/gtk4/class.DrawingArea.html):
 
 ```fortran
     my_drawing_area = gtk_drawing_area_new()
@@ -266,7 +267,7 @@ The `gdk_pixbuf_get_n_channels()` function should return 3 (Red, Green, Blue). T
 ```fortran
   character(kind=c_char), dimension(:), pointer :: pixel
 ```
-It is a pointer toward the C array containing the pixel data. We use the C `char` type which is stored in one byte. The pointer is obtained by `gdk_pixbuf_get_pixels` and transformed into a Fortran pointer with `c_f_pointer`.
+It is a pointer toward the C array containing the pixel data. We use the C `char` type which is stored in one byte. The pointer is obtained by `gdk_pixbuf_get_pixels` and transformed into a Fortran pointer with `c_f_pointer()`.
 That array is initialized with zeros and the image will therefore be black (red=0, green=0, blue=0 for each pixel). It is a one dimensional array: the three first bytes are the intensities of the three colours of the first pixel (0,0) at the top left, the three following bytes are for the pixel (1,0), etc.
 
 Each time the GtkDrawingArea will need to be redrawn (for example if another window was on top), the `draw` signal will be automatically emitted and the callback function called:
@@ -327,9 +328,9 @@ The algorithm to draw the bifurcation diagram of the logistic map, also called t
   end subroutine my_button_clicked
 ```
 The GtkSpinButton will now correspond to the minimal *r* value, the maximum being 4. For each *r* value, we compute the iterations starting from 100 *x0* random values.
-The position of the (xp,yp) pixel in the one dimensional array is given by `p = 1 + xp*nch + yp*rowstride` (in Fortran arrays indexing start at 1). The red, green, blue values are 255, 150, 120. Note also that the graphical coordinate system has the origin (0,0) at the top left and the ordinate axis is oriented downward.
+The position of the (xp,yp) pixel in the one dimensional array is given by `p = 1 + xp*nch + yp*rowstride` (in Fortran arrays, indexing starts at 1). The red, green, blue values are 255, 150, 120. Note also that the graphical coordinate system has the origin (0,0) at the top left and the ordinate axis is oriented downward.
 
-The `gtk_widget_queue_draw()` function tells the main loop that the area needs redrawing.
+The `gtk_widget_queue_draw()` function tells the main loop that the area needs redrawing. The main loop will manage it as soon as possible.
 
 At this stage your code should be: [my_first_gtk_app7.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/tutorials/my_first_gtk_app7.f90). And your app should look like this:
 
