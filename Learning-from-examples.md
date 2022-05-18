@@ -18,7 +18,7 @@ These two examples are heavily commented in order to help you learn the GTK basi
 
 ### Bitmap drawing examples
 
-If you want to draw progressively a picture pixel by pixel during a long scientific computation, you should first work on the [[Drawing an image in a PNG file (without GUI)|Tutorial 2] short tutorial to discover the GdkPixbuf library. Then the [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) will show you how a GdkPixbuf can be drawn on a [GtkDrawingArea](https://docs.gtk.org/gtk4/class.DrawingArea.html) via Cairo.
+If you want to draw progressively a picture pixel by pixel during a long scientific computation, you should first work on the [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] short tutorial to discover the GdkPixbuf library. Then the [mandelbrot_pixbuf.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf.f90) will show you how a GdkPixbuf can be drawn on a [GtkDrawingArea](https://docs.gtk.org/gtk4/class.DrawingArea.html) via Cairo.
 
 <img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/mandelbrot-gtk-fortran.png" alt="Mandelbrot set plotted with gtk-fortran on macOS" width="250">
 
