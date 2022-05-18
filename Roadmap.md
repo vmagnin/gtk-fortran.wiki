@@ -13,6 +13,5 @@ gantt
     4.3 release                           : milestone, after m1, 2022-11-11, 0d
 ```
 
-* Improving the wiki documentation following the [Diátaxis framework](https://diataxis.fr/).
 * Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
 * Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
