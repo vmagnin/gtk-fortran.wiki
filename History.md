@@ -15,8 +15,9 @@ gtk-fortran was soon cited in a footnote in the following book (page 100) as a p
 
 ## The maintenance years
 
-The library was maintained during the 2010's, following Ubuntu releases when our workload made it possible.
+2014 and 2015 were very calm. In 2016, the Python wrapper was refactored to ease maintenance. The CMake files were cleaned and unified in GTK 2 and GTK 3 branches. In the following years, gtk-fortran releases tried to follow the Ubuntu releases rhythm when our workload made it possible.
 
+In 2019, the CMake system was parallelized by Chinoune Mehdi, an appreciable feature because developing the library implies numerous builds! Work was necessary to adapt gtk-fortran to major changes in the Fortran bindings of PLplot. And an attempt to replace CMake by Meson was abandoned.
 
 ## A new impetus
 
