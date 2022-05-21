@@ -23,4 +23,4 @@ In this section of the documentation, you will find tutorials to get started wit
 * [GTK4 for Graphical User Interfaces, with the Nim Programming Language](http://ssalewski.de/gtkprogramming.html): a "book" about GTK 4 (around ~67 printed pages).
 * [GtkDcoding - Musings of a GtkD Coder](https://gtkdcoding.com/)
 * (fr) [Cours d'interfaces graphiques d'Edouard Thiel](http://pageperso.lif.univ-mrs.fr/~edouard.thiel/ens/igra/index.html) (Université d'Aix-Marseille), en langage C et avec GTK 3.
-* [GNOME Human Interface Guidelines](https://developer-old.gnome.org/hig/stable/).
+* [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/).
