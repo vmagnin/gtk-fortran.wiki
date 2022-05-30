@@ -13,5 +13,4 @@ gantt
     4.3 release                           : milestone, after m1, 2022-11-11, 0d
 ```
 
-* Exploring the possibility of using coarrays parallel programming in a gtk-fortran application.
 * Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
