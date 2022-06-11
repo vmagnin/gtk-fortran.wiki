@@ -34,7 +34,7 @@ For example, this is the `gdk_pixbuf_new()` interface in `src/gdk-pixbuf-auto.f9
 !GdkPixbuf *gdk_pixbuf_new (GdkColorspace colorspace, gboolean has_alpha, int bits_per_sample, int width, int height);
 function gdk_pixbuf_new(colorspace, has_alpha, bits_per_sample, width, height)&
 & bind(c)
-  use iso_c_binding, only: c_ptr, c_int
+  import :: c_ptr, c_int
   type(c_ptr) :: gdk_pixbuf_new
   integer(c_int), value :: colorspace
   integer(c_int), value :: has_alpha
