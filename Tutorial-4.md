@@ -1,6 +1,6 @@
 # Using Glade3 and gtkf-sketcher
 
-> **This tutorial is for GTK 3 only.** Concerning GTK 4, be patient, a new [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) tool is under active development: the [Cambalache](https://blogs.gnome.org/xjuan/) project was already in 0.8.1 version in December 2021. Note also that our gtkf-sketcher tool was not fully ported to GTK 4.
+> **This tutorial is for GTK 3 only.** Concerning GTK 4, be patient, a new [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) tool is under active development: the [Cambalache](https://blogs.gnome.org/xjuan/) project was released in 0.10.0 version in June 2022. Note also that our gtkf-sketcher tool was not fully ported to GTK 4.
 
 You have three solutions to create a GUI with gtk-fortran:
 
@@ -12,7 +12,7 @@ This tutorial is about the solutions 2) and 3): you will discover how our gtkf-s
 
 ## The GtkBuilder API
 
-Using GtkBuilder maybe be useful if you use many widgets in your API: you can design your GUI using the UI Designer [Glade3](http://glade.gnome.org/), then save it in a GktBuilder XML-file. In you gtk-fortran application, you will use the [gtk_builder_new_from_file()](https://docs.gtk.org/gtk3/ctor.Builder.new_from_file.html) function to build the GUI on the fly. Of course, the callback functions of your GUI will not be in the XML file: is up to you to code them in Fortran, using the same names as defined in the XML-file. Our `gtkf-sketcher` tool (inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html)) can ease the pain by automatically generating sketches of those Fortran callback functions.
+Using GtkBuilder maybe be useful if you use many widgets in your API: you can design your GUI using the UI Designer [Glade3](http://glade.gnome.org/), then save it to a GktBuilder XML-file. In your gtk-fortran application, you will use the [gtk_builder_new_from_file()](https://docs.gtk.org/gtk3/ctor.Builder.new_from_file.html) function to build the GUI on the fly. Of course, the callback functions of your GUI will not be in the XML file: you will have to code them in Fortran, using the same names as defined in the XML-file. Our `gtkf-sketcher` tool (inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html)) can ease the pain by automatically generating sketches of those Fortran callback functions.
 
 ## Playing with gtkf-sketcher
 
