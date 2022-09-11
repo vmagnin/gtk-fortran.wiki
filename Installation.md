@@ -112,9 +112,11 @@ This will depend on your distribution, Ubuntu looks there by default, Pardus and
 In Fedora it's `/usr/local/lib64/pkgconfig`.
 
 ## Windows
-A first solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
+There are several solutions to use gtk-fortran under Windows. In this [blog post from yolegu.xyz](https://yolegu.xyz/post/2022-05-11-fortran-gui-with-gtk-fortran-installation/), you will find explanations about how to build the GTK library in Windows and set Visual Studio 2022 to use gtk-fortran and Intel Fortran.
 
-Another solution is to use MSYS2-MINGW64:
+A second solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
+
+A third solution is to use a UNIX-like environment like MSYS2-MINGW64:
 
 * Download, install and update it as explained on the site [MSYS2](http://www.msys2.org/)
 * Install the following packages via the MSYS2-MSYS shell:
