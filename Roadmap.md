@@ -10,10 +10,12 @@ gantt
 
     section gtk-fortran
     4.2 release                           : milestone, 2022-04-24, 0d
-    Improving documentation and tutorials : done, 2022-04-28, 70d
     4.3 release                           : milestone, after m2, 2022-11-11, 0d
+    4.4 release                           : milestone, after m3, 2023-05-15, 0d
+
+    section Documentation
+    Improving documentation and tutorials : done, 2022-04-28, 70d
     Adding tutorials                      : active, 2022-09-18, 120d
-    4.4 release                           : milestone, after m3, 2023-11-11, 0d
 ```
 
 * Exploring what Object Oriented Programming Fortran features could bring in gtk-fortran.
