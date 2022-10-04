@@ -116,19 +116,21 @@ There are several solutions to use gtk-fortran under Windows. In this [blog post
 
 A second solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
 
-A third solution is to use a UNIX-like environment like MSYS2-MINGW64:
+A third solution is to use a UNIX-like environment like MSYS2. These instructions were tested in Windows 10:
 
-* Download, install and update it as explained on the site [MSYS2](http://www.msys2.org/)
+* Download MSYS2, install and update it as explained on the site [MSYS2](http://www.msys2.org/)
 * Install the following packages via the MSYS2-MSYS shell:
-  * build tools: `$ pacman -S mingw-w64-x86_64-toolchain base-devel`
-  * cmake and git: `$ pacman -S mingw-w64-x86_64-cmake git` (it will also install openssh and vim)
-  * GTK and dependencies: `$ pacman -S mingw-w64-x86_64-gtk4`
-  * PLplot: `$ pacman -S mingw-w64-x86_64-plplot mingw-w64-x86_64-qhull mingw-w64-x86_64-libgd` (optional)
-* Your MSYS2 directory size will be around 2 Gio.
-* Start the MSYS2-MINGW64 shell.
+  * GCC: `$ pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gcc-fortran`
+  * build tools: `$ pacman -S mingw-w64-ucrt-x86_64-toolchain base-devel`
+  * cmake and git: `$ pacman -S mingw-w64-ucrt-x86_64-cmake git` (it will also install ninja, curl, openssh...)
+  * GTK and dependencies: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4`
+  * PLplot (optional): `$ pacman -S mingw-w64-ucrt-x86_64-plplot mingw-w64-ucrt-x86_64-wxwidgets3.0-msw`
+  * Fortran Package Manager fpm (optional): `$ pacman -S mingw-w64-ucrt-x86_64-fpm`
+* Your MSYS2 directory size will be around 5 Gio.
+* Start the MSYS2-UCRT64 shell.
 * Install gtk-fortran either with git:
   * `$ mkdir .ssh`
-  * Copy your key `id_rsa` in the `.ssh` directory.
+  * And copy your key `id_rsa` in that `.ssh` directory.
   * `$ git clone git@github.com:vmagnin/gtk-fortran.git`
   * `$ cd gtk-fortran`
 * or by downloading and extracting the .tar.gz:
@@ -144,7 +146,7 @@ A third solution is to use a UNIX-like environment like MSYS2-MINGW64:
 * Test the examples like described in the Linux section.
 * Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses `C:\Program Files (x86)` but the spaces will cause problems with pkg-config):
 ```bash
-$ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MINGW_PREFIX
+$ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MSYSTEM_PREFIX
 $ make -j install DESTDIR=/
 ```
 That solution was found at https://stackoverflow.com/questions/44282788/cmake-msys2-wrong-install-path-for-library
