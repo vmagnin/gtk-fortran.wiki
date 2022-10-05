@@ -145,7 +145,7 @@ A third solution is to use a UNIX-like environment like MSYS2. These instruction
 * Test the examples like described in the Linux section.
 * Install the gtk-?-fortran library into your MSYS2 directory (by default CMake uses `C:\Program Files (x86)` but the spaces will cause problems with pkg-config):
 ```bash
-$ MSYS2_ARG_CONV_EXCL=- cmake . -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MSYSTEM_PREFIX
+$ MSYS2_ARG_CONV_EXCL=- cmake .. -G"MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=$MSYSTEM_PREFIX
 $ make -j install DESTDIR=/
 ```
 That solution was found at https://stackoverflow.com/questions/44282788/cmake-msys2-wrong-install-path-for-library
