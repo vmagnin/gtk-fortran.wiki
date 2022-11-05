@@ -1,5 +1,6 @@
 Having some knowledge about the interoperability of modern Fortran with C is useful to use gtk-fortran:
 
+* A YouTube tutorial by Everything Functional: [Just Talk to Each Other: Getting Fortran and C to Work Together](https://www.youtube.com/watch?v=z5km039ZVYE).
 * John Reid, [Interoperability with C](http://www.fortran.bcs.org/2002/interop.htm).
 * John Reid, [The New Features of Fortran 2003](https://wg5-fortran.org/N1601-N1650/N1648.pdf).
 * [Fortran 2008 committee interpretation reference document](http://www.j3-fortran.org/doc/year/10/10-007.pdf)
