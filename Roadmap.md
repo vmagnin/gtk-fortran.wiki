@@ -10,7 +10,7 @@ gantt
 
     section gtk-fortran
     4.2 release                           : milestone, 2022-04-24, 0d
-    4.3 release                           : milestone, after m2, 2022-11-25, 0d
+    4.3 release                           : milestone, after m2, 2022-11-10, 0d
     4.4 release                           : milestone, after m3, 2023-05-15, 0d
 
     section Documentation
