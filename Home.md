@@ -18,11 +18,12 @@ You can ask support either in the Issues tab with the label "Support request" or
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2022-11-10: **release of gtk-fortran 4.3.0, with interfaces to GTK 4.8.2 and GLib 2.74.1.**
 * 2022-05-30: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/parallel_app) has been added in the gtk-fortran-extra repository (MIT license). It demonstrates how you can use modern Fortran parallel features (coarrays, events, teams, collective routines) with gtk-fortran. It computes a Buddhabrot.
 * 2022-05-10: the wiki documentation is being refactored using the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
 * 2022-05-09: new [[How to start my own project from a gtk-fortran example?|Tutorial 6]], including license considerations.
 * 2022-04-28: the HL documentation has been entirely updated.
-* 2022-04-24: **release of gtk-fortran 4.2.1, with interfaces to GTK 4.6.2 and GLib 2.72.1. Can now be used as a fpm dependency** (see [Tutorial 5](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5)). Also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock).
+* 2022-04-24: release of gtk-fortran 4.2.1, with interfaces to GTK 4.6.2 and GLib 2.72.1. Can now be used as a fpm dependency (see [Tutorial 5](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5)). Also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock).
 * 2021-11-13: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/unknown_pleasures) has been added in the gtk-fortran-extra repository (MIT license). It is a Fortran generator of figures similar to the iconic Joy Division's _Unknown Pleasures_ cover (CP 1919 pulsar signal), using the Cairo library.
 
 
