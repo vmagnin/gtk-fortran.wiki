@@ -9,7 +9,9 @@
 * [The official GTK Discourse Forum](https://discourse.gnome.org/c/platform/), to get help about GTK.
 * (fr) [Forum GTK de developpez.com](https://www.developpez.net/forums/f336/c-cpp/bibliotheques/gtkp/)
 * [The GTK blog](https://blog.gtk.org/).
-* [The GTK Project](http://www.gtk.org/)
+* [GTK on Mastodon](https://floss.social/@GTK).
+* [The GTK Project](http://www.gtk.org/).
+* [This Week in GNOME](https://thisweek.gnome.org/): "A short, weekly summary in which maintainers briefly announce what they worked on for the past week."
 * [Cambalache](https://blogs.gnome.org/xjuan/), the new RAD tool for GTK 4 is under active development.
 
 
