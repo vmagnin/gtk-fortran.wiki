@@ -1,6 +1,6 @@
 [[logo-gtk-fortran.png]]
 
-The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...) and is licensed under GNU GPLv3 (with GCC Runtime Library Exception, see [[Licenses]] for more details). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, Windows).
+The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...) and is licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, Windows).
 
 With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vectorial drawing and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, file utilities...).
 
