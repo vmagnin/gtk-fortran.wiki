@@ -1,6 +1,8 @@
-Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive bug fixes but is near its end of life).
+Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive some bug fixes).
 
 ## Requirements and dependencies
+
+gtk-fortran is packaged by volunteers for only a few Linux distributions, essentially Gentoo and Slackware based distributions (see the sites [pkgs.org](https://pkgs.org/search/?q=gtk-fortran) and [repology.org](https://repology.org/project/gtk-fortran/versions) for more information). **In the general case, you will therefore have to build it on your system.**
 
 You need:
 
