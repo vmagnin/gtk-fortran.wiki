@@ -6,16 +6,14 @@ gtk-fortran is packaged by volunteers for only a few Linux distributions, essent
 
 You need:
 
-* a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
-* The GTK development files (in Ubuntu the package name is `libgtk-4-dev`),
-* A build system: either CMake (version>=3.7) and pkg-config (or `pkgconf`) to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) to use gtk-fortran as a dependency.
+* a modern Fortran compiler (Fortran 2008 standard), for example GFortran which is mainly used to develop gtk-fortran, or the Intel ifort/ifx compilers. See the [Fortran-lang.org compilers page](https://fortran-lang.org/compilers/) for other compilers.
+* The GTK development files (`libgtk-4-dev` package in Ubuntu).
+* A build system: either CMake (version>=3.7) and pkg-config (or `pkgconf`) to build and install the whole library, or the Fortran Package Manager [fpm](https://fpm.fortran-lang.org/) if you use gtk-fortran as a dependency. If you are a Fortran Package Manager fpm user and don't want to use CMake, please read the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5).
 
 Remarks:
 
 * If you want to build the PLplot examples, you need the PLplot development files (PLplot>=5.13) and the PLplot Cairo driver. If PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 * A few programs in the project use the `g_get_os_info()` function introduced in GLib 2.64, but they are not essential and you can ignore them with `$ make -i` if your GLib is older.
-
-Note that if you are a Fortran Package Manager fpm user and don't want to use CMake, you can read the tutorial [How to use fpm to build a gtk-fortran project](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5).
 
 ## Downloading gtk-fortran
 
