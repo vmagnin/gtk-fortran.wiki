@@ -64,8 +64,7 @@ To list all branches (both local and remote) and show the current one:
 To create a new branch:
 
     git branch newone        # without checkout to this branch
-    git branch -b newone     # create then checkout to the new branch
-    git checkout -n newone   # create then checkout to the new branch
+    git checkout -b newone   # create then checkout to the new branch
 
 To delete a local branch:
 
