@@ -101,11 +101,11 @@ Don't forget to remove the header of the Fortran file and feel free to distribut
 
 ## Issues
 
-Fortranaute: "Okay, Houston, we've had a problem here"
+Fortranauts: "Okay, Houston, we've had a problem here"
 
 Houston: "Well, it's just a hack, don't expect full support dudes!"
 
-Fortranaute: "...?"
+Fortranauts: "...?"
 
 More seriously, if you have a problem, you can post an Issue here or in the [Fortran Discourse](https://fortran-lang.discourse.group/). I will try to guide you and help if possible.
 
