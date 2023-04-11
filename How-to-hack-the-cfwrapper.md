@@ -60,9 +60,9 @@ In the directory of the cfwrapper, you will also find a `cfwrapper-errors.csv` f
 
 ### Verify and test
 
-Disclaimer of Warranty: don't trust blindly the cfwrapper, you are the developer. Look at your interfaces: do they look OK? Are there missing interfaces?
+Disclaimer of Warranty: don't trust blindly the cfwrapper, you are the developer. Look at your interfaces: do they look OK? Are there missing interfaces or enums?
 
-Copy the Fortran modules into your project and test some of its functions.
+Copy the Fortran modules into your project and test some of its functions. You may be interested in the page [[Fortran interoperability with C]] of this wiki.
 
 Feel free to distribute your interfaces with any license. Acknowledging you used the cfwrapper is of course welcomed :-)
 
@@ -89,7 +89,6 @@ TYPES_DICT = {
 Just add the missing type following the same model and relaunch the cfwrapper.
 
 If your header files are full of C preprocessor directives and macros, you could have more difficulties. You may have to hack the regular expressions of the cfwrapper, especially in `cleaning.py` which is removing comments and preprocessor stuff in the header files, and `analyze.py` which is analyzing the C prototypes.
-
 
 ## Other tricks
 
