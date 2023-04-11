@@ -54,7 +54,7 @@ vmagnin, Sun, 09 Apr 2023 09:50:07 +0000
  Used types: ['c_ptr', 'c_int', 'c_char', 'c_funptr', '?', 'c_size_t', 'c_long', 'c_int64_t', 'c_double']
  ```
 
-In the parent directory `src/`, you will find the generated `libsoup-auto.f90` and `json-auto.f90` files. The potential enums will be in `other_enums-auto.f90` and the list of the generated interfaces in `gtk-fortran-index.csv`.
+In the parent directory `src/`, you will find the generated `libsoup-auto.f90` and `json-auto.f90` files. The list of the generated interfaces are in `gtk-fortran-index.csv`. The potential enums will be in `other_enums-auto.f90`: in gtk-fortran this file is included into another file, so you will need to add the `module...end module`, `use...` and `implicit none` statements.
 
 In the directory of the cfwrapper, you will also find a `cfwrapper-errors.csv` file, useful to understand the problems encountered by the wrapper.
 
