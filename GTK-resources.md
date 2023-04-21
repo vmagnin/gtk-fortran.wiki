@@ -13,6 +13,7 @@
 * [The GTK Project](http://www.gtk.org/).
 * [This Week in GNOME](https://thisweek.gnome.org/): "A short, weekly summary in which maintainers briefly announce what they worked on for the past week."
 * [Cambalache](https://blogs.gnome.org/xjuan/), the new RAD tool for GTK 4 is under active development.
+* [Blueprint](https://jwestman.pages.gitlab.gnome.org/blueprint-compiler/), a markup language and compiler for GTK 4 user interfaces. It compiles to GtkBuilder XML.
 
 
 ## GTK books
