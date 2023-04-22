@@ -24,7 +24,7 @@ If you want to draw progressively a picture pixel by pixel during a long scienti
 
 ### Cairo vectorial drawing examples
 
-The simplest example to learn to make vectorial drawing is the [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/cairo-basics.f90) example, which just open a window and draws lines, circles, bezier curves and text using the [Cairo library](https://www.cairographics.org/):
+The simplest example to learn to make vector graphics is the [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/cairo-basics.f90) example, which just open a window and draws lines, circles, bezier curves and text using the [Cairo library](https://www.cairographics.org/). It draws on screen but also in a SVG file and a PDF file:
 
 <img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/cairo-basics-gtk-fortran.png" alt="gtk-fortran Cairo basics example (Ubuntu)" width="250">
 
