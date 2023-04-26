@@ -9,6 +9,7 @@ If gtk-fortran does not fit your needs, there are many other libraries for plott
 * [PLplot](http://plplot.sourceforge.net/)
 * [Intel Visual Fortran](https://www.intel.com/content/www/us/en/develop/documentation/using-visual-fortran-windows-applications/top.html?wapkw=visual%20fortran) for Windows.
 * [Winteracter](http://winteracter.com/)
+* LibGD, via the [fortran-gdlib](https://github.com/johandweber/fortran-gdlib) bindings.
 * ...
 
 See also the [Graphics, plotting and user interfaces](https://fortran-lang.org/packages/graphics) list of packages on the Fortran-lang site.
