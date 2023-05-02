@@ -6,14 +6,16 @@ gantt
     section Fedora and GTK
     Fedora 36, GTK 4.6 : milestone, m1, 2022-04-26, 0d
     Fedora 37, GTK 4.8 : milestone, m2, 2022-11-15, 0d
-    Fedora 38, GTK 4.10 : milestone, m3, 2023-04-25, 0d
+    Fedora 38, GTK 4.10 : milestone, m3, 2023-04-17, 0d
+    Fedora 39, GTK 4.12 : milestone, m4, 2023-10-24, 0d
 
     section gtk-fortran
     4.2 release                           : milestone, 2022-04-24, 0d
     4.3 release                           : milestone, after m2, 2022-11-10, 0d
-    4.4 release                           : milestone, after m3, 2023-05-15, 0d
+    4.4 release                           : milestone, after m3, 2023-05-02, 0d
+    4.5 release                           : milestone, after m4, 2023-11-27, 0d
 
     section Documentation
     Improving documentation and tutorials : done, 2022-04-28, 70d
-    Adding tutorials                      : active, 2023-01-16, 120d
+    Adding tutorials                      : active, 2023-01-16, 180d
 ```
