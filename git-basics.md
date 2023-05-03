@@ -1,6 +1,6 @@
 Back to [[Home]]
 
-A good online book: Scott Chacon, [Pro Git](http://progit.org/book/), APress, a Creative Commons book. Click [here](http://git-scm.com/book/fr) for french version.
+A good online book: Scott Chacon, [Pro Git](https://git-scm.com/book/en/), APress, a Creative Commons book. Click [here](http://git-scm.com/book/fr) for french version.
 
 # Most useful [git](http://git-scm.com/) commands
 
