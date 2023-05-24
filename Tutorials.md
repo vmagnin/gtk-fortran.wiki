@@ -10,6 +10,7 @@ In this section of the documentation, you will find tutorials to get started wit
 * [[Using gtk-fortran as a fpm dependency|Tutorial 5]].
 * [[Debugging with GtkInspector]] : inspect and edit your GUI on the fly.
 * [[Learning from examples]].
+* [[Video tutorials|Tutorial videos]]].
 
 ## External gtk-fortran tutorials 
 
