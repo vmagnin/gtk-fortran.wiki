@@ -46,7 +46,7 @@ The [menubar.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/menu
 
 ### Problems specific to scientific computing
 
-In the gtk-fortran-extra repository (MIT license), you will find:
+In the [gtk-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra/) repository (MIT license), you will find:
 
 * `my_fast_app`: an example for a fast computation (ideally < 1 second). In that case, you can use the GtkApplication API.
 * `my_long_app`: an example for long computations, with a picture that is updated regularly. In that case you must manage the events of the GLib main loop to keep the GUI reactive during the computation.
