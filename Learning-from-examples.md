@@ -2,7 +2,7 @@ Once you will have created your first gtk-fortran toy applications, you will nee
 
 ## The gtk-fortran examples
 
-Let's have a look at some gtk-fortran examples available in the `examples/` and `plplot/` directories.
+Let's have a look at some gtk-fortran examples available in the `examples/` and `plplot/` directories or the gtk-fortran-extra repository, starting from the simplest ones and moving progressively toward more complex examples.
 
 ### The most basic examples
 
@@ -22,11 +22,15 @@ If you want to draw progressively a picture pixel by pixel during a long scienti
 
 <img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/mandelbrot-gtk-fortran.png" alt="Mandelbrot set plotted with gtk-fortran on macOS" width="250">
 
+The [mandelbrot_pixbuf_zoom.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/mandelbrot_pixbuf_zoom.f90) is more elaborated as it shows how to manage the mouse and keyboard to zoom in the Mandelbrot set.
+
 ### Cairo vectorial drawing examples
 
 The simplest example to learn to make vector graphics is the [cairo-basics.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/cairo-basics.f90) example, which just open a window and draws lines, circles, bezier curves and text using the [Cairo library](https://www.cairographics.org/). It draws on screen but also in a SVG file and a PDF file:
 
 <img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/cairo-basics-gtk-fortran.png" alt="gtk-fortran Cairo basics example (Ubuntu)" width="250">
+
+You can also study the [Unknown Pleasures](https://github.com/vmagnin/gtk-fortran-extra/blob/main/unknown_pleasures/) example in the gtk-fortran-extra repository (MIT license).
 
 The `cairo-tests.f90` example demonstrates it is possible to mix bitmap and vectorial drawing on the same GtkDrawingArea.
 
@@ -36,6 +40,17 @@ When you will feel ready to work on more complicated graphical user interfaces, 
 
 <img src="https://github.com/vmagnin/gtk-fortran/blob/gtk4/screenshots/julia_pixbuf_fedora15.png" alt="The julia_pixbuf gtk-fortran example" width="250">
 
+You can also study the [Saville Code](https://github.com/vmagnin/gtk-fortran-extra/tree/main/saville_code) example in the gtk-fortran-extra repository (MIT license).
+
+The [menubar.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/menubar.f90) and [notebooks.f90](https://github.com/vmagnin/gtk-fortran/blob/gtk4/examples/notebooks.f90) examples explore specific widgets and show how to create a menu and how to manage notebooks with tabs.
+
+### Problems specific to scientific computing
+
+In the gtk-fortran-extra repository (MIT license), you will find:
+
+* `my_fast_app`: an example for a fast computation (ideally < 1 second). In that case, you can use the GtkApplication API.
+* `my_long_app`: an example for long computations, with a picture that is updated regularly. In that case you must manage the events of the GLib main loop to keep the GUI reactive during the computation.
+* `parallel_app/` demonstrates how you can use parallel Fortran 2008 and 2018 features (coarrays, collective routines...) in a gtk-fortran application.
 
 ## The GTK examples
 
