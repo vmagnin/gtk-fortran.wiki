@@ -1,6 +1,6 @@
 # How gtk-fortran is generated
 
-For each release of gtk-fortran with new GTK/GLib versions, we use the `src/cfwrapper/cfwrapper.py` script under Linux to parse all the GTK `.h` header files in `/usr/include/` and automatically generate the `src/*-auto.f90` files containing interfaces to the C functions. It also writes the list of all those functions with information on the required files and the C prototypes in the `src/gtk-fortran-index.csv` file, a `cfwrapper/cfwrapper-errors.csv` file listing the encountered problems, and the list of GTK and funptr types in `cfwrapper/gtk-fortran_types.csv` and `cfwrapper/gtk-fortran_funptr.csv`.
+For each release of gtk-fortran with new GTK/GLib versions, we use the `src/cfwrapper/cfwrapper.py` script under Linux to parse all the GTK `.h` header files in `/usr/include/` and automatically generate the `src/*-auto.f90` files containing interfaces to the C functions. It also writes the list of all those functions with information on the required files and the C prototypes in the `src/gtk-fortran-index.csv` file, a `cfwrapper/cfwrapper-errors.csv` file listing the encountered problems, and the list of GTK and funptr types in `src/gtk-fortran_types.csv` and `src/gtk-fortran_funptr.csv`.
 
 The most important option of the Python script is `-g` to choose the GTK major version to use:
 
