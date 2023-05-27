@@ -27,7 +27,17 @@ gtk-fortran was cited in Milan Curcic's book in a list of examples of libraries 
 
 * Curcic, Milan. [_Modern Fortran - Building efficient parallel applications._](https://www.manning.com/books/modern-fortran) Manning Publications, Manning Early Access Program (MEAP), May 2020 (estimated), ISBN 9781617295287.
 
-Milan was then a co-founder of the [Fortran-lang](https://fortran-lang.org/) community which aims to gather Fortran programmers to develop the Fortran ecosystem. Following that encounter, gtk-fortran was presented at [FortranCon 2020](https://tcevents.chem.uzh.ch/event/12/contributions/52/), "the first International Conference targeting the development for and with the Fortran programming language":
+Milan was then a co-founder of the [Fortran-lang](https://fortran-lang.org/) community which aims to gather Fortran programmers to develop the Fortran ecosystem. Following that encounter, gtk-fortran was presented in July at [FortranCon 2020](https://tcevents.chem.uzh.ch/event/12/contributions/52/), "the first International Conference targeting the development for and with the Fortran programming language":
 
 * the video presentation on YouTube: [gtk-fortran: a GTK / Fortran binding](https://www.youtube.com/watch?v=G-3pJa081F0).
 * The [PDF](https://tcevents.chem.uzh.ch/event/12/contributions/52/attachments/22/86/gtk-fortran_FortranCon2020.pdf) of the presentation.
+
+GTK 4.0 was released in December 2020 and gtk-fortran 4.0.0 was released in April 2021, after one year of hard work, especially migrating the examples and the HL library.
+
+In June 2021, a new repository gtk-fortran-extra was created under MIT license. One objective was to keep the size of the gtk-fortran repository reasonable, and another one was to offer more examples but with a non-GPL license.
+
+In May 2022, the work on improving the wiki documentation with tutorials was pushed one step beyond by refactoring the whole documentation following the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
+
+Another stepping stone, was the demonstration in [gtk-fortran-extra/parallel_app/](https://github.com/vmagnin/gtk-fortran-extra/tree/main/parallel_app) of modern Fortran parallel features (coarrays, events, teams, collective routines) used with gtk-fortran.
+
+At Spring 2023, the cfwrapper began becoming a more general tool to generate Fortran interfaces for other C libraries.
