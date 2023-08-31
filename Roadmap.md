@@ -13,6 +13,7 @@ gantt
     4.2 release                           : milestone, 2022-04-24, 0d
     4.3 release                           : milestone, after m2, 2022-11-10, 0d
     4.4 release                           : milestone, after m3, 2023-05-02, 0d
+    4.4.1 release                         : milestone, 2023-08-31, 0d
     4.5 release                           : milestone, after m4, 2023-11-27, 0d
 
     section Documentation
