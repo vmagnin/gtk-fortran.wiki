@@ -193,7 +193,7 @@ $ sudo make install
 
 ## FreeBSD
 
-Install the packages (choose the most recent gcc stable version):
+Install the packages (replace gcc11 and gfortran11 by the version you want):
 
 ```bash
 # pkg install git cmake pkgconf gcc11 gtk4
