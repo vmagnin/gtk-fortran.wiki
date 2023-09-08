@@ -193,7 +193,7 @@ $ sudo make install
 
 ## FreeBSD
 
-Install the packages:
+Install the packages (choose the most recent gcc stable version):
 
 ```bash
 # pkg install git cmake pkgconf gcc11 gtk4
