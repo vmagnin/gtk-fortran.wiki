@@ -193,17 +193,17 @@ $ sudo make install
 
 ## FreeBSD
 
-Install the packages (replace gcc11 and gfortran11 by the version you want):
+Install these packages (replace gcc13 and gfortran13 by the version you want):
 
 ```bash
-# pkg install git cmake pkgconf gcc11 gtk4
+# pkg install git cmake pkgconf gcc13 gtk4
 ```
 
 After cloning the gtk-fortran directory:
 ```bash
 $ cd gtk-fortran
 $ mkdir build && cd build
-$ cmake -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran11" ..
+$ cmake -D EXCLUDE_PLPLOT=true -D CMAKE_Fortran_COMPILER:FILEPATH="/usr/local/bin/gfortran13" ..
 $ make
 $ cd examples
 $ ./gtkhello
@@ -211,25 +211,29 @@ $ ./gtkhello
 
 The environment variable `LD_PRELOAD` is necessary if you have an error concerning `ligcc_s.so.1`:
 ```bash
-$ export LD_PRELOAD=/usr/local/lib/gcc11/libgcc_s.so.1
+$ export LD_PRELOAD=/usr/local/lib/gcc13/libgcc_s.so.1
 ```
 
 ### Installing PLplot in FreeBSD
 
-FreeBSD lacks the `plplot-fortran` package. But you can install PLplot from sources using CMake:
+Unhappily, the `plplot` package in FreeBSD is by default not configured for Fortran. But you can install PLplot either from ports and configure it, or from sources. Here we download and build ourselves the PLplot sources:
 ```bash
 $ wget "https://downloads.sourceforge.net/project/plplot/plplot/5.15.0 Source/plplot-5.15.0.tar.gz"
 $ tar -xf plplot-5.15.0.tar.gz
 $ mkdir build_plplot && cd build_plplot
-$ export FC=/usr/local/bin/gfortran11
-$ cmake -D CMAKE_INSTALL_PREFIX=/home/osboxes/myPLplot ../plplot-5.15.0
+$ export FC=/usr/local/bin/gfortran13
+$ cmake -D CMAKE_INSTALL_PREFIX=/home/mylogin/myPLplot ../plplot-5.15.0
 $ make
 $ sudo make install
 ```
 
-and then in your gtk-fortran build directory:
+
+If you have problems with the Qt driver and/or don't need it (and want to avoid downloading its numerous packages), add to CMake the option `-D DEFAULT_NO_QT_DEVICES=ON`. Other PLplot building options are listed [here](https://sourceforge.net/p/plplot/wiki/CMake_options_for_PLplot/).
+
+
+After building PLplot, type in your `gtk-fortran/build` directory:
 ```bash
-$ PKG_CONFIG_PATH=/home/osboxes/myPLplot/lib/pkgconfig cmake ..
+$ PKG_CONFIG_PATH=/home/mylogin/myPLplot/lib/pkgconfig cmake ..
 ```
 
 ## Uninstalling gtk-fortran
