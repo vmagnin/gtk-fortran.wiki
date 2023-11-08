@@ -18,9 +18,9 @@ You can ask support either in the Issues tab with the label "Support request" or
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
-* 2023-08-31: **release of gtk-fortran 4.4.1** (fixes a bug concerning around ~20 functions).
+* 2023-11-08: **release of gtk-fortran 4.5.0, with interfaces to GTK 4.12 and GLib 2.78.**
+* 2023-08-31: release of gtk-fortran 4.4.1 (fixes a bug concerning around ~20 functions).
 * 2023-05-11: a few short [[video tutorials|Tutorial videos]] are available.
-* 2023-05-02: **release of gtk-fortran 4.4.0, with interfaces to GTK 4.10.3 and GLib 2.76.2.**
 * 2023-04-22: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/saville_code) has been added in the gtk-fortran-extra repository (MIT license). It is a gtk-fortran application to encode a text using Peter Saville's color code.
 * 2023-04-15: the gtk-fortran logo was updated. The blue color of the GTK cube, whose HSL (hue, saturation, lightness) values are (211, 49, 63), was replaced by a purple whose hue (270) is the same as the hue of the Fortran logo.
 * 2023-04-04: a new [[How to hack the cfwrapper]] for people wanting to try it with other C libraries.
