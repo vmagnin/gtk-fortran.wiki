@@ -1,3 +1,4 @@
+* 2023-05-02: release of gtk-fortran 4.4.0, with interfaces to GTK 4.10.3 and GLib 2.76.2.
 * 2022-11-10: release of gtk-fortran 4.3.0, with interfaces to GTK 4.8.2 and GLib 2.74.1.
 * 2022-05-10: the wiki documentation is being refactored using the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
 * 2022-05-09: new [[How to start my own project from a gtk-fortran example?|Tutorial 6]], including license considerations.
