@@ -52,6 +52,10 @@ $ make
 $ sudo make install
 ```
 
+See [[CMake basics]] for other useful options and advices.
+
+### About PLplot support
+
 If PLplot is not installed on your machine or was not compiled with the same Fortran compiler, you must tell CMake to exclude the PLplot gtk-fortran examples before calling `make`:
 
 ```bash
@@ -60,7 +64,7 @@ $ make
 $ sudo make install
 ```
 
-See [[CMake basics]] for other useful options and advices.
+On some distributions, it may also happen that PLplot was packaged without the Fortran support. But you can install it from sources following similar steps to those given for FreeBSD farther down on this page.
 
 ### Testing gtk-fortran
 
