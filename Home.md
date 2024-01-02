@@ -31,3 +31,7 @@ You can ask support either in the Issues tab with the label "Support request" or
 You can acknowledge the use of gtk-fortran by citing this paper:
 
 > Vincent Magnin, James Tappin, Jens Hunger, Jerry De Lisle, "gtk-fortran: a GTK+ binding to build Graphical User Interfaces in Fortran", _Journal of Open Source Software,_ 4(34), 1109, 12th January 2019, https://doi.org/10.21105/joss.01109
+
+# Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=vmagnin/gtk-fortran&type=Date)](https://star-history.com/#vmagnin/gtk-fortran&Date)
