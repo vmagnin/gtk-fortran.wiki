@@ -2,7 +2,7 @@ If you want your project to be listed here, post an issue.
 
 ## A non-exhaustive list
 
-* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/about/facilities/nuclear-simulator-laboratory/), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
+* "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/nuclear/areas-of-research/#MillerAOR), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
 * [UncertRadio](https://www.thuenen.de/en/institutes/fisheries-ecology/fields-of-activity/marine-environment/coordination-centre-of-radioactivity/uncertradio). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding" (2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
 * [RPNcalc](https://github.com/jtappin/RPNcalc/wiki), by J. Tappin, is "a Reverse Polish logic scientific calculator application."
 * [GRAFFER](https://github.com/jtappin/graffer/wiki), by J. Tappin, is "a powerful and flexible tool for generating scientific (or other) plots of data and functions."
