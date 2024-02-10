@@ -1,6 +1,6 @@
 * 2023-05-02: release of gtk-fortran 4.4.0, with interfaces to GTK 4.10.3 and GLib 2.76.2.
 * 2022-11-10: release of gtk-fortran 4.3.0, with interfaces to GTK 4.8.2 and GLib 2.74.1.
-* 2022-05-10: the wiki documentation is being refactored using the Diátaxis framework (Tutorials, How-to, Reference, Explanation).
+* 2022-05-10: the wiki documentation is being refactored using the [Diátaxis framework](https://diataxis.fr/) (Tutorials, How-to, Reference, Explanation).
 * 2022-05-09: new [[How to start my own project from a gtk-fortran example?|Tutorial 6]], including license considerations.
 * 2022-04-28: the HL documentation has been entirely updated.
 * 2022-04-24: release of gtk-fortran 4.2.1, with interfaces to GTK 4.6.2 and GLib 2.72.1. Can now be used as a fpm dependency (see [Tutorial 5](https://github.com/vmagnin/gtk-fortran/wiki/Tutorial-5)). Also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock).
