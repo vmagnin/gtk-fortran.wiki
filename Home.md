@@ -18,6 +18,7 @@ You can ask support either in the Issues tab with the label "Support request" or
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2024-03-04: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/reaction_diffusion) has been added in the gtk-fortran-extra repository (MIT license). It uses the [ForColormap](https://github.com/vmagnin/forcolormap) library and creates a movie with Turing patterns, displayed with various colormaps.
 * 2023-11-08: **release of gtk-fortran 4.5.0, with interfaces to GTK 4.12 and GLib 2.78.**
 * 2023-08-31: release of gtk-fortran 4.4.1 (fixes a bug concerning around ~20 functions).
 * 2023-05-11: a few short [[video tutorials|Tutorial videos]] are available.
