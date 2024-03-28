@@ -154,6 +154,11 @@ $ make -j install DESTDIR=/
 ```
 That solution was found at https://stackoverflow.com/questions/44282788/cmake-msys2-wrong-install-path-for-library
 
+You will also need to export the PKG_CONFIG_PATH, for example:
+```bash
+$ export PKG_CONFIG_PATH=C:/MSYS2/ucrt64/lib/pkgconfig/
+```
+
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
 ## macOS
