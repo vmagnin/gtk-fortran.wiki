@@ -1,11 +1,11 @@
 [GtkInspector](https://developer.gnome.org/documentation/tools/inspector.html) is an incredible interactive debugging tool for your GTK applications. In GTK 4, it is activated by default. In GTK 3, type:
 
-```bash
+```shell
 $ gsettings set org.gtk.Settings.Debug enable-inspector-keybinding true
 ```
 
 Launch your GTK application and put the focus on it. Press CTRL+SHIFT+D to launch the GtkInspector (or CTRL+SHIFT+I to directly inspect the widget under the mouse cursor). Or you can set this environment variable at launch:
-```bash
+```shell
 $ GTK_DEBUG=interactive ./my_gtk_program
 ```
 
