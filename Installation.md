@@ -159,6 +159,11 @@ You will also need to export the PKG_CONFIG_PATH, for example:
 $ export PKG_CONFIG_PATH=C:/MSYS2/ucrt64/lib/pkgconfig/
 ```
 
+If you have GL rendering problems with the new `ngl` renderer, you can switch back to the old one by setting this environment variable:
+```bash
+$ GSK_RENDERER=gl ./my_gtk_program
+```
+
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
 ## macOS
