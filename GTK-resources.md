@@ -3,6 +3,7 @@
 * Official GTK documentation:
     * [All GTK libraries](https://docs.gtk.org/): includes GTK 4 and GTK 3.
     * [The Widget Gallery](https://docs.gtk.org/gtk4/visual_index.html), to visually choose a widget. You can also launch the `gtk4-widget-factory` application (`gtk-4-examples` package) to see and try all the GTK widgets in one window.
+    * [GNOME Developer Documentation](https://developer.gnome.org/documentation/index.html).
     * Drawing with Cairo and GdkPixbuf:
         * [Cairo documentation](http://cairographics.org/documentation/)
         * [GdkPixbuf](https://docs.gtk.org/gdk-pixbuf/)
