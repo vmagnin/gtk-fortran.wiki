@@ -9,6 +9,7 @@ gantt
     Fedora 38, GTK 4.10 : milestone, m3, 2023-04-17, 0d
     Fedora 39, GTK 4.12 : milestone, m4, 2023-11-07, 0d
     Fedora 40, GTK 4.14 : milestone, m5, 2024-04-23, 0d
+    Fedora 41, GTK 4.16 : milestone, m5, 2024-10-22, 0d
 
     section gtk-fortran
     4.2 release                           : milestone, 2022-04-24, 0d
@@ -16,7 +17,8 @@ gantt
     4.4 release                           : milestone, after m3, 2023-05-02, 0d
     4.4.1 release                         : milestone, 2023-08-31, 0d
     4.5 release                           : milestone, after m4, 2023-11-08, 0d
-    4.6 release                           : milestone, after m5, 2024-05-20, 0d
+    4.6 release                           : milestone, after m5, 2024-04-19, 0d
+    4.7 release                           : milestone, after m5, 2024-11-17, 0d
 
     section Documentation
     Improving documentation and tutorials : done, 2022-04-28, 70d
