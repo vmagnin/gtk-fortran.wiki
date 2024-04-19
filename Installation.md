@@ -1,4 +1,4 @@
-Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch, where the main developments are now made (the gtk3 branch can still receive some bug fixes).
+Let's get started with gtk-fortran: this tutorial will guide you to install it on your system, with specific instructions for Linux, Windows, FreeBSD and macOS. It is based on the gtk4 branch.
 
 ## Requirements and dependencies
 
@@ -39,6 +39,8 @@ If you want to use PLplot in gtk-fortran:
 ```bash
 $ sudo apt install libplplot-dev plplot-driver-cairo
 ```
+
+You may also need the `libgtk-4-media-gstreamer` package if you want to play media files.
 
 Note that depending on your distribution, you may also need other packages and the names of the packages may be different.
 
@@ -129,6 +131,7 @@ A third solution is to use a UNIX-like environment like MSYS2. These instruction
   * GTK and dependencies: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4`
   * PLplot (optional): `$ pacman -S mingw-w64-ucrt-x86_64-plplot mingw-w64-ucrt-x86_64-wxwidgets3.0-msw`
   * Fortran Package Manager fpm (optional): `$ pacman -S mingw-w64-ucrt-x86_64-fpm`
+  * If ever you want to play media files: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4-media-gstreamer mingw-w64-ucrt-x86_64-gst-plugins-good`
 * Your MSYS2 directory size will be around 5 Gio.
 * Start the MSYS2-UCRT64 shell.
 * Install gtk-fortran either with git:
