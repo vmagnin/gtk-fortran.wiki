@@ -18,8 +18,9 @@ You can ask support either in the Issues tab with the label "Support request" or
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2024-04-19: **release of gtk-fortran 4.6.0, with interfaces to GTK 4.14 and GLib 2.80.** It also fixes a problem with the macOS linker and demonstrates in `examples/bazaar.f90` how you can play an audio file by using a GtkMediaStream.
 * 2024-03-04: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/reaction_diffusion) has been added in the gtk-fortran-extra repository (MIT license). It uses the [ForColormap](https://github.com/vmagnin/forcolormap) library and creates a movie with Turing patterns, displayed with various colormaps.
-* 2023-11-08: **release of gtk-fortran 4.5.0, with interfaces to GTK 4.12 and GLib 2.78.**
+* 2023-11-08: release of gtk-fortran 4.5.0, with interfaces to GTK 4.12 and GLib 2.78.
 * 2023-08-31: release of gtk-fortran 4.4.1 (fixes a bug concerning around ~20 functions).
 * 2023-05-11: a few short [[video tutorials|Tutorial videos]] are available.
 * 2023-04-22: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/saville_code) has been added in the gtk-fortran-extra repository (MIT license). It is a gtk-fortran application to encode a text using Peter Saville's color code.
