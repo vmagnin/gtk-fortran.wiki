@@ -1,14 +1,14 @@
 # Using gtk-fortran as a fpm dependency
 
-In this tutorial, you will transform the most simple gtk-fortran example (it just opens an empty GTK 4 window) into a Fortran Package Manager *fpm* project. The source of the resulting *fpm* project is available in the [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) repository.
+In this tutorial, you will transform the most simple gtk-fortran example (it just opens an empty GTK window) into a Fortran Package Manager *fpm* project. The source of the resulting *fpm* project is available in the [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) repository.
 
 ## Prerequisites
 
 I suppose you have already installed:
 
-* gtk-fortran >= 4.2.
+* gtk-fortran >= 4.2 (or >=3.24.41).
 * The Fortran Package Manager [fpm](https://fpm.fortran-lang.org/en/how-to/installation.html).
-* GTK 4 and its development files.
+* GTK 4 (or GTK 3) and its development files.
 * The git version control system.
 
 ## Creating the fpm project
@@ -47,7 +47,7 @@ The `fpm.toml` manifest must contain a dependencies section with the needed bran
 [dependencies]
 gtk-fortran = { git = "https://github.com/vmagnin/gtk-fortran.git", branch = "gtk4" }
 ```
-
+(or `branch = "gtk3"`)
 
 ## Building and running the project
 
