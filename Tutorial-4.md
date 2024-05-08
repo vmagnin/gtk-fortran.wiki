@@ -14,6 +14,8 @@ This tutorial is about the solutions 2) and 3): you will discover how our gtkf-s
 
 Using GtkBuilder maybe be useful if you use many widgets in your API: you can design your GUI using the UI Designer [Glade3](http://glade.gnome.org/), then save it to a GktBuilder XML-file. In your gtk-fortran application, you will use the [gtk_builder_new_from_file()](https://docs.gtk.org/gtk3/ctor.Builder.new_from_file.html) function to build the GUI on the fly. Of course, the callback functions of your GUI will not be in the XML file: you will have to code them in Fortran, using the same names as defined in the XML-file. Our `gtkf-sketcher` tool (inspired by the Freebasic code sketcher [GTKtobac2](http://www.freebasic-portal.de/downloads/ressourcencompiler/gtktobac2-2-0-131.html)) can ease the pain by automatically generating sketches of those Fortran callback functions.
 
+Be careful with the names of callback functions in the GktBuilder XML-file: remember that Fortran is not case sensitive but C is. Using lowercase names in  the Fortran program is a simple way to avoid some headaches!
+
 ## Playing with gtkf-sketcher
 
 gtkf-sketcher comes with an example XML file named `example.glade`. You can learn to use gtkf-sketcher by playing with it:
