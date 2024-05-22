@@ -129,7 +129,7 @@ A third solution is to use a UNIX-like environment like MSYS2. These instruction
   * build tools: `$ pacman -S mingw-w64-ucrt-x86_64-toolchain base-devel` (it will install gcc, gdb, gfortran, python, make, pkgconf...)
   * CMake and git: `$ pacman -S mingw-w64-ucrt-x86_64-cmake git` (it will also install ninja, curl, openssh...)
   * GTK and dependencies: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4`
-  * PLplot (optional): `$ pacman -S mingw-w64-ucrt-x86_64-plplot mingw-w64-ucrt-x86_64-wxwidgets3.0-msw`
+  * PLplot (optional): `$ pacman -S mingw-w64-ucrt-x86_64-plplot mingw-w64-ucrt-x86_64-wxwidgets3.2-msw`
   * Fortran Package Manager fpm (optional): `$ pacman -S mingw-w64-ucrt-x86_64-fpm`
   * If ever you want to play media files: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4-media-gstreamer mingw-w64-ucrt-x86_64-gst-plugins-good`
 * Your MSYS2 directory size will be around 5 Gio.
