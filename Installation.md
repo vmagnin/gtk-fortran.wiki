@@ -171,9 +171,12 @@ See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran a
 
 ## macOS
 
-You need the [Homebrew package manager](https://brew.sh/).
+There is a [MacPort](https://ports.macports.org/port/gtk-fortran/) of the gtk3 branch, which can be installed with:
+```shell
+sudo port install gtk-fortran
+```
 
-Follow those steps (see https://github.com/vmagnin/gtk-fortran/issues/154) where you will adapt the `ln` command to you gcc version:
+You can also use the [Homebrew package manager](https://brew.sh/). Follow those steps (see https://github.com/vmagnin/gtk-fortran/issues/154) where you will adapt the `ln` command to you gcc version:
 
 ```bash
 $ brew install gcc
