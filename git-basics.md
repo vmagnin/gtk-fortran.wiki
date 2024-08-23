@@ -178,14 +178,18 @@ Commands concerning tags:
 To view the commit history:
 
     git log
+    git log -4         # Show the 4 last commits
     git log --oneline  # Short display
     git log --graph    # To see branches graphically
     git log -p         # Show the diff (patches)
-    git log --stat     # Show the stats
+    git log --stat     # Show the stats (insertions, deletions) for each file
     git log --pretty=oneline   # Show only the hash and the subject
     git log --author=vmagnin
+    git log --after="2015-06-01" --before="2015-08-01"
+    git log --since=3.months
     git branch -v      # Show last commit on each branch
     git show 0a45f2b6  # Show the content of that commit
+    git log -- stats.py  # Only show the commits concerning the file stats.py
 
 To graphically visualize the history and solve problems:
 
