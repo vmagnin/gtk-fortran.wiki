@@ -128,6 +128,10 @@ To obtain the differences:
     git diff gtk3 gtk4  # Diff between two branches
     git diff gtk3 gtk4 -- cfwrapper.py   #  Diff in a file in two branches
     git diff gtk3:examples/gtkhello2.f90 gtk4:examples/gtkhello2.f90   # another solution
+    git diff commit1..commit2
+    git diff --color-words    # Diff at the words level, instead of lines
+    git diff --color-moved    # With a specific color for moved lines
+
 
 ## Commit
 
