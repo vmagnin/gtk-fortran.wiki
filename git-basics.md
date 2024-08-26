@@ -194,6 +194,9 @@ To view the commit history:
     git branch -v      # Show last commit on each branch
     git show 0a45f2b6  # Show the content of that commit
     git log -- stats.py  # Only show the commits concerning the file stats.py
+    git log -S "search a string in commits"    # Or use -G instead if it includes a reGex
+    git shortlog --since=10.months     # The commits are grouped by author
+    
 
 To graphically visualize the history and solve problems:
 
