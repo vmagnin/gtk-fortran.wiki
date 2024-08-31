@@ -96,10 +96,13 @@ To apply to the current branch one or more commit(s) from another branch:
 Before changing branch without committing current branch:
 
     git stash         # Stash uncommitted work (same as git stash push)
-    git stash list
+
+Other stash commands:
     git stash show    # Show what has been stashed
     git stash pop     # Unstash
     git stash apply   # Apply stashed changes
+    git stash list
+    git stash clear
 
 ## Stage
 
