@@ -98,6 +98,7 @@ Before changing branch without committing current branch:
     git stash         # Stash uncommitted work (same as git stash push)
 
 Other stash commands:
+
     git stash show    # Show what has been stashed
     git stash pop     # Unstash
     git stash apply   # Apply stashed changes
