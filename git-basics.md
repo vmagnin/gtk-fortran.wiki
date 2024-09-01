@@ -21,6 +21,10 @@ To show the configuration:
 
     git config --list
 
+To list the remote repositories:
+
+    git remote -v
+
 To see the settings of the remote repository:
 
     git remote show origin
@@ -57,9 +61,11 @@ To work on a branch:
     git checkout name_of_the_branch     # import the branch if it does not exist locally
     git status
 
-To list all branches (both local and remote) and show the current one:
+To list branches and show the current one:
 
-    git branch -a
+    git branch -a    # all branches (both local and remote)
+    git branch -v	 # show the latest commit in each branch
+    git branch --sort=-committerdate    # sorted by lattest commit
 
 To create a new branch:
 
@@ -180,6 +186,7 @@ Commands concerning tags:
     git push origin --tags      # To push all tags
     git tag -d v13.10           # Delete a tag (not pushed)
     git push origin :refs/tags/v13.10      # Delete a tag on the server
+    git tag --list
 
 ## History
 
@@ -210,5 +217,17 @@ To see when each line of a file has been last modified and by who:
 
     git blame file.f90
 
+To show the journal of commits and branches checkouts:
+
+    git reflog
+
+## Bisection
+
+    git bisect start
+    git bisect bad HEAD          # Lattest commit
+    git bisect good a1b2c3d4	 # A commit before the bug was present
+    git bisect bad    # Was the bug present or not at this commit?
+    git bisect good
+    git bisect reset  # When the search is ended
 
 Back to [[Home]]
