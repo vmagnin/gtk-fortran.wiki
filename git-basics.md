@@ -39,6 +39,7 @@ To fetch and merge a local branch from remote repository:
 
     git pull origin
     git pull origin name_of_the_branch
+    git pull --all    # Pull all commits from all remote branches
 
 To rebase history:
 
@@ -54,6 +55,10 @@ To rename a file:
 
     git mv oldname newname
 
+To show all ignored files:
+
+    git status --ignored
+
 ## Branches
 
 To work on a branch:
@@ -64,7 +69,7 @@ To work on a branch:
 To list branches and show the current one:
 
     git branch -a    # all branches (both local and remote)
-    git branch -v	 # show the latest commit in each branch
+    git branch -vv   # show the latest commit in each branch and remote branches
     git branch --sort=-committerdate    # sorted by lattest commit
 
 To create a new branch:
@@ -135,6 +140,7 @@ To obtain the differences:
 
     git diff            # Changes not yet staged
     git diff --staged   # Changes that will be in the next commit
+    git diff --check    # Show files with conflicts
     git diff gtk3 gtk4  # Diff between two branches
     git diff gtk3 gtk4 -- cfwrapper.py   #  Diff in a file in two branches
     git diff gtk3:examples/gtkhello2.f90 gtk4:examples/gtkhello2.f90   # another solution
@@ -163,16 +169,20 @@ To merge the last two commits:
 To avoid committing some files (for example f90 and csv files):
 
     git checkout -- *.f90 *.csv
+    
+To show all branches containing a commit:
+
+    git branch --contains e7dbb157
 
 ## Undo
 
 To undo something:
 
+    git checkout file.f90  # Revert file.f90 to the last committed version (to cancel modifications)
     git commit --amend   # Replace the last commit (just the message if nothing changed)
     git revert 9fceb02   # Undo a commit (creates a new commit)
     git reset HEAD file.f90   # To unstage the file.f90
     git reset e7dbb157        # To undo the last commit and go back to the previous one e7dbb157
-    git checkout -- file.f90  # Revert file.f90 to the last committed version
 
 ## Tags
 
@@ -202,11 +212,14 @@ To view the commit history:
     git log --author=vmagnin
     git log --after="2015-06-01" --before="2015-08-01"
     git log --since=3.months
+    git log --grep "blabla"    # Show only the commits whose title corresponds to the regex
     git branch -v      # Show last commit on each branch
     git show 0a45f2b6  # Show the content of that commit
-    git log -- stats.py  # Only show the commits concerning the file stats.py
+    git log file.f90    # Show only logs concerning this file
     git log -S "search a string in commits"    # Or use -G instead if it includes a reGex
+    git log --merges    # Show only the merge commits
     git shortlog --since=10.months     # The commits are grouped by author
+    git shortlog --sn    # Statistics by author
     
 
 To graphically visualize the history and solve problems:
@@ -229,5 +242,15 @@ To show the journal of commits and branches checkouts:
     git bisect bad    # Was the bug present or not at this commit?
     git bisect good
     git bisect reset  # When the search is ended
+
+## Maintenance
+
+    git gc    # Cleanup unnecessary files and optimize the local repository
+
+
+## Miscellaneous
+
+    git help
+    git help --guides
 
 Back to [[Home]]
