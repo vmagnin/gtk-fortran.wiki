@@ -18,6 +18,7 @@ You can ask support either in the Issues tab with the label "Support request" or
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2024-11-05: **release of gtk-fortran 4.7.0, with interfaces to GTK 4.16 and GLib 2.82.**
 * 2024-05-08: exceptional release of gtk-fortran 3.24.41 with interfaces to the latest GTK 3.24.41, GLib 2.80.0, Cairo 1.18.0 and many things backported from gtk4 branch. It can now be used as a fpm dependency.
 * 2024-04-19: **release of gtk-fortran 4.6.0, with interfaces to GTK 4.14 and GLib 2.80.** It also fixes a problem with the macOS linker and demonstrates in `examples/bazaar.f90` how you can play an audio file by using a GtkMediaStream.
 * 2024-03-04: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/reaction_diffusion) has been added in the gtk-fortran-extra repository (MIT license). It uses the [ForColormap](https://github.com/vmagnin/forcolormap) library and creates a movie with Turing patterns, displayed with various colormaps.
