@@ -166,6 +166,7 @@ If you have GL rendering problems with the new `ngl` renderer, you can switch ba
 ```bash
 $ GSK_RENDERER=gl ./my_gtk_program
 ```
+You can also try the `cairo` or `vulkan` [renderers](https://docs.gtk.org/gsk4/class.Renderer.html) if `gl` is not available anymore.
 
 See this [blog](https://mypvt.xyz/gtk-fortran/) if you want to use gtk-fortran and Code::Blocks in Windows.
 
