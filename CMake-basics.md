@@ -3,7 +3,7 @@ CMake is the powerful cross-platform build system used in gtk-fortran. Each dire
 * [CMake documentation](https://cmake.org/cmake/help/latest/index.html) (latest release).
 * Ken Martin, Bill Hoffm, *Mastering CMake - A Cross-Platform Build System,* Kitware, 2010, ISBN 978-1930934313.
     * [Mastering CMake](https://cmake.org/cmake/help/book/mastering-cmake/index.html) (online updated version).
-
+* [CMake Cookbook recipes](https://github.com/dev-cafe/cmake-cookbook/tree/master).
 
 ## Basic usage
 
