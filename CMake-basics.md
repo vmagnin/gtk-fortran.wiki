@@ -25,9 +25,9 @@ CMake variables are set by using the syntax `-D <variable>=<value>` where `-D` m
 
 * You can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
 * To change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` 
-* CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifort`:
+* CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifx`:
 ```bash
-$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifort) -D EXCLUDE_PLPLOT=true ..
+$ cmake -D CMAKE_Fortran_COMPILER:FILEPATH=$(which ifx) -D EXCLUDE_PLPLOT=true ..
 ```
 Note that **you must use the same compiler to compile gtk-fortran and your own programs**, because the `.mod` files are compiler specific.
 
