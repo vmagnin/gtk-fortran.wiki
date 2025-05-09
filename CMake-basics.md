@@ -24,6 +24,10 @@ The `cmake ..` means CMake must use the main `CMakeLists.txt` at the root of the
 CMake variables are set by using the syntax `-D <variable>=<value>` where `-D` means define.
 
 * You can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
+* Default compiler flags can be overridden, for example:
+```bash
+$ cmake -D CMAKE_Fortran_FLAGS_RELEASE="-O2 -std=f2018" ..
+```
 * To change the default install directory from `/usr/local` to `/usr`, type: `cmake -D CMAKE_INSTALL_DIR=/usr ..` 
 * CMake uses `f95`, which is generally a link toward the default Fortran compiler. You can override that, for example to choose a specific gfortran version or another compiler like `ifx`:
 ```bash
