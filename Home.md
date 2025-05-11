@@ -6,6 +6,10 @@ With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use 
 
 The gtk-fortran library can either be built and installed with CMake or be used as a simple Fortran Package Manager fpm dependency. It is also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for Linux and macOS. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
 
+Two associated repositories offer additional gtk-fortran material under MIT License:
+- [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) demonstrates how to use gtk-fortran as a fpm dependency.
+- [gtk-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra) offers more examples, especially concerning long scientific computations, parallel computation and use of the [ForColormap](https://github.com/vmagnin/forcolormap) project for scientific visualization.
+
 You can ask support either in the Issues tab with the label "Support request" or in the [Fortran-lang Discourse](https://fortran-lang.discourse.group/).
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
@@ -23,12 +27,6 @@ You can ask support either in the Issues tab with the label "Support request" or
 * 2025-03-04: release of gtk-fortran 4.7.1 which fixes the interfaces of 98 functions ([Issue #290](https://github.com/vmagnin/gtk-fortran/issues/290)).
 * 2024-11-05: release of gtk-fortran 4.7.0, with interfaces to GTK 4.16 and GLib 2.82.
 * 2024-05-08: exceptional release of gtk-fortran 3.24.41 with interfaces to the latest GTK 3.24.41, GLib 2.80.0, Cairo 1.18.0 and many things backported from gtk4 branch. It can now be used as a fpm dependency.
-* 2024-04-19: release of gtk-fortran 4.6.0, with interfaces to GTK 4.14 and GLib 2.80. It also fixes a problem with the macOS linker and demonstrates in `examples/bazaar.f90` how you can play an audio file by using a GtkMediaStream.
-* 2024-03-04: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/reaction_diffusion) has been added in the gtk-fortran-extra repository (MIT license). It uses the [ForColormap](https://github.com/vmagnin/forcolormap) library and creates a movie with Turing patterns, displayed with various colormaps.
-* 2023-05-11: a few short [[video tutorials|Tutorial videos]] are available.
-* 2023-04-22: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/saville_code) has been added in the gtk-fortran-extra repository (MIT license). It is a gtk-fortran application to encode a text using Peter Saville's color code.
-* 2023-04-04: a new [[How to hack the cfwrapper]] for people wanting to try it with other C libraries.
-* 2022-05-30: a [new example](https://github.com/vmagnin/gtk-fortran-extra/tree/main/parallel_app) has been added in the gtk-fortran-extra repository (MIT license). It demonstrates how you can use modern Fortran parallel features (coarrays, events, teams, collective routines) with gtk-fortran. It computes a Buddhabrot.
 
 # Citing gtk-fortran
 
