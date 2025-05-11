@@ -1,6 +1,6 @@
 [[logo-gtk-fortran.png]]
 
-The gtk-fortran project provides bindings to the Fortran language for the GTK libraries (GTK, Cairo, GdkPixbuf, GLib...) and is licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details). Like GTK and Fortran, it is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi).
+The gtk-fortran project provides Fortran bindings to the GTK collection of libraries (GTK, Cairo, GdkPixbuf, GLib...). It is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi) and licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details).
 
 With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vector graphics (on screen, in SVG files, PDF...) and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, file utilities...). You can even play media files.
 
@@ -10,7 +10,7 @@ Two associated repositories offer additional gtk-fortran material under MIT Lice
 - [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) demonstrates how to use gtk-fortran as a fpm dependency.
 - [gtk-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra) offers more examples, especially concerning long scientific computations, parallel computation and use of the [ForColormap](https://github.com/vmagnin/forcolormap) project for scientific visualization.
 
-You can ask support either in the Issues tab with the label "Support request" or in the [Fortran-lang Discourse](https://fortran-lang.discourse.group/).
+You can ask support either here by opening an *Issue* (set the label "Support request") or in the [Fortran-lang Discourse](https://fortran-lang.discourse.group/).
 
 <img src="gtk-fortran_developing.png" alt="gtk-fortran developing" width="1024">
 
