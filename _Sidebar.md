@@ -18,7 +18,7 @@
 * [[Alternatives to CMake]]
 * [[How to migrate to GTK 4]]
 * [[How to contribute to gtk-fortran|How to contribute to gtk fortran]]
-* [[How to hack the cfwrapper with other C libraries]]
+* [[How to hack the cfwrapper with other C libraries|How to hack the cfwrapper]]
 
 ### [[Reference]]
 * [[High Level API|Highlevel api]]
