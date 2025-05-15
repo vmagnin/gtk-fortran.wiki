@@ -23,7 +23,7 @@ The `cmake ..` means CMake must use the main `CMakeLists.txt` at the root of the
 
 CMake variables are set by using the syntax `-D <variable>=<value>` where `-D` means define.
 
-* You can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`
+* The default build is in Release mode but you can build in Debug mode using `-D CMAKE_BUILD_TYPE=debug`.  Note that CMake also offers `RelWithDebInfo` and `MinSizeRel`.
 * Default compiler flags can be overridden, for example:
 ```bash
 $ cmake -D CMAKE_Fortran_FLAGS_RELEASE="-O2 -std=f2018" ..
