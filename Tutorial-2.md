@@ -105,7 +105,7 @@ With the comments, you will easily understand the algorithm:
 ```fortran
   ! Diagonal of the image:
   diag = sqrt(real(pixwidth*pixwidth + pixheight*pixheight, kind(0.0_wp)))
-  ! Coordinates of the triangle vertices:45
+  ! Coordinates of the triangle vertices:
   x = [ pixwidth/2.0_wp,  0.0_wp,                         (pixwidth-1)*1.0_wp ]
   y = [ 0.0_wp,           pixheight*sqrt(3.0_wp)/2.0_wp,  pixheight*sqrt(3.0_wp)/2.0_wp ]
   ! We start at an arbitrary position:
