@@ -93,7 +93,17 @@ If you use PLplot, don't forget to add its packages in the `pkg-config` command:
 $ gfortran my_plplot_app.f90 $(pkg-config --cflags --libs gtk-4-fortran plplot plplot-fortran)
 ```
 
-### Solving pkg-config problems
+### Solving PATH problems
+
+#### Linking problems
+
+If you have made a default install to `/usr/local` you _may_ need to export the path in your environment:
+
+```bash
+$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/
+```
+
+#### pkg-config
 
 If you have made a default install to `/usr/local` you _may_ need to run:
 
