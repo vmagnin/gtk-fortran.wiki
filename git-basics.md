@@ -64,6 +64,7 @@ To show all ignored files:
 To work on a branch:
 
     git checkout name_of_the_branch     # import the branch if it does not exist locally
+    git switch name_of_the_branch       # git>=2.51
     git status
 
 To list branches and show the current one:
