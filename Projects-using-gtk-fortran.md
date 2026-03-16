@@ -2,6 +2,9 @@ If you want your project to be listed here, post an issue.
 
 ## A non-exhaustive list
 
+* [Drawing Barnsley fern in Fortran with Gtk - 3.0](https://github.com/prcwiek/barnsleyfern-gtk3): "Simple program for drawing Barnsley fern."
+* [raytracing fortran](https://github.com/Minard-Jules/raytracing_fortran): "This Project contains source code for a ray-tracing simulation on a sphere in a scene."
+* [Simulation of Navier-Stokes Equations by Pseudo-Spectral Method](https://github.com/Minard-Jules/Navier_Stokes_Spectral_Method).
 * [Zoa Optical Analysis](https://github.com/jnez137/zoa), an optical design and analysis tool.
 * "The VCU nuclear reactor simulator, [Richmond Pile 3](https://egr.vcu.edu/departments/mechanical/nuclear/areas-of-research/#MillerAOR), is a classroom and research tool that emulates a large commercial pressurized water reactor (PWR)." Tincher, D. and Bilbao y León, S. and Miller, J., "Progress on real-time, interactive modeling and simulation of nuclear power plants", _17th International Topical Meeting on Nuclear Reactor Thermal Hydraulics,_ NURETH 2017, September 2017.
 * [UncertRadio](https://www.thuenen.de/en/institutes/fisheries-ecology/fields-of-activity/marine-environment/coordination-centre-of-radioactivity/uncertradio). Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding" (2016) _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003.
