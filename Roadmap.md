@@ -25,7 +25,6 @@ gantt
     4.7.1 release                         : milestone, after m6, 2025-03-04, 0d
     4.8.0 release                         : milestone, after m7, 2025-04-25, 0d
     4.9.0 release                         : milestone, after m8, 2025-12-01, 0d
-    4.10.0 release                        : milestone, after m9, 2026-06-01, 0d
 
     section Documentation
     Improving documentation and tutorials : done, 2022-04-28, 70d
