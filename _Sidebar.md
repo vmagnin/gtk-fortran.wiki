@@ -5,7 +5,7 @@
 * [[My first gtk-fortran application|Tutorial 1]]
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]]
 * [[A program also usable without GUI|Tutorial 3]]
-* [[Using Glade3 and gtkf-sketcher (GTK 3)|Tutorial 4]]
+* [[Creating your GUI with Cambalache|Tutorial 4]]
 * [[Using gtk-fortran as a fpm dependency|Tutorial 5]]
 * [[Debugging with GtkInspector]]
 * [[Learning from examples]]

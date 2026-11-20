@@ -6,7 +6,7 @@ In this section of the documentation, you will find tutorials to get started wit
 * [[My first gtk-fortran application|Tutorial 1]] : you will create a GtkApplication with a window, some widgets and you will draw a bitmap image in Fortran. Based on GTK 4 but the modifications for GTK 3 are given.
 * [[Drawing an image in a PNG file (without GUI)|Tutorial 2]] : you will draw in a PNG file using the GdkPixbuf library. Only 45 lines of Fortran code to draw a beautiful coloured Sierpinski Triangle! 
 * [[A program also usable without GUI|Tutorial 3]] : you can write a gtk-fortran application that can be built with or without its GUI, in order to be executable on a machine where gtk-fortran is not installed.
-* [[Using Glade3 and gtkf-sketcher|Tutorial 4]] to build more easily a complicated GUI (GTK 3 only).
+* [[Creating your GUI with Cambalache|Tutorial 4]] to build easily your GUI.
 * [[Using gtk-fortran as a fpm dependency|Tutorial 5]].
 * [[Debugging with GtkInspector]] : inspect and edit your GUI on the fly.
 * [[Learning from examples]].
