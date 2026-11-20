@@ -6,7 +6,7 @@ You have three solutions to create a GUI with gtk-fortran:
 2. Writing a `.ui` XML file describing your GUI and use the [GtkBuilder API](https://docs.gtk.org/gtk4/class.Builder.html), taking inspiration from the example `gtkbuilder2.f90`. You can even prompt an AI agent to generate the `.ui` file describing the GUI you need.
 3. Using Cambalache to graphically design your GUI and export the corresponding `.ui` XML file to use with the GtkBuilder API.
 
-[Cambalache](https://gitlab.gnome.org/jpu/cambalache) is a [rapid application development (RAD)](http://en.wikipedia.org/wiki/Rapid_application_development) tool, replacing the former Glade. It can generate UI files for GTK3 and GTK4.
+[Cambalache](https://gitlab.gnome.org/jpu/cambalache) is a WYSIWYG tool to design your GUI, replacing the former Glade. It can generate UI files for GTK3 and GTK4. It was presented at the [GUADEC 2026](https://www.youtube.com/watch?v=BnwlIoQn34g) by its author Juan Pablo Ugarte.
 
 This tutorial is about the solutions 2) and 3), and you will discover how our gtkf-sketcher tool can help.
 
