@@ -89,5 +89,13 @@ external-modules = ["plplot"]
 and you will build and run it with:
 
 ```bash
-$  fpm run --flag "$(pkg-config --cflags --libs plplot plplot-fortran)"
+$ fpm run --flag "$(pkg-config --cflags --libs plplot plplot-fortran)"
 ```
+
+In MSYS2/Windows, type:
+
+```bash
+$ fpm run --flag "$(pkg-config --cflags --libs plplot plplot-fortran | sed 's/-lmingw32//g')"
+```
+
+Filtering the `-lmingw32` option from the PLplot pkg-config output is necessary to avoid a compilation error.
