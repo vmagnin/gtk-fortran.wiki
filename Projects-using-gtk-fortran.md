@@ -2,7 +2,7 @@ If you want your project to be listed here, post an issue.
 
 ## A non-exhaustive list
 
-* [UncertRadio](https://www.thuenen.de/en/institutes/fisheries-ecology/fields-of-activity/marine-environment/coordination-centre-of-radioactivity/uncertradio):
+* [UncertRadio](https://github.com/OpenBfS/UncertRadio):
     * Kanisch et al., "UncertRadio: Software for determining characteristic limits in accordance to DIN EN ISO 11929 for radioactivity measurements", 2026, _Journal of Open Source Software,_ 11(121), 7398, https://doi.org/10.21105/joss.07398
     * Kanisch G., "Generalized evaluation of environmental radioactivity measurements with UncertRadio. Part I: Methods without linear unfolding", 2016, _Applied Radiation and Isotopes,_ 110, pp. 28-41,  http://dx.doi.org/10.1016/j.apradiso.2015.12.003
 
