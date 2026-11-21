@@ -132,7 +132,7 @@ There are several solutions to use gtk-fortran under Windows. In this [blog post
 
 A second solution is to use WSL: in that [user post](https://github.com/vmagnin/gtk-fortran/issues/231), you will find some information on how to use gtk-fortran in a WSL2 Ubuntu installation and how to configure MS Visual Studio Code.
 
-A third solution is to use a UNIX-like environment like MSYS2. These instructions were tested in Windows 10:
+A third solution is to use a UNIX-like environment like MSYS2. These instructions were tested in Windows 11:
 
 * Download and execute the MSYS2 installer, then update MSYS2 as explained on the site [MSYS2](http://www.msys2.org/)
 * Install the following packages via the MSYS2-MSYS shell:
