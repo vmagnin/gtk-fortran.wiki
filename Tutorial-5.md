@@ -89,5 +89,5 @@ external-modules = ["plplot"]
 and you will build and run it with:
 
 ```bash
-$  fpm run --flag '$(pkg-config --cflags --libs plplot plplot-fortran)'
+$  fpm run --flag "$(pkg-config --cflags --libs plplot plplot-fortran)"
 ```
