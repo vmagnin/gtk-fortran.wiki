@@ -169,7 +169,7 @@ That solution was found at https://stackoverflow.com/questions/44282788/cmake-ms
 
 You will also need to export the PKG_CONFIG_PATH, for example:
 ```bash
-$ export PKG_CONFIG_PATH=C:/MSYS2/ucrt64/lib/pkgconfig/
+$ export PKG_CONFIG_PATH=C:/msys64/ucrt64/lib/pkgconfig/
 ```
 
 If you have GL rendering problems with the new `ngl` renderer, you can switch back to the old one by setting this environment variable:
