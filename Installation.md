@@ -136,7 +136,7 @@ A third solution is to use a UNIX-like environment like MSYS2. These instruction
 
 * Download and execute the MSYS2 installer, then update MSYS2 as explained on the site [MSYS2](http://www.msys2.org/)
 * Install the following packages via the MSYS2-MSYS shell:
-  * build tools: `$ pacman -S mingw-w64-ucrt-x86_64-toolchain base-devel` (it will install gcc, gdb, gfortran, python, make, pkgconf...)
+  * build tools: `$ pacman -S mingw-w64-ucrt-x86_64-toolchain base-devel mingw-w64-ucrt-x86_64-gcc-fortran` (it will install gcc, gdb, gfortran, python, make, pkgconf...)
   * CMake and git: `$ pacman -S mingw-w64-ucrt-x86_64-cmake git` (it will also install ninja, curl, openssh...)
   * GTK and dependencies: `$ pacman -S mingw-w64-ucrt-x86_64-gtk4`
   * PLplot (optional): `$ pacman -S mingw-w64-ucrt-x86_64-plplot mingw-w64-ucrt-x86_64-wxwidgets3.2-msw`
