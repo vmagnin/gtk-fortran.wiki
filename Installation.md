@@ -15,17 +15,14 @@ Remarks:
 * If you want to build the PLplot examples, you need the PLplot development files (PLplot>=5.13) and the PLplot Cairo driver. If PLplot was not compiled with the Fortran compiler you use, you can not build those examples.
 * A few programs in the project use the `g_get_os_info()` function introduced in GLib 2.64, but they are not essential and you can ignore them with `$ make -i` if your GLib is older.
 
-## Downloading gtk-fortran
+## Go directly to the section you need
 
-If you have a github account, just clone the repository:
+- [Linux](https://github.com/vmagnin/gtk-fortran/wiki/Installation#linux)
+- [Windows](https://github.com/vmagnin/gtk-fortran/wiki/Installation#windows)
+- [macOS](https://github.com/vmagnin/gtk-fortran/wiki/Installation#macos)
+- [FreeBSD](https://github.com/vmagnin/gtk-fortran/wiki/Installation#freebsd)
+- [Uninstalling gtk-fortran](https://github.com/vmagnin/gtk-fortran/wiki/Installation#uninstalling-gtk-fortran)
 
-`$ git clone git@github.com:vmagnin/gtk-fortran.git`
-
-else you can use git with https:
-
-`$ git clone https://github.com/vmagnin/gtk-fortran.git`
-
-or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
 
 ## Linux
 
@@ -43,6 +40,20 @@ $ sudo apt install libplplot-dev plplot-driver-cairo
 You may also need the `libgtk-4-media-gstreamer` package if you want to play media files.
 
 Note that depending on your distribution, you may also need other packages and the names of the packages may be different.
+
+### Downloading gtk-fortran
+
+If you have a github account, just clone the repository:
+
+`$ git clone git@github.com:vmagnin/gtk-fortran.git`
+
+else you can use git with https:
+
+`$ git clone https://github.com/vmagnin/gtk-fortran.git`
+
+or you can click in your browser on the _Code_ tab (top left), then click on the _Clone or download_ button on the right, then click on _Download ZIP_ and extract the files in your home directory.
+
+### Build and install
 
 You can then build and install gtk-fortran by typing:
 ```bash
@@ -230,7 +241,7 @@ Install these packages (replace gcc13 and gfortran13 by the version you want):
 # pkg install git cmake pkgconf gcc13 gtk4
 ```
 
-After cloning the gtk-fortran directory:
+After cloning the gtk-fortran directory (see Linux section):
 ```bash
 $ cd gtk-fortran
 $ mkdir build && cd build
