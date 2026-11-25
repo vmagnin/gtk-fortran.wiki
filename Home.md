@@ -24,8 +24,9 @@ You can ask support either here by opening an *Issue* (set the label "Support re
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2026-11-25: **release of [gtk-fortran 4.9.1](https://github.com/vmagnin/gtk-fortran/releases/tag/v4.9.1), which fixes several long term issues.**
 * 2026-11-03: gtk-fortran 4.9.0 is now available via [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for linux-64 and osx-64 platforms.
-* 2025-11-20: **release of [gtk-fortran 4.9.0](https://github.com/vmagnin/gtk-fortran/releases/tag/v4.9.0), with interfaces to GTK 4.20 and GLib 2.86.**
+* 2025-11-20: release of [gtk-fortran 4.9.0](https://github.com/vmagnin/gtk-fortran/releases/tag/v4.9.0), with interfaces to GTK 4.20 and GLib 2.86.
 * 2025-04-25: release of gtk-fortran 4.8.0, with interfaces to GTK 4.18 and GLib 2.84.
 * 2025-04-20: **release of gtk-fortran 3.24.49 with interfaces to the latests GTK 3.24.49 and GLib 2.84.1.** Includes the cfwrapper fixes of the 4.7.1 and 4.7.0 releases.
 * 2025-03-04: release of gtk-fortran 4.7.1 which fixes the interfaces of 98 functions ([Issue #290](https://github.com/vmagnin/gtk-fortran/issues/290)).
