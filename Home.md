@@ -2,11 +2,11 @@
 
 ![CI](https://github.com/vmagnin/gtk-fortran/actions/workflows/main.yml/badge.svg)
 
-The gtk-fortran project provides Fortran bindings to the GTK collection of libraries (GTK, Cairo, GdkPixbuf, GLib...). It is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi) and licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details).
+The gtk-fortran project provides Fortran bindings to the [GTK](https://gtk.org/) collection of libraries (GTK, Cairo, GdkPixbuf, GLib...). It is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi) and licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details).
 
-With gtk-fortran you can build GTK graphical user interfaces (GUI), you can use GdkPixbuf to draw bitmaps, you can use Cairo to make vector graphics (on screen, in SVG files, PDF...) and also integrate scientific plotting via its additional PLplot interface. But it's not all about graphical interface, since you can also access the numerous functions of the generalist GLib library (regular expressions, hash, strings, hash tables, file utilities...). You can even play media files.
+With gtk-fortran you can build GTK graphical user interfaces (GUI), draw bitmaps, make vector graphics (on screen, in SVG files, PDF...) with [Cairo](https://www.cairographics.org/) and also integrate scientific plotting via its additional [PLplot](https://plplot.sourceforge.net/) interface. You can use the generalist [GLib](https://www.gtk.org/docs/architecture/glib/) library (regular expressions, hash, strings, hash tables, file utilities...). You can even play media files or embed OpenGL graphics.
 
-The gtk-fortran library can either be built and installed with CMake or be used as a simple Fortran Package Manager fpm dependency. It is also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for Linux and macOS. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
+The gtk-fortran library can either be built and installed with [CMake](https://cmake.org/) or be used as a [fpm](https://fpm.fortran-lang.org/) (Fortran Package Manager) dependency. It is also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for Linux and macOS. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
 
 Two associated repositories offer additional gtk-fortran material under MIT License:
 - [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) demonstrates how to use gtk-fortran as a fpm dependency.
@@ -26,7 +26,7 @@ You can ask support either here by opening an *Issue* (set the label "Support re
 # News
 * 2026-11-25: **release of [gtk-fortran 4.9.1](https://github.com/vmagnin/gtk-fortran/releases/tag/v4.9.1), which fixes several long term issues.** Interfaces to GTK 4.20 and GLib 2.86.
 * 2026-11-03: gtk-fortran 4.9.0 is now available via [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for linux-64 and osx-64 platforms.
-* 2025-04-20: **release of gtk-fortran 3.24.49 with interfaces to GTK 3.24.49 and GLib 2.84.1.** Includes the cfwrapper fixes of the 4.7.1 and 4.7.0 releases.
+* 2025-04-20: **release of gtk-fortran 3.24.49** with interfaces to GTK 3.24.49 and GLib 2.84.1. Includes the cfwrapper fixes of the 4.7.1 and 4.7.0 releases.
 
 
 # Citing gtk-fortran
