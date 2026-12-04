@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/vmagnin/gtk-fortran/actions/workflows/main.yml/badge.svg)
 
-The gtk-fortran project provides Fortran bindings to the [GTK](https://gtk.org/) collection of libraries (GTK, Cairo, GdkPixbuf, GLib...). It is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi) and licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details).
+The gtk-fortran project provides Fortran bindings to the [GTK](https://gtk.org/) collection of libraries (GTK, Cairo, GdkPixbuf, GLib...). It is cross-platform (Linux, macOS, BSD, Windows, Raspberry Pi) and licensed under GNU GPLv3 (with GCC Runtime Library Exception 3.1, see [[Licenses]] for more details). The `main` branch, actively developed, is for GTK4, but a `gtk3` branch is also available.
 
 With gtk-fortran you can build GTK graphical user interfaces (GUI), draw bitmaps, make vector graphics (on screen, in SVG files, PDF...) with [Cairo](https://www.cairographics.org/) and also integrate scientific plotting via its additional [PLplot](https://plplot.sourceforge.net/) interface. You can use the generalist [GLib](https://www.gtk.org/docs/architecture/glib/) library (regular expressions, hash, strings, hash tables, file utilities...). You can even play media files or embed OpenGL graphics.
 
