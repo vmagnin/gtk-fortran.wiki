@@ -8,9 +8,10 @@ With gtk-fortran you can build GTK graphical user interfaces (GUI), draw bitmaps
 
 The gtk-fortran library can either be built and installed with [CMake](https://cmake.org/) or be used as a [fpm](https://fpm.fortran-lang.org/) (Fortran Package Manager) dependency. It is also available on [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for Linux and macOS. Its documentation and examples are designed to help you learn and use gtk-fortran and GTK.
 
-Two associated repositories offer additional gtk-fortran material under MIT License:
+Three associated repositories offer additional gtk-fortran material under MIT License:
 - [gtkzero_fpm](https://github.com/vmagnin/gtkzero_fpm) demonstrates how to use gtk-fortran as a fpm dependency.
 - [gtk-fortran-extra](https://github.com/vmagnin/gtk-fortran-extra) offers more examples, especially concerning long scientific computations, parallel computation and use of the [ForColormap](https://github.com/vmagnin/forcolormap) project for scientific visualization.
+- [gtk-fortran-ia](https://github.com/vmagnin/gtk-fortran-ai) hosts examples generated with AI tools and demonstrating other GTK widgets and the embedding of other graphical/plotting libraries.
 
 You can ask support either here by opening an *Issue* (set the label "Support request") or in the [Fortran-lang Discourse](https://fortran-lang.discourse.group/).
 
@@ -24,6 +25,7 @@ You can ask support either here by opening an *Issue* (set the label "Support re
 | [[Explanation]] <br> Understand the workings of gtk-fortran | [[Reference]] <br> Technical information, APIs... |
 
 # News
+* 2026-12-18: the new [gtk-fortran-ia](https://github.com/vmagnin/gtk-fortran-ai) companion repository hosts examples generated with AI tools and demonstrating other GTK widgets and the embedding of other graphical/plotting libraries.
 * 2026-11-25: **release of [gtk-fortran 4.9.1](https://github.com/vmagnin/gtk-fortran/releases/tag/v4.9.1), which fixes several long term issues.** Interfaces to GTK 4.20 and GLib 2.86.
 * 2026-11-03: gtk-fortran 4.9.0 is now available via [conda-forge](https://github.com/conda-forge/gtk-4-fortran-feedstock) for linux-64 and osx-64 platforms.
 * 2025-04-20: **release of gtk-fortran 3.24.49** with interfaces to GTK 3.24.49 and GLib 2.84.1. Includes the cfwrapper fixes of the 4.7.1 and 4.7.0 releases.
